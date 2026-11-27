@@ -321,6 +321,7 @@ Calorêê lá, calorêêê lá calorê lá. E calorê, e calor.</p>
       const title = document.getElementById('youtube-player-title');
       const close = document.getElementById('close-youtube-player');
       const dedicated = document.getElementById('dedicated-song-link');
+      const slugFor = value => value.normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
       document.querySelectorAll('.catalog > a[href*="youtube.com/watch"]').forEach((link) => {
         const id = new URL(link.href).searchParams.get('v');
         if (!id) return;
@@ -331,7 +332,7 @@ Calorêê lá, calorêêê lá calorê lá. E calorê, e calor.</p>
         const page = document.createElement('a');
         page.className = 'track-page-link';
         page.textContent = 'Página ↗';
-        page.href = `faixa.html?faixa=${encodeURIComponent(link.textContent.toLowerCase().replace(/[^a-z0-9]+/gi, '-'))}&nome=${encodeURIComponent(link.textContent)}&id=${encodeURIComponent(id)}`;
+        page.href = `faixa.html?faixa=${encodeURIComponent(slugFor(link.textContent))}&nome=${encodeURIComponent(link.textContent)}&id=${encodeURIComponent(id)}`;
         page.setAttribute('aria-label', `Abrir página de ${link.textContent}`);
         row.appendChild(page);
       });
@@ -341,7 +342,7 @@ Calorêê lá, calorêêê lá calorê lá. E calorê, e calor.</p>
           if (!id) return;
           event.preventDefault();
           title.textContent = `Tocando: ${link.textContent}`;
-          dedicated.href = `faixa.html?faixa=${encodeURIComponent(link.textContent.toLowerCase().replace(/[^a-z0-9]+/gi, '-'))}&nome=${encodeURIComponent(link.textContent)}&id=${encodeURIComponent(id)}`;
+          dedicated.href = `faixa.html?faixa=${encodeURIComponent(slugFor(link.textContent))}&nome=${encodeURIComponent(link.textContent)}&id=${encodeURIComponent(id)}`;
           player.classList.add('is-open');
           if (window.location.protocol === 'file:') {
             frame.style.display = 'none';
@@ -355,7 +356,7 @@ Calorêê lá, calorêêê lá calorê lá. E calorê, e calor.</p>
             frame.src = `https://www.youtube.com/embed/${encodeURIComponent(id)}?autoplay=1&rel=0&enablejsapi=1&origin=${origin}&widget_referrer=${origin}`;
           }
           player.scrollIntoView({ behavior: 'smooth', block: 'center' });
-          if (typeof gtag === 'function') gtag('event', 'play_catalog_track', { track_name: link.textContent, youtube_id: id });
+          if (typeof gtag === 'function') gtag('event', 'youtube_embed_opened', { track_name: link.textContent, youtube_id: id, transport_type: 'beacon' });
         });
       });
       close.addEventListener('click', () => {
@@ -365,6 +366,7 @@ Calorêê lá, calorêêê lá calorê lá. E calorê, e calor.</p>
       document.querySelectorAll('a[href^="https://"]').forEach((link) => {
         link.addEventListener('click', () => {
           if (typeof gtag !== 'function') return;
+          if (link.closest('.catalog') || link.closest('.track-row')) return;
           const destination = new URL(link.href).hostname.replace(/^www\./, '');
           gtag('event', 'outbound_listen_click', {
             destination,

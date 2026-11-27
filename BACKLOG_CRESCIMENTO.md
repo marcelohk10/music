@@ -1,0 +1,64 @@
+# Operação de crescimento — Marcelo Hacker
+
+Objetivo: aumentar ouvintes reais e recorrentes. Métrica de clique é sinal intermediário; só plataformas de áudio/vídeo confirmam plays e ouvintes.
+
+## Equipes e tarefas
+
+| Equipe | Escopo | Estado | Entrega |
+|---|---|---|---|
+| Liderança / Operações | Manter prioridades, registrar decisões e consolidar entregas | Ativa (agente principal) | Este backlog + `MEMORIA_PROJETO.md` |
+| Produto / Smartlink | Páginas, navegação e destino de streaming | Auditoria concluída; correções delegadas | Links e páginas que conduzem à faixa correta |
+| Catálogo / SEO | Metadados, rotas canônicas, sitemap e descoberta orgânica | Correções delegadas | `catalogo.html`, `album.html`, `sitemap.xml` |
+| Growth / Conteúdo | Ganchos e peças para vídeo curto | Pacote de roteiros concluído; gravação/edição pendente | `MARKETING_CONTEUDO.md` |
+| Ads / Analytics | Diagnosticar aquisição e conversões com dados alinhados | Auditoria concluída; requer conexão para execução ao vivo | `PLANO_MARKETING.md` atualizado com recomendações |
+| Distribuição social | Publicar e responder nas contas | Bloqueada por ausência de conta conectada | Posts programados/publicados com URLs e resultados |
+
+## Backlog priorizado
+
+### P0 — caminho até a música
+
+- [x] Registrar contexto, métricas e limites em `MEMORIA_PROJETO.md`.
+- [x] Corrigir busca do Apple Music para conferir artista e título antes de escolher uma faixa.
+- [x] Diferenciar abertura do player de reprodução confirmada e evitar contagem genérica de saída para cliques interceptados no catálogo.
+- [x] Normalizar acentos ao gerar slugs das páginas e links de faixa no catálogo.
+- [x] Padronizar o evento de saída da página individual com música, artista, tipo de link e destino.
+- [ ] Revisar cada destino nas quatro faixas mais clicadas e confirmar versão: Amor Eterno (Remix), Noite Sem Lua (Ao Vivo), Calorê e Enganar a Dor (Remix).
+- [x] Remover metatags duplicadas em `album.html` e preencher descrição, canonical e cards conforme o álbum carregado em JavaScript, incluindo a imagem de Twitter e URL OG.
+- [x] Trocar no sitemap rotas antigas de busca e URLs com parâmetros redundantes pelas URLs canônicas de faixa (`?faixa=slug`).
+- [ ] Criar metadados de faixa disponíveis no HTML inicial; compartilhadores podem não executar JavaScript.
+- [ ] Conferir mobile, player e retorno ao catálogo; publicar site e validar GA4 após publicação.
+
+### P1 — catálogo e conteúdo
+
+- [ ] Consolidar lista única de lançamentos, versões, IDs de vídeo e URLs diretas confirmadas.
+- [x] Criar pacote de roteiros curtos com ganchos, legendas, CTAs, métricas e UTM para as quatro faixas mais clicadas (`MARKETING_CONTEUDO.md`).
+- [ ] Criar pacote de vídeos curtos com material audiovisual oficial e adaptar para Shorts, Reels e TikTok.
+- [ ] Ajustar títulos, descrições, playlists e links dos vídeos prioritários após revisar o conteúdo existente.
+- [ ] Fazer páginas de destino por faixa encaminharem para outras músicas relacionadas.
+- [x] Rever sitemap para listar somente rotas canônicas de faixa, removendo variantes antigas com query de busca.
+
+### P1 — campanha e análise
+
+- [ ] Comparar Google Ads e GA4 no mesmo intervalo, com fuso, UTM e definição de clique documentados.
+- [ ] Analisar campanha por anúncio, criativo, dispositivo, país/região e página final; otimizar dentro do orçamento existente.
+- [ ] Conferir conversões configuradas e atribuição a sessões e cliques de saída; não chamar clique de play.
+- [ ] Comparar com Spotify for Artists e YouTube Studio quando conectados; acompanhar ouvintes, retenção e recorrência.
+
+### P2 — rotina de crescimento
+
+- [ ] Rodar ciclo editorial semanal: revisar dados, escolher 2–3 músicas/conceitos, criar peças, publicar, registrar resultados e reaproveitar vencedores.
+- [ ] Fazer retrospectiva semanal por música, formato, abertura, plataforma, retenção, compartilhamentos e visitas ao perfil/site.
+- [ ] Atualizar este backlog e a memória após cada rodada, arquivando decisões antigas com data.
+
+## Cadência da equipe
+
+- **Rodada semanal:** leitura de métricas, revisão de links, seleção de prioridade, produção e publicação se as contas estiverem conectadas.
+- **Rodada mensal:** comparar ouvintes reais, salvamentos/seguidores, fontes de descoberta e desempenho por faixa; mudar uma variável de campanha por vez.
+- **Gatilho de revisão imediata:** link quebrado, versão incorreta, aumento anormal de cliques sem crescimento de consumo, ou anúncio reprovado.
+
+## Acessos e limites
+
+- O histórico fornecido mostra Google Ads Demand Gen com R$ 39/dia, R$ 126 de custo, 1,11 mil cliques e 27,4 mil impressões entre 22–26/11/2026. GA4 mostrou 346 cliques de streaming e 282 usuários entre 29/10–25/11/2026. Períodos diferentes: não comparar como taxa de conversão.
+- Nenhum agente deve mudar orçamento, publicar ou responder em contas sem integração conectada e autorização; registrar URL/prova da publicação quando ocorrer.
+- Agentes de Codex executam tarefas discretas e encerram; não são serviços persistentes nem robôs em execução contínua. A cadência acima é um procedimento de trabalho, não automação ativa.
+- Nenhum áudio/vídeo local foi encontrado nesta rodada. Produção audiovisual fica dependente de fonte oficial acessível; material inventado não deve ser apresentado como trecho da gravação.

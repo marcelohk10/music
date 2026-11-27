@@ -1090,7 +1090,9 @@
                 data = await searchItunes(fallbackQuery);
             }
             if (data.results && data.results.length) {
-                const track = data.results.find(item => item.wrapperType === 'track') || data.results[0];
+                const normalizeMatch = value => withoutAccents(value || '').toLowerCase().replace(/[^a-z0-9]+/g, ' ').trim();
+                const track = data.results.find(item => item.wrapperType === 'track' && normalizeMatch(item.artistName) === normalizeMatch(artist) && normalizeMatch(item.trackName) === normalizeMatch(song));
+                if (!track) throw new Error('Nenhuma faixa correspondente encontrada');
                 if (track.artworkUrl100) {
                     showArtwork(track.artworkUrl100.replace('100x100', '300x300'));
                     updateMetaTags(track.trackName, `${track.artistName} - Ouça agora`, artwork.src);
@@ -1240,7 +1242,7 @@
             }
 
             window[callback] = finish;
-            script.src = `https://itunes.apple.com/search?term=${encodeURIComponent(query)}&entity=song&limit=1&country=BR&callback=${callback}`;
+            script.src = `https://itunes.apple.com/search?term=${encodeURIComponent(query)}&entity=song&limit=50&country=BR&callback=${callback}`;
             script.onerror = () => finish({ results: [] });
             document.body.appendChild(script);
             setTimeout(() => finish({ results: [] }), 5000);
