@@ -27,9 +27,10 @@ Objetivo: aumentar ouvintes reais e recorrentes. Métrica de clique é sinal int
 - [x] Configurar auditoria automática semanal e manual de páginas/recursos internos em `.github/workflows/site-audit.yml` e `scripts/audit_site.mjs`; validar execução concluída com sucesso em 27/11/2026 (run `45931089711`).
 - [x] Padronizar o evento de saída da página individual com música, artista, tipo de link e destino.
 - [ ] Revisar cada destino nas quatro faixas mais clicadas e confirmar versão: Amor Eterno (Remix), Noite Sem Lua (Ao Vivo), Calorê e Enganar a Dor (Remix).
+- [x] Criar páginas estáticas de compartilhamento com metadados sociais, link oficial de YouTube e evento GA4 para as quatro faixas prioritárias (`faixas/*.html`).
 - [x] Remover metatags duplicadas em `album.html` e preencher descrição, canonical e cards conforme o álbum carregado em JavaScript, incluindo a imagem de Twitter e URL OG.
 - [x] Trocar no sitemap rotas antigas de busca e URLs com parâmetros redundantes pelas URLs canônicas de faixa (`?faixa=slug`).
-- [ ] Criar metadados de faixa disponíveis no HTML inicial; compartilhadores podem não executar JavaScript.
+- [ ] Expandir páginas com metadados estáticos às demais faixas do catálogo.
 - [ ] Conferir visualmente no mobile, publicar site e validar GA4 após publicação.
 
 ### P1 — catálogo e conteúdo
