@@ -39,6 +39,7 @@ for (const path of pages) {
     const candidates = [...html.matchAll(/(?:href|src)=["']([^"']+)["']/gi)].map(match => match[1]);
     const localUrls = [...new Set(candidates
       .filter(value => value && !value.startsWith('#') && !/^(?:data:|javascript:|mailto:|tel:)/i.test(value))
+      .filter(value => !value.includes('${') && !value.includes('`'))
       .map(value => new URL(value.replaceAll('&amp;', '&'), pageUrl))
       .filter(url => url.origin === new URL(base).origin && !url.pathname.endsWith('/'))
       .map(url => url.href))];
