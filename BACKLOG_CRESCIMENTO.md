@@ -12,7 +12,7 @@ Objetivo: aumentar ouvintes reais e recorrentes. Métrica de clique é sinal int
 | Growth / Conteúdo | Ganchos e peças para vídeo curto | Pacote de roteiros concluído; gravação/edição pendente | `MARKETING_CONTEUDO.md` |
 | Ads / Analytics | Diagnosticar aquisição e conversões com dados alinhados | Auditoria concluída; requer conexão para execução ao vivo | `PLANO_MARKETING.md` atualizado com recomendações |
 | Distribuição social | Publicar e responder nas contas | Bloqueada por ausência de conta conectada | Posts programados/publicados com URLs e resultados |
-| Operações automáticas | Auditoria técnica semanal do site via GitHub Actions | Configurada; primeira execução pós-push pendente | Relatório no resumo da execução semanal |
+| Operações automáticas | Auditoria técnica semanal do site via GitHub Actions | Configurada e verificada: execução manual concluída com sucesso em 27/11/2026 | Relatório no resumo da execução semanal |
 
 ## Backlog priorizado
 
@@ -24,7 +24,7 @@ Objetivo: aumentar ouvintes reais e recorrentes. Métrica de clique é sinal int
 - [x] Normalizar acentos ao gerar slugs das páginas e links de faixa no catálogo.
 - [x] Criar smartlink focado nas quatro faixas com maior volume de cliques e incluir destino oficial de YouTube, buscas identificadas e evento GA4 por faixa/plataforma (`ouvir.html`).
 - [x] Adicionar smartlink ao catálogo e ao sitemap.
-- [x] Configurar auditoria automática semanal e manual de páginas/recursos internos em `.github/workflows/site-audit.yml` e `scripts/audit_site.mjs`.
+- [x] Configurar auditoria automática semanal e manual de páginas/recursos internos em `.github/workflows/site-audit.yml` e `scripts/audit_site.mjs`; validar execução concluída com sucesso em 27/11/2026 (run `45931089711`).
 - [x] Padronizar o evento de saída da página individual com música, artista, tipo de link e destino.
 - [ ] Revisar cada destino nas quatro faixas mais clicadas e confirmar versão: Amor Eterno (Remix), Noite Sem Lua (Ao Vivo), Calorê e Enganar a Dor (Remix).
 - [x] Remover metatags duplicadas em `album.html` e preencher descrição, canonical e cards conforme o álbum carregado em JavaScript, incluindo a imagem de Twitter e URL OG.
@@ -64,5 +64,6 @@ Objetivo: aumentar ouvintes reais e recorrentes. Métrica de clique é sinal int
 
 - O histórico fornecido mostra Google Ads Demand Gen com R$ 39/dia, R$ 126 de custo, 1,11 mil cliques e 27,4 mil impressões entre 22–26/11/2026. GA4 mostrou 346 cliques de streaming e 282 usuários entre 29/10–25/11/2026. Períodos diferentes: não comparar como taxa de conversão.
 - Nenhum agente deve mudar orçamento, publicar ou responder em contas sem integração conectada e autorização; registrar URL/prova da publicação quando ocorrer.
-- Agentes de Codex executam tarefas discretas e encerram; não são serviços persistentes nem robôs em execução contínua. A cadência acima é um procedimento de trabalho, não automação ativa.
+- O único worker persistente atualmente é a auditoria semanal no GitHub Actions; ela verifica respostas HTTP de páginas e recursos internos, não mede plays nem publica conteúdo. Agentes de Codex nesta conversa executam tarefas discretas e encerram.
+- Relatório recorrente de Ads/Analytics depende de acesso/API do Google Ads e GA4; publicação social depende de integração autorizada da plataforma. O login de `gh auth login` habilita GitHub, não essas contas.
 - Nenhum áudio/vídeo local foi encontrado nesta rodada. Produção audiovisual fica dependente de fonte oficial acessível; material inventado não deve ser apresentado como trecho da gravação.
