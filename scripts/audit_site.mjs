@@ -8,17 +8,19 @@ const checked = [];
 
 function request(url, method = 'GET') {
   return new Promise((resolve, reject) => {
+    const timer = setTimeout(() => req.destroy(new Error('timeout após 12s')), 12000);
     const req = https.request(url, { method }, response => {
       if (response.statusCode >= 300 && response.statusCode < 400 && response.headers.location) {
         response.resume();
+        clearTimeout(timer);
         resolve(request(new URL(response.headers.location, url), method));
         return;
       }
       let body = '';
       if (method === 'GET') response.setEncoding('utf8').on('data', chunk => { body += chunk; });
-      response.on('end', () => resolve({ status: response.statusCode, body }));
+      response.on('end', () => { clearTimeout(timer); resolve({ status: response.statusCode, body }); });
     });
-    req.on('error', reject);
+    req.on('error', error => { clearTimeout(timer); reject(error); });
     req.end();
   });
 }
@@ -41,7 +43,7 @@ for (const path of pages) {
       .filter(url => url.origin === new URL(base).origin && !url.pathname.endsWith('/'))
       .map(url => url.href))];
 
-    for (const url of localUrls) {
+    await Promise.all(localUrls.map(async url => {
       try {
         const assetResponse = await request(url, 'HEAD');
         checked.push({ url, status: assetResponse.status });
@@ -49,7 +51,7 @@ for (const path of pages) {
       } catch (error) {
         issues.push(`Falha ao consultar recurso interno ${url}: ${error.message}`);
       }
-    }
+    }));
   } catch (error) {
     issues.push(`Falha ao consultar página ${pageUrl.href}: ${error.message}`);
   }
