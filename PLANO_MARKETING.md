@@ -8,8 +8,9 @@ Objetivo: aumentar ouvintes reais das músicas, medindo o caminho entre divulga�
 - [x] Impedir que a busca do iTunes na página principal selecione a primeira música sem conferir artista e título.
 - [x] Procurar links diretos do Apple Music na página de faixa com correspondência exata; identificar buscas quando não houver link.
 - [x] Registrar cliques nas plataformas na página de faixa com o parâmetro `link_tipo` usado no relatório apresentado.
-- [ ] Testar as alterações no navegador e publicar o site.
-- [ ] Verificar destinos e reprodução das faixas mais clicadas: Amor Eterno (Remix), Noite Sem Lua (Ao Vivo), Calorê e Enganar a Dor (Remix), incluindo versões corretas.
+- [x] Publicar as melhorias no GitHub Pages e confirmar as páginas de compartilhamento prioritárias com HTTP 200.
+- [x] Criar uma página estática de compartilhamento para cada uma das quatro faixas prioritárias, com vídeo oficial, metadados sociais e evento de clique GA4. Confirmar link direto do Apple Music para Amor Eterno (Remix); manter buscas de Spotify/Apple identificadas nas faixas sem correspondência exata confirmada.
+- [ ] Confirmar reprodução e correspondência das versões nas plataformas de áudio; busca de plataforma não é link direto.
 - [ ] Conferir Analytics e Google Ads no mesmo período e por campanha; identificar anúncios e páginas que levam a mais cliques de saída por visita.
 - [ ] Rever a campanha existente com base nos dados reais, sem aumentar a verba sem autorização específica.
 
@@ -36,14 +37,15 @@ Objetivo: aumentar ouvintes reais das músicas, medindo o caminho entre divulga�
 - [ ] Comparar com Spotify for Artists, YouTube Studio e outros dados de ouvintes disponíveis, respeitando diferenças de período e atribuição.
 - [ ] Registrar resultados, decisões, testes e limitações neste arquivo; não marcar como concluído trabalho apenas planejado.
 
-## Estado verificado em 26/11/2026
+## Estado verificado em 27/11/2026
 
 - O workspace contém o site, capas e banners, mas nenhum arquivo local de áudio ou vídeo. Não há, portanto, fonte audiovisual local para montar e exportar um Short/Reel sem obter o vídeo original.
 - `ffmpeg` não está disponível no ambiente detectado.
-- A busca do Apple Music e a medição de clique foram ajustadas localmente em `faixa.html` e `index.html`; a sintaxe JavaScript foi verificada, mas o fluxo visual ainda não foi testado no navegador.
+- As melhorias de descoberta foram publicadas. Quatro páginas estáticas em `faixas/` têm metadados de compartilhamento, links de YouTube confirmados no catálogo e medição de clique; Calorê também tem link direto confirmado do Apple Music.
 - As imagens entregues pelo Marcelo mostram a campanha ativa de Geração de Demanda com R$ 39/dia, R$ 126 de custo, 1,11 mil cliques e 27,4 mil impressões para 22–26/11/2026; no Analytics, 346 cliques de streaming e 282 usuários para 29/10–25/11/2026. São períodos diferentes e não provam plays. Não alterar o orçamento da campanha sem instrução específica.
-- Não existe ferramenta de navegador/contas conectada nesta sessão. Foram localizadas sugestões de integrações para Ads/Analytics e publicação social, mas nenhuma está instalada/conectada até esta verificação. Não marcar publicação externa como concluída sem confirmação técnica.
-- Próximo passo executável no repositório: verificar, corrigir e publicar as melhorias do site, se houver autorização de publicação disponível; depois medir os eventos. Próximo passo externo: conectar uma integração de marketing para ler dados reais e publicar posts/vídeos.
+- GitHub está conectado e publica o site. Não há integração confirmada para Google Ads, GA4, Spotify for Artists, YouTube Studio ou redes sociais. O login de GitHub não autoriza nem conecta essas contas.
+- A auditoria automática do site passou em 27/11/2026 (run `45933908404`), incluindo as rotas internas novas. Ela verifica respostas HTTP, não reproduções nem ouvintes.
+- Próxima dependência para otimização de mídia: ler Google Ads e GA4 na mesma janela e obter ouvintes/streams da plataforma. Não alterar campanha ou orçamento sem instrução específica.
 
 ## Lista completa de capacidades e andamento
 
@@ -53,12 +55,12 @@ Objetivo: aumentar ouvintes reais das músicas, medindo o caminho entre divulga�
 - [x] Fazer melhorias no site, SEO básico, páginas de lançamento, player incorporado, links rastreáveis e metadados sociais.
 - [x] Criar textos, roteiros, calendário editorial e briefings de criativos com base nos dados e no catálogo existente.
 - [x] Auditar localmente arquivos, links e códigos; revisar e atualizar o plano.
-- [ ] Finalizar verificação visual das mudanças locais e corrigir qualquer falha encontrada.
-- [ ] Preparar pacote editorial (títulos, descrições, legendas, roteiros curtos e CTAs) para as quatro faixas mais clicadas nas capturas.
+- [ ] Revisar visualmente as páginas novas em celular.
+- [x] Preparar pacote editorial (títulos, descrições, legendas, roteiros curtos e CTAs) para as quatro faixas mais clicadas nas capturas (`MARKETING_CONTEUDO.md`).
 - [ ] Mapear todas as faixas e IDs de vídeo já listados no catálogo para criar páginas de destino coerentes.
-- [ ] Otimizar descoberta orgânica: links internos entre faixas, títulos e descrições, cards de compartilhamento e sitemap.
+- [x] Adicionar páginas de compartilhamento para quatro faixas, metadados OG/Twitter, links internos e rotas no sitemap; expandir para o restante do catálogo segue pendente.
 - [ ] Produzir um vídeo vertical exportável quando houver fonte de vídeo/áudio acessível ou ferramenta de edição disponível.
-- [ ] Publicar as mudanças do site no GitHub Pages, se o fluxo de publicação funcionar e a autorização estiver coberta.
+- [x] Publicar mudanças do site no GitHub Pages após autenticação `gh` do usuário.
 
 ### Depende de conexão com contas ou plataforma externa
 
@@ -69,3 +71,11 @@ Objetivo: aumentar ouvintes reais das músicas, medindo o caminho entre divulga�
 - [ ] Confirmar playlists, URLs diretas e dados de catálogo nas contas de distribuidor e streaming.
 
 As tarefas externas só passam a executáveis quando uma integração correspondente estiver conectada. A instalação sugerida de ferramentas não conta como conexão concluída.
+
+## Benchmark de produto: Palco Ads e ferramentas semelhantes (27/11/2026)
+
+- O Palco Ads apresenta um fluxo integrado: campanhas em Meta/Instagram, Spotify Ads e YouTube via Google Ads; criativos e públicos voltados à música; smartlinks; e relatórios que colocam mídia paga ao lado da evolução no Spotify. A mídia é paga diretamente nas contas do artista e não vem incluída na assinatura. Referências oficiais: [página do Palco Ads](https://palcoads.com.br/) e [guia de métricas](https://palcoads.com.br/blog/metricas-campanha-musical/).
+- A Apple Music lista [Amor Eterno (Remix), de Marcelo Hacker](https://music.apple.com/us/song/1829435033); o link direto foi aplicado na página e no smartlink. Correspondência validada pelo catálogo oficial da Apple.
+- A parte que vale replicar na operação de Marcelo é a rotina de decisão: definir um canal e objetivo por campanha, comparar anúncio e consumo da mesma faixa na mesma janela, esperar sete dias completos para avaliar tendências e mudar uma variável por vez. O próprio guia alerta que clique não é play.
+- O site já cobre a primeira camada: páginas de compartilhamento por faixa, destino oficial de YouTube, buscas de streaming identificadas, link direto de Apple Music quando confirmado, medição GA4 e auditoria semanal. Campanhas, acompanhamento de ouvintes reais e publicação social continuam sem automação porque exigem conexões aos gerenciadores e perfis.
+- TalkBack destaca smartlink rastreável e página de artista ([site oficial](https://talkback.com.br/)); Music24 reúne smartlinks, pre-saves, agendamento e dados de plataformas ([site oficial](https://www.music24.com/pt/about)). Esses recursos reforçam que a próxima lacuna do projeto é integração de dados e publicação, não mais uma página genérica.
