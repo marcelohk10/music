@@ -12,6 +12,7 @@ Objetivo: aumentar ouvintes reais e recorrentes. Métrica de clique é sinal int
 | Growth / Conteúdo | Ganchos e peças para vídeo curto | Pacote de roteiros concluído; gravação/edição pendente | `MARKETING_CONTEUDO.md` |
 | Ads / Analytics | Diagnosticar aquisição e conversões com dados alinhados | Auditoria concluída; requer conexão para execução ao vivo | `PLANO_MARKETING.md` atualizado com recomendações |
 | Distribuição social | Publicar e responder nas contas | Bloqueada por ausência de conta conectada | Posts programados/publicados com URLs e resultados |
+| Operações automáticas | Auditoria técnica semanal do site via GitHub Actions | Configurada; primeira execução pós-push pendente | Relatório no resumo da execução semanal |
 
 ## Backlog priorizado
 
@@ -23,6 +24,7 @@ Objetivo: aumentar ouvintes reais e recorrentes. Métrica de clique é sinal int
 - [x] Normalizar acentos ao gerar slugs das páginas e links de faixa no catálogo.
 - [x] Criar smartlink focado nas quatro faixas com maior volume de cliques e incluir destino oficial de YouTube, buscas identificadas e evento GA4 por faixa/plataforma (`ouvir.html`).
 - [x] Adicionar smartlink ao catálogo e ao sitemap.
+- [x] Configurar auditoria automática semanal e manual de páginas/recursos internos em `.github/workflows/site-audit.yml` e `scripts/audit_site.mjs`.
 - [x] Padronizar o evento de saída da página individual com música, artista, tipo de link e destino.
 - [ ] Revisar cada destino nas quatro faixas mais clicadas e confirmar versão: Amor Eterno (Remix), Noite Sem Lua (Ao Vivo), Calorê e Enganar a Dor (Remix).
 - [x] Remover metatags duplicadas em `album.html` e preencher descrição, canonical e cards conforme o álbum carregado em JavaScript, incluindo a imagem de Twitter e URL OG.

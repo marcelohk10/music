@@ -1,0 +1,18 @@
+name: Auditoria semanal do site musical
+
+on:
+  schedule:
+    - cron: '0 12 * * 1'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  audit:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+      - name: Auditar páginas e recursos internos publicados
+        run: node scripts/audit_site.mjs
