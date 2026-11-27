@@ -22,3 +22,10 @@
 - Google Ads, campanha “Catálogo musical | Geração de Demanda | até 5 dez.”: https://ads.google.com/aw/overview?campaignId=24368750094&ocid=135003448&workspaceId=0&ascid=135003448&euid=136886848&__u=9281573952&uscid=135003448&__c=7445567352&authuser=0
 - Captura da campanha para 22–26/11/2026: campanha ativada, orçamento exibido de R$ 39/dia, 1,11 mil cliques, 27,4 mil impressões, CPC médio de R$ 0,11 e custo de R$ 126. São dados históricos; verificar estado e período atuais antes de tomar decisões. Os períodos do Analytics e Ads são diferentes e não devem ser comparados diretamente.
 - Os links acima identificam as telas fornecidas pelo usuário; acesso efetivo depende da sessão e das permissões disponíveis. Não alterar orçamento, publicar anúncios ou presumir autorização para novos gastos sem instrução apropriada.
+
+## Estado de publicação e acessos verificado em 26/11/2026
+
+- As alterações locais do site e os arquivos de operação foram reunidos no commit `0bce43b` (`Improve music discovery pages and marketing workflow`).
+- A publicação por Git falhou com HTTP 403. A conexão GitHub autenticada é `marceloheck` e o repositório `marcelohk10/music` informa `push: false`, `pull: true`. Portanto, o commit está apenas no workspace local e o GitHub Pages ainda não recebeu as mudanças.
+- A tentativa de publicação foi autorizada pelo pedido do Marcelo para “fazer tudo e publicar”; o bloqueio é permissão de escrita no repositório remoto. Não tentar novamente com credenciais alternativas nem declarar publicado. Se a permissão for atualizada, conferir `git status`/divergência e enviar o commit existente.
+- Integrações de análise e publicação social sugeridas anteriormente não foram confirmadas como conectadas. Os agentes Codex concluíram tarefas discretas e não são processos persistentes.
