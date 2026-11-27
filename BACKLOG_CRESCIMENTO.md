@@ -21,12 +21,14 @@ Objetivo: aumentar ouvintes reais e recorrentes. Métrica de clique é sinal int
 - [x] Corrigir busca do Apple Music para conferir artista e título antes de escolher uma faixa.
 - [x] Diferenciar abertura do player de reprodução confirmada e evitar contagem genérica de saída para cliques interceptados no catálogo.
 - [x] Normalizar acentos ao gerar slugs das páginas e links de faixa no catálogo.
+- [x] Criar smartlink focado nas quatro faixas com maior volume de cliques e incluir destino oficial de YouTube, buscas identificadas e evento GA4 por faixa/plataforma (`ouvir.html`).
+- [x] Adicionar smartlink ao catálogo e ao sitemap.
 - [x] Padronizar o evento de saída da página individual com música, artista, tipo de link e destino.
 - [ ] Revisar cada destino nas quatro faixas mais clicadas e confirmar versão: Amor Eterno (Remix), Noite Sem Lua (Ao Vivo), Calorê e Enganar a Dor (Remix).
 - [x] Remover metatags duplicadas em `album.html` e preencher descrição, canonical e cards conforme o álbum carregado em JavaScript, incluindo a imagem de Twitter e URL OG.
 - [x] Trocar no sitemap rotas antigas de busca e URLs com parâmetros redundantes pelas URLs canônicas de faixa (`?faixa=slug`).
 - [ ] Criar metadados de faixa disponíveis no HTML inicial; compartilhadores podem não executar JavaScript.
-- [ ] Conferir mobile, player e retorno ao catálogo; publicar site e validar GA4 após publicação.
+- [ ] Conferir visualmente no mobile, publicar site e validar GA4 após publicação.
 
 ### P1 — catálogo e conteúdo
 
