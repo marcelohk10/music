@@ -44,7 +44,7 @@ Objetivo: aumentar ouvintes reais e recorrentes. Métrica de clique é sinal int
 - [ ] Consolidar lista única de lançamentos, versões, IDs de vídeo e URLs diretas confirmadas.
 - [x] Criar pacote de roteiros curtos com ganchos, legendas, CTAs, métricas e UTM para as quatro faixas mais clicadas (`MARKETING_CONTEUDO.md`).
 - [x] Montar MP4s 16:9 para 12 Horas por Dia Rap (duas versões), Desconfigurou, Coração no Modo Avião, Bela Tchau e Você Vai Ouvir; quatro vídeos recentes têm letra queimada e SRT separado com temporização aproximada.
-- [x] Criar um primeiro corte vertical de 30 segundos para Bela Tchau e Você Vai Ouvir, com arte, letra queimada e CTA para a faixa completa; arquivos locais em `exportados-youtube/`.
+- [x] Criar três cortes verticais de 30 segundos para cada faixa nova, com ganchos distintos, arte, letra queimada e CTA; arquivos locais em `exportados-youtube/`.
 - [ ] Revisar temporização das legendas e adaptar os vídeos para Shorts, Reels e TikTok.
 - [ ] Fazer upload dos vídeos e legendas, aplicar as descrições preparadas e registrar os links públicos; acompanhar visualizações, retenção e novos espectadores no YouTube Studio.
 - [ ] Ajustar títulos, descrições, playlists e links dos vídeos prioritários após revisar o conteúdo existente.

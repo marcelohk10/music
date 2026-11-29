@@ -38,12 +38,30 @@ Ouça “Você Vai Ouvir?”, de Marcelo Hacker, e acompanhe a letra. Se a músi
 
 ## Como testar
 
-Os dois primeiros cortes verticais já foram montados a partir dos vídeos oficiais locais. Para testar novos ganchos, faça mais duas variantes de 12–20 segundos por faixa, usando trechos liberados ou extraídos de vídeo autorizado. Os MP4s locais ainda precisam ser enviados/publicados. Publique cada variante como conteúdo nativo e use o link da página específica ou vídeo oficial.
+Três cortes verticais já foram montados para cada uma das duas faixas novas, com ganchos e trechos diferentes. Os MP4s locais ainda precisam ser enviados/publicados. Publique cada variante como conteúdo nativo e use o link da página específica ou vídeo oficial. Compare retenção, conclusão, compartilhamentos, visitas ao perfil e cliques; não escolha só por visualizações brutas.
 
 ### Cortes verticais prontos — não publicados
 
-- **Bela Tchau:** `exportados-youtube/bela-tchau-short-vertical.mp4` — 30 segundos, 9:16; refrão final, legenda queimada, capa e chamada “Ouça a faixa completa”.
-- **Você Vai Ouvir?:** `exportados-youtube/voce-vai-ouvir-short-vertical.mp4` — 30 segundos, 9:16; ponte “Não foi o vento / Não foi o mar”, legenda queimada, capa e chamada “Ouça a faixa completa”.
+- **Bela Tchau — canto junto:** `exportados-youtube/bela-tchau-short-cante-junto.mp4` — trecho 00:04–00:34; refrão “Ó, bela, tchau!”.
+- **Bela Tchau — resistência:** `exportados-youtube/bela-tchau-short-resistir.mp4` — trecho 00:41–01:11; “Vamos juntos resistir” e “Não me deixem esquecer”.
+- **Bela Tchau — liberdade:** `exportados-youtube/bela-tchau-short-vertical.mp4` — trecho 01:52–02:22; refrão final e “Vai cantar por liberdade!”.
+- **Você Vai Ouvir? — pergunta:** `exportados-youtube/voce-vai-ouvir-short-pergunta.mp4` — trecho 00:00–00:30; abre com a pergunta do refrão.
+- **Você Vai Ouvir? — espera:** `exportados-youtube/voce-vai-ouvir-short-espera.mp4` — trecho 01:13–01:43; “Você vai voltar?” e “Uma mãe ainda espera”.
+- **Você Vai Ouvir? — coro:** `exportados-youtube/voce-vai-ouvir-short-vertical.mp4` — trecho 02:29–02:59; ponte “Não foi o vento / Não foi o mar”.
+- Cada corte tem 30 segundos, formato 9:16, áudio original, capa, legenda queimada e CTA “Ouça a faixa completa”. Os quadros de “Cante junto” e “Você Vai Ouvir? — pergunta” foram conferidos visualmente; todos os seis têm 720×1280 e áudio AAC.
+
+### Títulos e legendas para publicar os Shorts
+
+| Corte | Título no YouTube Shorts | Legenda para Reels/TikTok/Shorts |
+|---|---|---|
+| Bela Tchau — canto junto | Bela Tchau — Cante Junto | Marcelo Hacker #Shorts | Ó, bela, tchau! 🎶 Qual parte você cantaria junto? Veja o vídeo completo no canal. #BelaTchau #MarceloHacker #BellaCiao #MusicaBrasileira |
+| Bela Tchau — resistência | Bela Tchau — Vamos Juntos Resistir | Marcelo Hacker #Shorts | “Vamos juntos resistir.” Envie para alguém que precisa ouvir essa mensagem. #BelaTchau #MarceloHacker #Resistência #Liberdade |
+| Bela Tchau — liberdade | Bela Tchau — Vai Cantar por Liberdade | Marcelo Hacker #Shorts | “Vai cantar por liberdade!” Que verso de “Bela Tchau” ficou com você? Ouça a música completa no canal. #BelaTchau #MarceloHacker #Liberdade #Canção |
+| Você Vai Ouvir? — pergunta | Você Vai Ouvir? — O Refrão | Marcelo Hacker #Shorts | Você vai ouvir? Quando a noite cair… Qual música sempre chama você de volta? #VoceVaiOuvir #MarceloHacker #MusicaBrasileira #Shorts |
+| Você Vai Ouvir? — espera | Você Vai Ouvir? — Uma Voz Ainda Espera | Marcelo Hacker #Shorts | “Uma mãe ainda espera por quem nunca apareceu.” Qual verso te marcou? Assista ao vídeo completo no canal. #VoceVaiOuvir #MarceloHacker #CançãoAutoral #Memória |
+| Você Vai Ouvir? — coro | Você Vai Ouvir? — Não Foi o Vento, Não Foi o Mar | Marcelo Hacker #Shorts | Não foi o vento, não foi o mar — foi nossa gente que veio cantar. Compartilhe com quem precisa ouvir. #VoceVaiOuvir #MarceloHacker #Resistência #MúsicaComLetra |
+
+Os títulos usam o nome da própria faixa e a artista; as legendas convidam a comentar ou compartilhar sem prometer alcance. Adicionar o URL do vídeo completo depois que o upload estiver publicado.
 - As legendas desses cortes herdam o tempo aproximado dos MP4s longos; revisar sincronização antes de promover como lyric videos oficiais.
 - Próxima ação: publicar os dois Shorts no YouTube e adaptar o mesmo vídeo para Reels e TikTok, acrescentando link rastreável no perfil/comentário fixado quando a plataforma permitir.
 
