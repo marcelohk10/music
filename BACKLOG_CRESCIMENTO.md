@@ -7,9 +7,9 @@ Objetivo: aumentar ouvintes reais e recorrentes. Métrica de clique é sinal int
 | Equipe | Escopo | Estado | Entrega |
 |---|---|---|---|
 | Liderança / Operações | Manter prioridades, registrar decisões e consolidar entregas | Ativa (agente principal) | Este backlog + `MEMORIA_PROJETO.md` |
-| Produto / Smartlink | Páginas, navegação e destino de streaming | Cinco landing pages e player com medição implementados localmente; publicação/QA pendentes | Player incorporado, links diretos e eventos por faixa |
-| Catálogo / SEO | Metadados, rotas canônicas, sitemap e descoberta orgânica | Correções locais principais feitas; expandir páginas e publicar segue pendente | `catalogo.html`, `album.html`, `sitemap.xml` |
-| Growth / Conteúdo | Vídeos de música, ganchos e peças curtas | Vídeos 16:9 locais concluídos para cinco faixas; revisão de legenda, cortes verticais e upload pendentes | `exportados-youtube/`, `MARKETING_CONTEUDO.md` |
+| Produto / Smartlink | Páginas, navegação e destino de streaming | Cinco landing pages e player publicados; HTTP 200 confirmado; QA visual e de eventos ainda pendente | Player incorporado, links diretos e eventos por faixa |
+| Catálogo / SEO | Metadados, rotas canônicas, sitemap e descoberta orgânica | Correções principais publicadas; expandir páginas e conferir indexação seguem pendentes | `catalogo.html`, `album.html`, `sitemap.xml` |
+| Growth / Conteúdo | Vídeos de música, ganchos e peças curtas | Vídeos 16:9 e dois cortes verticais locais; revisão de legenda e upload pendentes | `exportados-youtube/`, `MARKETING_CONTEUDO.md` |
 | Ads / Analytics | Diagnosticar aquisição e conversões com dados alinhados | Auditoria concluída; requer conexão para execução ao vivo | `PLANO_MARKETING.md` atualizado com recomendações |
 | Distribuição social | Publicar e responder nas contas | Bloqueada por ausência de conta conectada | Posts programados/publicados com URLs e resultados |
 | Operações automáticas | Auditoria técnica semanal do site via GitHub Actions | Configurada e verificada: execução manual concluída com sucesso em 27/11/2026 | Relatório no resumo da execução semanal |
@@ -35,7 +35,8 @@ Objetivo: aumentar ouvintes reais e recorrentes. Métrica de clique é sinal int
 - [x] Remover metatags duplicadas em `album.html` e preencher descrição, canonical e cards conforme o álbum carregado em JavaScript, incluindo a imagem de Twitter e URL OG.
 - [x] Trocar no sitemap rotas antigas de busca e URLs com parâmetros redundantes pelas URLs canônicas de faixa (`?faixa=slug`).
 - [ ] Expandir páginas com metadados estáticos às demais faixas do catálogo.
-- [ ] Conferir visualmente no mobile, publicar site e validar GA4 após publicação.
+- [x] Publicar o site com cinco landing pages, smartlink, medição de player e sitemap; Pages run `46318466844` passou, e a página de Bandido Acústico e o smartlink responderam HTTP 200 com URL sem cache antigo.
+- [ ] Conferir visualmente o site no mobile e confirmar os eventos no GA4 após publicação.
 - [ ] Confirmar no GA4 DebugView, depois de publicar, que os eventos de reprodução chegam à propriedade.
 
 ### P1 — catálogo e conteúdo
