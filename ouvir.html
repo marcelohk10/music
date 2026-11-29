@@ -4,16 +4,16 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Marcelo Hacker — escolha uma música para ouvir</title>
-  <meta name="description" content="Conheça quatro músicas de Marcelo Hacker. Escolha sua favorita e ouça no YouTube ou encontre-a no seu streaming.">
+  <meta name="description" content="Conheça cinco músicas de Marcelo Hacker. Escolha sua favorita, assista no YouTube ou encontre a faixa no seu streaming.">
   <link rel="canonical" href="https://marcelohk10.github.io/music/ouvir.html">
   <meta property="og:type" content="website">
   <meta property="og:title" content="Qual música do Marcelo Hacker combina com você?">
-  <meta property="og:description" content="Escolha uma faixa e ouça no YouTube ou encontre-a no seu streaming favorito.">
+  <meta property="og:description" content="Escolha entre cinco faixas de Marcelo Hacker e ouça no YouTube ou no seu streaming favorito.">
   <meta property="og:url" content="https://marcelohk10.github.io/music/ouvir.html">
   <meta property="og:image" content="https://marcelohk10.github.io/music/marcelo-hacker-banner.png">
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:title" content="Escolha uma música de Marcelo Hacker">
-  <meta name="twitter:description" content="Quatro faixas para conhecer. Qual você vai ouvir primeiro?">
+  <meta name="twitter:description" content="Cinco faixas para conhecer. Qual você vai ouvir primeiro?">
   <meta name="twitter:image" content="https://marcelohk10.github.io/music/marcelo-hacker-banner.png">
   <script async src="https://www.googletagmanager.com/gtag/js?id=G-2VQ0ZJ5JEY"></script>
   <script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments)}gtag('js',new Date());gtag('config','G-2VQ0ZJ5JEY');</script>
@@ -52,6 +52,11 @@
           <p><a href="faixas/enganar-a-dor-remix.html">Abrir página para compartilhar esta faixa</a></p>
           <div class="links"><a class="primary" href="https://www.youtube.com/watch?v=7wi8QRotG1k" target="_blank" rel="noopener">▶ YouTube</a><a href="https://open.spotify.com/search/Marcelo%20Hacker%20Enganar%20a%20Dor%20Remix" target="_blank" rel="noopener">Spotify · buscar faixa</a><a href="https://music.apple.com/br/search?term=Marcelo%20Hacker%20Enganar%20a%20Dor%20Remix" target="_blank" rel="noopener">Apple Music · buscar faixa</a></div>
         </article>
+        <article class="track" data-track="Bandido Acústico">
+          <div><h2>Bandido Acústico</h2><p>Uma versão acústica para ouvir com atenção.</p></div>
+          <p><a href="faixas/bandido-acustico.html">Abrir página para compartilhar esta faixa</a></p>
+          <div class="links"><a class="primary" href="https://www.youtube.com/watch?v=kq7rOUd-6ys" target="_blank" rel="noopener">▶ YouTube</a><a href="https://open.spotify.com/search/Marcelo%20Hacker%20Bandido%20Ac%C3%BAstico" target="_blank" rel="noopener">Spotify · buscar faixa</a><a href="https://music.apple.com/br/album/bandido-acustico/6768765444?i=6768765445" target="_blank" rel="noopener">Apple Music · faixa direta</a><a href="https://www.deezer.com/track/4025214121" target="_blank" rel="noopener">Deezer · faixa direta</a></div>
+        </article>
       </section>
       <p class="note">Os dados que motivaram esta seleção mostram cliques para plataformas, não reproduções confirmadas. Alguns botões abrem uma busca porque o link direto dessa gravação ainda não foi confirmado.</p>
     </main>
@@ -60,7 +65,13 @@
   <script>
     document.querySelectorAll('.track .links a').forEach(link=>link.addEventListener('click',()=>{
       const card=link.closest('.track');
-      gtag('event','click_streaming',{musica:card.dataset.track,artista:'Marcelo Hacker',link_tipo:link.textContent.trim(),destination_url:link.href,source_page:'ouvir.html',transport_type:'beacon'});
+      const host=new URL(link.href).hostname.toLowerCase();
+      const plataforma=host.includes('youtube')||host==='youtu.be'?'YouTube':host.includes('spotify')?'Spotify':host.includes('apple.com')?'Apple Music':host.includes('deezer')?'Deezer':host.includes('tiktok')?'TikTok Music':host.includes('amazon')?'Amazon Music':host.includes('soundcloud')?'SoundCloud':'Outro';
+      const target=new URL(link.href);
+      const busca=/\/search(?:\/|$)/i.test(target.pathname)||target.searchParams.has('term')||target.searchParams.has('q');
+      const attribution={};const params=new URLSearchParams(location.search);
+      ['utm_source','utm_medium','utm_campaign','utm_content','utm_term','gclid'].forEach(key=>{if(params.has(key))attribution[key]=params.get(key)});
+      gtag('event','click_streaming',{...attribution,musica:card.dataset.track,artista:'Marcelo Hacker',link_tipo:plataforma,plataforma,cta_label:link.textContent.trim(),destino_tipo:busca?'busca':'direto',destination_url:link.href,source_page:'ouvir.html',transport_type:'beacon'});
     }));
   </script>
 </body>

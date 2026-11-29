@@ -108,6 +108,8 @@
     .embed-player-head { display:flex; justify-content:space-between; align-items:center; gap:14px; padding:13px 16px; color:#ded9e3; font-weight:750; }
     .embed-player button { border:0; border-radius:99px; padding:7px 11px; background:#292832; color:#fff; cursor:pointer; font:inherit; }
     .embed-player iframe { display:block; width:100%; aspect-ratio:16/9; border:0; background:#000; }
+    #youtube-player-frame { display:block; width:100%; aspect-ratio:16/9; background:#000; }
+    #youtube-player-frame iframe { display:block; width:100%; height:100%; border:0; }
     .lyrics { display:grid; grid-template-columns:1fr 1fr; gap:18px; }
     .lyric-card { padding:26px; min-height:220px; border-radius:20px; background:linear-gradient(145deg,rgba(141,92,255,.17),rgba(255,79,163,.08)); border:1px solid var(--line); }
     .lyric-card h3 { font-size:1.65rem; }
@@ -187,7 +189,7 @@
         <p class="intro">Faixas publicadas no canal oficial Marcelo Hacker - Tema. Clique para ouvir sem sair daqui.</p>
         <div class="embed-player" id="youtube-player" aria-live="polite">
           <div class="embed-player-head"><span id="youtube-player-title">Tocando agora</span><span><a id="dedicated-song-link" href="faixa.html" style="color:#8df5b5;text-decoration:none;margin-right:12px">Página da música ↗</a><button type="button" id="close-youtube-player">Fechar ×</button></span></div>
-          <iframe id="youtube-player-frame" title="Player do YouTube" src="" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
+          <div id="youtube-player-frame" role="region" aria-label="Player de música do YouTube"></div>
         </div>
         <div class="catalog" aria-label="Lista de músicas de Marcelo Hacker">
           <a href="https://www.youtube.com/watch?v=_82xxm1HBsM" target="_blank" rel="noopener">Calorê</a>
@@ -323,6 +325,113 @@ Calorêê lá, calorêêê lá calorê lá. E calorê, e calor.</p>
       const close = document.getElementById('close-youtube-player');
       const dedicated = document.getElementById('dedicated-song-link');
       const slugFor = value => value.normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
+      let youtubePlayer = null;
+      let youtubeApiFailed = false;
+      let currentVideoId = '';
+      let currentTrackName = '';
+      let isPlaying = false;
+      let lastPlaybackTime = null;
+      let watchedRanges = [];
+      let watchedSeconds = 0;
+      const sentMilestones = new Set();
+      const sendYoutubeEvent = (eventName, params = {}) => {
+        if (typeof gtag === 'function') gtag('event', eventName, {
+          artista: 'Marcelo Hacker', musica: currentTrackName, youtube_video_id: currentVideoId,
+          source_page: 'catalogo.html', transport_type: 'beacon', ...params
+        });
+      };
+      const resetWatch = () => {
+        isPlaying = false;
+        lastPlaybackTime = null;
+        watchedRanges = [];
+        watchedSeconds = 0;
+        sentMilestones.clear();
+      };
+      const addWatchedRange = (start, end) => {
+        watchedRanges.push([start, end]);
+        watchedRanges.sort((a, b) => a[0] - b[0]);
+        const merged = [];
+        for (const range of watchedRanges) {
+          const previous = merged[merged.length - 1];
+          if (previous && range[0] <= previous[1] + 0.25) previous[1] = Math.max(previous[1], range[1]);
+          else merged.push([...range]);
+        }
+        watchedRanges = merged;
+        watchedSeconds = merged.reduce((total, range) => total + range[1] - range[0], 0);
+      };
+      const onPlayerStateChange = event => {
+        if (event.data === YT.PlayerState.PLAYING) {
+          if (!isPlaying) {
+            lastPlaybackTime = null;
+            sendYoutubeEvent('youtube_playback_started');
+          }
+          isPlaying = true;
+        } else {
+          isPlaying = false;
+          try { lastPlaybackTime = youtubePlayer.getCurrentTime(); } catch { lastPlaybackTime = null; }
+        }
+        if (event.data === YT.PlayerState.ENDED) {
+          let duration = 0;
+          try { duration = youtubePlayer.getDuration(); } catch { /* Player may already be closing. */ }
+          if (duration > 0 && watchedSeconds / duration >= .9) {
+            sendYoutubeEvent('youtube_playback_completed', { watched_seconds_approx: Math.round(watchedSeconds) });
+          }
+        }
+      };
+      const initializeYoutubePlayer = () => {
+        if (!window.YT?.Player || youtubePlayer || !currentVideoId) return;
+        youtubePlayer = new YT.Player(frame, {
+          videoId: currentVideoId,
+          playerVars: { autoplay: 1, rel: 0, origin: window.location.origin },
+          events: {
+            onReady(event) {
+              const embeddedFrame = event.target.getIframe();
+              if (embeddedFrame) embeddedFrame.title = `Vídeo de ${currentTrackName}, de Marcelo Hacker`;
+            },
+            onStateChange: onPlayerStateChange
+          }
+        });
+      };
+      const loadYoutubeApi = () => {
+        if (window.YT?.Player) { initializeYoutubePlayer(); return; }
+        window.onYouTubeIframeAPIReady = initializeYoutubePlayer;
+        if (document.querySelector('script[src="https://www.youtube.com/iframe_api"]')) return;
+        const api = document.createElement('script');
+        api.src = 'https://www.youtube.com/iframe_api';
+        api.async = true;
+        api.onerror = () => {
+          youtubeApiFailed = true;
+          const fallback = document.createElement('iframe');
+          fallback.title = `Vídeo de ${currentTrackName}, de Marcelo Hacker`;
+          fallback.allow = 'accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture';
+          fallback.allowFullscreen = true;
+          fallback.src = `https://www.youtube.com/embed/${encodeURIComponent(currentVideoId)}?autoplay=1&rel=0`;
+          frame.replaceChildren(fallback);
+        };
+        document.head.append(api);
+      };
+      window.setInterval(() => {
+        if (!youtubePlayer || !isPlaying) return;
+        try {
+          const currentTime = youtubePlayer.getCurrentTime();
+          const duration = youtubePlayer.getDuration();
+          if (!Number.isFinite(currentTime) || !Number.isFinite(duration) || duration <= 0) return;
+          if (lastPlaybackTime !== null) {
+            const delta = currentTime - lastPlaybackTime;
+            if (delta > 0 && delta <= 3) addWatchedRange(lastPlaybackTime, currentTime);
+          }
+          lastPlaybackTime = currentTime;
+          const percent = watchedSeconds / duration * 100;
+          for (const milestone of [25, 50, 75]) {
+            if (percent >= milestone && !sentMilestones.has(milestone)) {
+              sentMilestones.add(milestone);
+              sendYoutubeEvent('youtube_playback_progress', {
+                percent: milestone, watched_seconds_approx: Math.round(watchedSeconds)
+              });
+            }
+          }
+        } catch { /* The IFrame API can be unavailable or still initializing. */ }
+      }, 1000);
       document.querySelectorAll('.catalog > a[href*="youtube.com/watch"]').forEach((link) => {
         const id = new URL(link.href).searchParams.get('v');
         if (!id) return;
@@ -353,15 +462,30 @@ Calorêê lá, calorêêê lá calorê lá. E calorê, e calor.</p>
             player.querySelector('.local-player-link').href = link.href;
           } else {
             frame.style.display = 'block';
-            const origin = encodeURIComponent(window.location.origin);
-            frame.src = `https://www.youtube.com/embed/${encodeURIComponent(id)}?autoplay=1&rel=0&enablejsapi=1&origin=${origin}&widget_referrer=${origin}`;
+            if (id !== currentVideoId) {
+              currentVideoId = id;
+              currentTrackName = link.textContent.trim();
+              resetWatch();
+            }
+            if (youtubePlayer) youtubePlayer.loadVideoById(currentVideoId);
+            else if (youtubeApiFailed) {
+              const fallback = document.createElement('iframe');
+              fallback.title = `Vídeo de ${currentTrackName}, de Marcelo Hacker`;
+              fallback.allow = 'accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture';
+              fallback.allowFullscreen = true;
+              fallback.src = `https://www.youtube.com/embed/${encodeURIComponent(currentVideoId)}?autoplay=1&rel=0`;
+              frame.replaceChildren(fallback);
+            } else loadYoutubeApi();
           }
           player.scrollIntoView({ behavior: 'smooth', block: 'center' });
           if (typeof gtag === 'function') gtag('event', 'youtube_embed_opened', { track_name: link.textContent, youtube_id: id, transport_type: 'beacon' });
         });
       });
       close.addEventListener('click', () => {
-        frame.src = '';
+        if (youtubePlayer) {
+          try { youtubePlayer.stopVideo(); } catch { /* The player may still be initializing. */ }
+        }
+        resetWatch();
         player.classList.remove('is-open');
       });
       document.querySelectorAll('a[href^="https://"]').forEach((link) => {

@@ -7,9 +7,9 @@ Objetivo: aumentar ouvintes reais e recorrentes. Métrica de clique é sinal int
 | Equipe | Escopo | Estado | Entrega |
 |---|---|---|---|
 | Liderança / Operações | Manter prioridades, registrar decisões e consolidar entregas | Ativa (agente principal) | Este backlog + `MEMORIA_PROJETO.md` |
-| Produto / Smartlink | Páginas, navegação e destino de streaming | Auditoria concluída; correções delegadas | Links e páginas que conduzem à faixa correta |
-| Catálogo / SEO | Metadados, rotas canônicas, sitemap e descoberta orgânica | Correções delegadas | `catalogo.html`, `album.html`, `sitemap.xml` |
-| Growth / Conteúdo | Ganchos e peças para vídeo curto | Pacote de roteiros concluído; gravação/edição pendente | `MARKETING_CONTEUDO.md` |
+| Produto / Smartlink | Páginas, navegação e destino de streaming | Cinco landing pages e player com medição implementados localmente; publicação/QA pendentes | Player incorporado, links diretos e eventos por faixa |
+| Catálogo / SEO | Metadados, rotas canônicas, sitemap e descoberta orgânica | Correções locais principais feitas; expandir páginas e publicar segue pendente | `catalogo.html`, `album.html`, `sitemap.xml` |
+| Growth / Conteúdo | Vídeos de música, ganchos e peças curtas | Vídeos 16:9 locais concluídos para cinco faixas; revisão de legenda, cortes verticais e upload pendentes | `exportados-youtube/`, `MARKETING_CONTEUDO.md` |
 | Ads / Analytics | Diagnosticar aquisição e conversões com dados alinhados | Auditoria concluída; requer conexão para execução ao vivo | `PLANO_MARKETING.md` atualizado com recomendações |
 | Distribuição social | Publicar e responder nas contas | Bloqueada por ausência de conta conectada | Posts programados/publicados com URLs e resultados |
 | Operações automáticas | Auditoria técnica semanal do site via GitHub Actions | Configurada e verificada: execução manual concluída com sucesso em 27/11/2026 | Relatório no resumo da execução semanal |
@@ -22,22 +22,30 @@ Objetivo: aumentar ouvintes reais e recorrentes. Métrica de clique é sinal int
 - [x] Corrigir busca do Apple Music para conferir artista e título antes de escolher uma faixa.
 - [x] Diferenciar abertura do player de reprodução confirmada e evitar contagem genérica de saída para cliques interceptados no catálogo.
 - [x] Normalizar acentos ao gerar slugs das páginas e links de faixa no catálogo.
-- [x] Criar smartlink focado nas quatro faixas com maior volume de cliques e incluir destino oficial de YouTube, buscas identificadas e evento GA4 por faixa/plataforma (`ouvir.html`).
+- [x] Criar smartlink focado nas cinco faixas com maior volume de cliques registrado e incluir destino oficial de YouTube, buscas identificadas, links diretos confirmados e evento GA4 por faixa/plataforma (`ouvir.html`).
 - [x] Adicionar smartlink ao catálogo e ao sitemap.
 - [x] Configurar auditoria automática semanal e manual de páginas/recursos internos em `.github/workflows/site-audit.yml` e `scripts/audit_site.mjs`; validar execução concluída com sucesso em 27/11/2026 (run `45931089711`).
+- [x] Ampliar o script da auditoria para descobrir e consultar todas as rotas listadas no sitemap e os recursos internos dessas páginas; a rotina continua verificando HTTP, não reprodução.
 - [x] Padronizar o evento de saída da página individual com música, artista, tipo de link e destino.
-- [ ] Revisar cada destino nas quatro faixas mais clicadas e confirmar versão: Amor Eterno (Remix), Noite Sem Lua (Ao Vivo), Calorê e Enganar a Dor (Remix).
-- [x] Criar páginas estáticas de compartilhamento com metadados sociais, link oficial de YouTube e evento GA4 para as quatro faixas prioritárias (`faixas/*.html`).
+- [ ] Revisar cada destino nas cinco faixas mais clicadas e confirmar versão: Amor Eterno (Remix), Noite Sem Lua (Ao Vivo), Calorê, Enganar a Dor (Remix) e Bandido Acústico.
+- [x] Criar páginas estáticas de compartilhamento com metadados sociais, link oficial de YouTube e evento GA4 para as cinco faixas prioritárias (`faixas/*.html`).
+- [x] Incorporar player oficial nessas páginas e registrar início, marcos de 25/50/75% de cobertura assistida estimada e conclusão após cobertura estimada de 90%, separados do clique/abertura.
+- [x] Padronizar `link_tipo`/`plataforma`, preservar rótulo do CTA, distinguir busca de link direto e propagar UTM/GCLID em `ouvir.html` e nas landing pages estáticas.
+- [x] Criar página compartilhável para Bandido Acústico com links diretos confirmados de Apple Music e Deezer e incluir no sitemap e no smartlink.
 - [x] Remover metatags duplicadas em `album.html` e preencher descrição, canonical e cards conforme o álbum carregado em JavaScript, incluindo a imagem de Twitter e URL OG.
 - [x] Trocar no sitemap rotas antigas de busca e URLs com parâmetros redundantes pelas URLs canônicas de faixa (`?faixa=slug`).
 - [ ] Expandir páginas com metadados estáticos às demais faixas do catálogo.
 - [ ] Conferir visualmente no mobile, publicar site e validar GA4 após publicação.
+- [ ] Confirmar no GA4 DebugView, depois de publicar, que os eventos de reprodução chegam à propriedade.
 
 ### P1 — catálogo e conteúdo
 
 - [ ] Consolidar lista única de lançamentos, versões, IDs de vídeo e URLs diretas confirmadas.
 - [x] Criar pacote de roteiros curtos com ganchos, legendas, CTAs, métricas e UTM para as quatro faixas mais clicadas (`MARKETING_CONTEUDO.md`).
-- [ ] Criar pacote de vídeos curtos com material audiovisual oficial e adaptar para Shorts, Reels e TikTok.
+- [x] Montar MP4s 16:9 para 12 Horas por Dia Rap (duas versões), Desconfigurou, Coração no Modo Avião, Bela Tchau e Você Vai Ouvir; quatro vídeos recentes têm letra queimada e SRT separado com temporização aproximada.
+- [x] Criar um primeiro corte vertical de 30 segundos para Bela Tchau e Você Vai Ouvir, com arte, letra queimada e CTA para a faixa completa; arquivos locais em `exportados-youtube/`.
+- [ ] Revisar temporização das legendas e adaptar os vídeos para Shorts, Reels e TikTok.
+- [ ] Fazer upload dos vídeos e legendas, aplicar as descrições preparadas e registrar os links públicos; acompanhar visualizações, retenção e novos espectadores no YouTube Studio.
 - [ ] Ajustar títulos, descrições, playlists e links dos vídeos prioritários após revisar o conteúdo existente.
 - [ ] Fazer páginas de destino por faixa encaminharem para outras músicas relacionadas.
 - [x] Rever sitemap para listar somente rotas canônicas de faixa, removendo variantes antigas com query de busca.
@@ -67,4 +75,4 @@ Objetivo: aumentar ouvintes reais e recorrentes. Métrica de clique é sinal int
 - Nenhum agente deve mudar orçamento, publicar ou responder em contas sem integração conectada e autorização; registrar URL/prova da publicação quando ocorrer.
 - O único worker persistente atualmente é a auditoria semanal no GitHub Actions; ela verifica respostas HTTP de páginas e recursos internos, não mede plays nem publica conteúdo. Agentes de Codex nesta conversa executam tarefas discretas e encerram.
 - Relatório recorrente de Ads/Analytics depende de acesso/API do Google Ads e GA4; publicação social depende de integração autorizada da plataforma. O login de `gh auth login` habilita GitHub, não essas contas.
-- Nenhum áudio/vídeo local foi encontrado nesta rodada. Produção audiovisual fica dependente de fonte oficial acessível; material inventado não deve ser apresentado como trecho da gravação.
+- Atualização em 29/11: há MP3s em Downloads e vídeos recém-gerados em `exportados-youtube/`; a afirmação acima descrevia a rodada histórica de 27/11 e não o estado atual. Arquivo de vídeo local não significa upload nem reprodução pública.

@@ -2,9 +2,50 @@
 
 Objetivo: testar ganchos curtos que apresentem a música e levem ao vídeo/faixa oficial. Os números do Analytics indicam cliques de saída, não reproduções confirmadas.
 
+## Descrições de YouTube — novas faixas (28/11/2026)
+
+Textos preparados para colar no upload. Ainda não publicados. Manter títulos, descrições e palavras-chave fiéis ao conteúdo, sem citar artistas ou músicas alheias como atalho de busca.
+
+### Bela Tchau
+
+**Título:** Bela Tchau — Canção de Resistência e Liberdade | Marcelo Hacker
+
+“Bela Tchau” é uma canção em português sobre resistência, união e liberdade, com um refrão coletivo feito para cantar junto. Inspirada no canto popular italiano “Bella Ciao”, esta versão traz versos sobre enfrentar a opressão e manter viva a esperança.
+
+Ouça “Bela Tchau”, de Marcelo Hacker, e compartilhe com quem acredita que a música também pode carregar uma mensagem. Qual verso ficou com você?
+
+- **Artista:** Marcelo Hacker
+- **Música:** Bela Tchau
+- **Temas:** resistência, liberdade, união e esperança
+- **Idioma:** português
+
+#BelaTchau #BellaCiao #MarceloHacker #Liberdade #CançãoDeResistência
+
+### Você Vai Ouvir
+
+**Título:** Você Vai Ouvir? — Canção Cinematográfica sobre Memória e Resistência | Marcelo Hacker
+
+“Você Vai Ouvir?” é uma canção de atmosfera sombria e crescente sobre vozes que persistem, memórias que não desaparecem e pessoas que se recusam a ser caladas. A voz solitária ganha força até se juntar a um grande coro.
+
+Ouça “Você Vai Ouvir?”, de Marcelo Hacker, e acompanhe a letra. Se a música te tocou, deixe seu like, inscreva-se no canal e conte nos comentários o que a história despertou em você.
+
+- **Artista:** Marcelo Hacker
+- **Música:** Você Vai Ouvir?
+- **Temas:** memória, resistência, vozes coletivas e esperança
+- **Idioma:** português
+
+#VoceVaiOuvir #MarceloHacker #CançãoCinematográfica #Resistência #MúsicaComLetra
+
 ## Como testar
 
-Faça três versões verticais de 9:16 por faixa, de 12 a 20 segundos. Use trecho oficial que já esteja liberado no TikTok/Instagram/YouTube ou extraído de vídeo autorizado. Sem fonte de áudio/vídeo no workspace, estes são roteiros, não vídeos prontos. Publique cada versão como conteúdo nativo e use o link da página específica ou vídeo oficial.
+Os dois primeiros cortes verticais já foram montados a partir dos vídeos oficiais locais. Para testar novos ganchos, faça mais duas variantes de 12–20 segundos por faixa, usando trechos liberados ou extraídos de vídeo autorizado. Os MP4s locais ainda precisam ser enviados/publicados. Publique cada variante como conteúdo nativo e use o link da página específica ou vídeo oficial.
+
+### Cortes verticais prontos — não publicados
+
+- **Bela Tchau:** `exportados-youtube/bela-tchau-short-vertical.mp4` — 30 segundos, 9:16; refrão final, legenda queimada, capa e chamada “Ouça a faixa completa”.
+- **Você Vai Ouvir?:** `exportados-youtube/voce-vai-ouvir-short-vertical.mp4` — 30 segundos, 9:16; ponte “Não foi o vento / Não foi o mar”, legenda queimada, capa e chamada “Ouça a faixa completa”.
+- As legendas desses cortes herdam o tempo aproximado dos MP4s longos; revisar sincronização antes de promover como lyric videos oficiais.
+- Próxima ação: publicar os dois Shorts no YouTube e adaptar o mesmo vídeo para Reels e TikTok, acrescentando link rastreável no perfil/comentário fixado quando a plataforma permitir.
 
 Registre por post: plataforma, faixa/versão, gancho, data, visualizações, retenção/conclusão, compartilhamentos, visitas ao perfil, cliques e ouvintes/streams disponíveis no painel da plataforma após 7 dias.
 

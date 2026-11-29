@@ -2,7 +2,7 @@ import https from 'node:https';
 
 async function main() {
 const base = process.env.SITE_BASE_URL || 'https://marcelohk10.github.io/music/';
-const pages = ['index.html', 'catalogo.html', 'album.html', 'faixa.html?faixa=calore', 'ouvir.html'];
+const pages = new Set(['index.html', 'catalogo.html', 'album.html', 'faixa.html?faixa=calore', 'ouvir.html']);
 const issues = [];
 const checked = [];
 
@@ -23,6 +23,33 @@ function request(url, method = 'GET') {
     req.on('error', error => { clearTimeout(timer); reject(error); });
     req.end();
   });
+}
+
+const sitemapUrl = new URL('sitemap.xml', base);
+try {
+  const sitemapResponse = await request(sitemapUrl);
+  checked.push({ url: sitemapUrl.href, status: sitemapResponse.status });
+  if (sitemapResponse.status < 200 || sitemapResponse.status >= 300) {
+    issues.push(`Sitemap ${sitemapUrl.pathname} respondeu HTTP ${sitemapResponse.status}`);
+  } else {
+    const siteOrigin = new URL(base).origin;
+    const locations = [...sitemapResponse.body.matchAll(/<loc>\s*([^<]+?)\s*<\/loc>/gi)].map(match => match[1].trim());
+    if (!locations.length) issues.push('Sitemap não contém URLs <loc> para auditar');
+    for (const location of locations) {
+      try {
+        const url = new URL(location);
+        if (url.origin !== siteOrigin) {
+          issues.push(`Sitemap aponta para origem externa inesperada: ${url.href}`);
+          continue;
+        }
+        pages.add(url.href);
+      } catch {
+        issues.push(`URL inválida no sitemap: ${location}`);
+      }
+    }
+  }
+} catch (error) {
+  issues.push(`Falha ao consultar sitemap ${sitemapUrl.href}: ${error.message}`);
 }
 
 for (const path of pages) {
