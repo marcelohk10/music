@@ -7,7 +7,7 @@ Objetivo: aumentar ouvintes reais e recorrentes. Métrica de clique é sinal int
 | Equipe | Escopo | Estado | Entrega |
 |---|---|---|---|
 | Liderança / Operações | Manter prioridades, registrar decisões e consolidar entregas | Ativa (agente principal) | Este backlog + `MEMORIA_PROJETO.md` |
-| Produto / Smartlink | Páginas, navegação e destino de streaming | Cinco landing pages e player publicados; HTTP 200 confirmado; QA visual e de eventos ainda pendente | Player incorporado, links diretos e eventos por faixa |
+| Produto / Smartlink | Páginas, navegação e destino de streaming | Cinco landing pages e player publicados; sexta página de Bonita Bonita preparada localmente, deploy pendente | Player incorporado, links diretos e eventos por faixa |
 | Catálogo / SEO | Metadados, rotas canônicas, sitemap e descoberta orgânica | Correções principais publicadas; expandir páginas e conferir indexação seguem pendentes | `catalogo.html`, `album.html`, `sitemap.xml` |
 | Growth / Conteúdo | Vídeos de música, ganchos e peças curtas | Vídeos 16:9 e dois cortes verticais locais; revisão de legenda e upload pendentes | `exportados-youtube/`, `MARKETING_CONTEUDO.md` |
 | Ads / Analytics | Diagnosticar aquisição e conversões com dados alinhados | Auditoria concluída; requer conexão para execução ao vivo | `PLANO_MARKETING.md` atualizado com recomendações |
@@ -22,20 +22,20 @@ Objetivo: aumentar ouvintes reais e recorrentes. Métrica de clique é sinal int
 - [x] Corrigir busca do Apple Music para conferir artista e título antes de escolher uma faixa.
 - [x] Diferenciar abertura do player de reprodução confirmada e evitar contagem genérica de saída para cliques interceptados no catálogo.
 - [x] Normalizar acentos ao gerar slugs das páginas e links de faixa no catálogo.
-- [x] Criar smartlink focado nas cinco faixas com maior volume de cliques registrado e incluir destino oficial de YouTube, buscas identificadas, links diretos confirmados e evento GA4 por faixa/plataforma (`ouvir.html`).
+- [x] Criar smartlink com as cinco faixas mais clicadas no recorte histórico e acrescentar Bonita Bonita como lançamento público com destino confirmado; incluir links oficiais, buscas identificadas e evento GA4 por faixa/plataforma (`ouvir.html`).
 - [x] Adicionar smartlink ao catálogo e ao sitemap.
 - [x] Configurar auditoria automática semanal e manual de páginas/recursos internos em `.github/workflows/site-audit.yml` e `scripts/audit_site.mjs`; validar execução concluída com sucesso em 27/11/2026 (run `45931089711`).
 - [x] Ampliar o script da auditoria para descobrir e consultar todas as rotas listadas no sitemap e os recursos internos dessas páginas; a rotina continua verificando HTTP, não reprodução.
 - [x] Padronizar o evento de saída da página individual com música, artista, tipo de link e destino.
 - [ ] Revisar cada destino nas cinco faixas mais clicadas e confirmar versão: Amor Eterno (Remix), Noite Sem Lua (Ao Vivo), Calorê, Enganar a Dor (Remix) e Bandido Acústico.
-- [x] Criar páginas estáticas de compartilhamento com metadados sociais, link oficial de YouTube e evento GA4 para as cinco faixas prioritárias (`faixas/*.html`).
+- [x] Criar páginas estáticas de compartilhamento com metadados sociais, link oficial de YouTube e evento GA4 para as seis faixas prioritárias (`faixas/*.html`).
 - [x] Incorporar player oficial nessas páginas e registrar início, marcos de 25/50/75% de cobertura assistida estimada e conclusão após cobertura estimada de 90%, separados do clique/abertura.
 - [x] Padronizar `link_tipo`/`plataforma`, preservar rótulo do CTA, distinguir busca de link direto e propagar UTM/GCLID em `ouvir.html` e nas landing pages estáticas.
-- [x] Criar página compartilhável para Bandido Acústico com links diretos confirmados de Apple Music e Deezer e incluir no sitemap e no smartlink.
+- [x] Criar páginas compartilháveis para Bandido Acústico e Bonita Bonita com links diretos confirmados de Apple Music e Deezer e incluir no sitemap e no smartlink.
 - [x] Remover metatags duplicadas em `album.html` e preencher descrição, canonical e cards conforme o álbum carregado em JavaScript, incluindo a imagem de Twitter e URL OG.
 - [x] Trocar no sitemap rotas antigas de busca e URLs com parâmetros redundantes pelas URLs canônicas de faixa (`?faixa=slug`).
 - [ ] Expandir páginas com metadados estáticos às demais faixas do catálogo.
-- [x] Publicar o site com cinco landing pages, smartlink, medição de player e sitemap; Pages run `46318466844` passou, e a página de Bandido Acústico e o smartlink responderam HTTP 200 com URL sem cache antigo.
+- [ ] Publicar e verificar a sexta landing page de Bonita Bonita no smartlink e sitemap; as cinco páginas anteriores foram publicadas e verificadas pelo Pages run `46318466844`.
 - [ ] Conferir visualmente o site no mobile e confirmar os eventos no GA4 após publicação.
 - [ ] Confirmar no GA4 DebugView, depois de publicar, que os eventos de reprodução chegam à propriedade.
 
