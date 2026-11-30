@@ -7,7 +7,7 @@ Objetivo: aumentar ouvintes reais e recorrentes. Métrica de clique é sinal int
 | Equipe | Escopo | Estado | Entrega |
 |---|---|---|---|
 | Liderança / Operações | Manter prioridades, registrar decisões e consolidar entregas | Ativa (agente principal) | Este backlog + `MEMORIA_PROJETO.md` |
-| Produto / Smartlink | Páginas, navegação e destino de streaming | Cinco landing pages e player publicados; sexta página de Bonita Bonita preparada localmente, deploy pendente | Player incorporado, links diretos e eventos por faixa |
+| Produto / Smartlink | Páginas, navegação e destino de streaming | Seis landing pages e player publicados; HTTP 200 confirmado; QA de reprodução e eventos ainda pendente | Player incorporado, links diretos e eventos por faixa |
 | Catálogo / SEO | Metadados, rotas canônicas, sitemap e descoberta orgânica | Correções principais publicadas; expandir páginas e conferir indexação seguem pendentes | `catalogo.html`, `album.html`, `sitemap.xml` |
 | Growth / Conteúdo | Vídeos de música, ganchos e peças curtas | Vídeos 16:9 e dois cortes verticais locais; revisão de legenda e upload pendentes | `exportados-youtube/`, `MARKETING_CONTEUDO.md` |
 | Ads / Analytics | Diagnosticar aquisição e conversões com dados alinhados | Auditoria concluída; requer conexão para execução ao vivo | `PLANO_MARKETING.md` atualizado com recomendações |
@@ -35,7 +35,7 @@ Objetivo: aumentar ouvintes reais e recorrentes. Métrica de clique é sinal int
 - [x] Remover metatags duplicadas em `album.html` e preencher descrição, canonical e cards conforme o álbum carregado em JavaScript, incluindo a imagem de Twitter e URL OG.
 - [x] Trocar no sitemap rotas antigas de busca e URLs com parâmetros redundantes pelas URLs canônicas de faixa (`?faixa=slug`).
 - [ ] Expandir páginas com metadados estáticos às demais faixas do catálogo.
-- [ ] Publicar e verificar a sexta landing page de Bonita Bonita no smartlink e sitemap; as cinco páginas anteriores foram publicadas e verificadas pelo Pages run `46318466844`.
+- [x] Publicar a sexta landing page de Bonita Bonita no smartlink e sitemap; commit `af9bca9`, Pages run `46325054167` concluído e URL respondeu HTTP 200.
 - [ ] Conferir visualmente o site no mobile e confirmar os eventos no GA4 após publicação.
 - [ ] Confirmar no GA4 DebugView, depois de publicar, que os eventos de reprodução chegam à propriedade.
 
