@@ -74,6 +74,7 @@ Objetivo: aumentar ouvintes reais e recorrentes. Métrica de clique é sinal int
 
 - O histórico fornecido mostra Google Ads Demand Gen com R$ 39/dia, R$ 126 de custo, 1,11 mil cliques e 27,4 mil impressões entre 22–26/11/2026. GA4 mostrou 346 cliques de streaming e 282 usuários entre 29/10–25/11/2026. Períodos diferentes: não comparar como taxa de conversão.
 - Nenhum agente deve mudar orçamento, publicar ou responder em contas sem integração conectada e autorização; registrar URL/prova da publicação quando ocorrer.
+- Em 04/12/2026 foi localizada e sugerida a conexão do vidIQ, que oferece publicação/agenda e métricas de YouTube. A sugestão ainda não confirma instalação nem conexão; não usar até a conta estar conectada. O envio dos vídeos e o acesso ao YouTube Studio continuam pendentes.
 - O único worker persistente atualmente é a auditoria semanal no GitHub Actions; ela verifica respostas HTTP de páginas e recursos internos, não mede plays nem publica conteúdo. Agentes de Codex nesta conversa executam tarefas discretas e encerram.
 - Relatório recorrente de Ads/Analytics depende de acesso/API do Google Ads e GA4; publicação social depende de integração autorizada da plataforma. O login de `gh auth login` habilita GitHub, não essas contas.
 - Atualização em 29/11: há MP3s em Downloads e vídeos recém-gerados em `exportados-youtube/`; a afirmação acima descrevia a rodada histórica de 27/11 e não o estado atual. Arquivo de vídeo local não significa upload nem reprodução pública.
