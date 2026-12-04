@@ -31,7 +31,8 @@
     let url;
     try { url = new URL(link.href); } catch { return; }
     const host = url.hostname.toLowerCase();
-    const platform = host.includes('youtube') || host === 'youtu.be' ? 'YouTube'
+    const platform = host === 'music.youtube.com' ? 'YouTube Music'
+      : host.includes('youtube') || host === 'youtu.be' ? 'YouTube'
       : host.includes('spotify') ? 'Spotify'
       : host.includes('apple.com') ? 'Apple Music'
       : host.includes('deezer') ? 'Deezer'
