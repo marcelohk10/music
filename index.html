@@ -166,7 +166,7 @@
         /* ===== RESULTADOS ===== */
         #song-info {
             text-align: center;
-            padding-bottom: 16px;
+            padding-bottom: 12px;
             border-bottom: 1px solid #2a2a2a;
         }
         #artwork {
@@ -214,10 +214,17 @@
             background: #007bff;
         }
         .action-btn.preview {
-            background: #ff7a00;
+            flex: 0 0 auto;
+            min-width: auto;
+            padding: 7px 12px;
+            border: 1px solid #ff7a00;
+            background: transparent;
+            color: #ffad66;
+            font-size: 0.84rem;
         }
         .action-btn.preview.is-playing {
-            background: #d95f00;
+            border-color: #d95f00;
+            color: #ff7a00;
         }
         .action-btn:active {
             transform: scale(0.95);
@@ -227,18 +234,54 @@
         #links-container {
             display: flex;
             flex-direction: column;
-            gap: 8px;
-            margin: 16px 0;
+            gap: 4px;
+            margin: 8px 0;
+        }
+        #additional-links-container {
+            display: flex;
+            flex-direction: column;
+            gap: 4px;
+            margin: 8px 0 16px;
+        }
+        #extra-platforms-title {
+            margin: 0;
+            color: #b3b3b3;
+            font-size: 0.78rem;
+            font-weight: 700;
+            letter-spacing: 0.06em;
+            text-transform: uppercase;
+        }
+        .main-listen-btn {
+            width: 100%;
+            min-height: 48px;
+            margin: 6px 0 4px;
+            border: 0;
+            border-radius: 12px;
+            background: linear-gradient(135deg, #1DB954, #1aa34a);
+            box-shadow: 0 4px 12px rgba(29,185,84,0.25);
+            color: #fff;
+            font-size: 1.05rem;
+            font-weight: 800;
+            text-decoration: none;
+        }
+        .main-listen-btn:hover { opacity: 0.92; }
+        .main-listen-btn:focus-visible,
+        .platform-btn:focus-visible,
+        .action-btn:focus-visible {
+            outline: 2px solid #fff;
+            outline-offset: 2px;
         }
         .platform-btn {
             display: flex;
             align-items: center;
             justify-content: space-between;
-            padding: 16px 20px;
+            min-height: 32px;
+            padding: 5px 12px;
             background: #1e1e1e;
-            border-radius: 12px;
+            border-radius: 9px;
             text-decoration: none;
             color: #fff;
+            font-size: 0.88rem;
             font-weight: 600;
             transition: background 0.2s, transform 0.1s;
             border: 1px solid transparent;
@@ -274,7 +317,7 @@
         .tiktokMusic .platform-name::before { color: #FF0050; }
         .tidal .platform-name::before { color: #00ffff; }
         .platform-btn.preferred {
-            order: -1;
+            order: 0;
             border-color: #1DB954;
             background: linear-gradient(90deg, rgba(29,185,84,0.14), #1e1e1e 46%);
         }
@@ -528,6 +571,20 @@
             .card { padding: 16px; }
             .header h1 { font-size: 1.4rem; }
             #song-title { font-size: 1.3rem; }
+            body.song-landing { padding: 8px; }
+            body.song-landing .header { margin-bottom: 8px; }
+            body.song-landing .header h1 { font-size: 1.25rem; }
+            body.song-landing .header p { display: none; }
+            body.song-landing .header > a { margin-top: 5px !important; padding: 5px 10px !important; font-size: .78rem !important; }
+            body.song-landing #song-info { padding: 12px 14px 10px; margin-bottom: 12px; }
+            body.song-landing #artwork { width: 92px; height: 92px; margin-bottom: 5px; }
+            body.song-landing #song-title { font-size: 1.18rem; margin-bottom: 2px; }
+            body.song-landing #song-artist { font-size: .9rem; margin-bottom: 5px; }
+            body.song-landing .main-listen-btn { min-height: 44px; font-size: 1rem; margin: 4px 0; }
+            body.song-landing #links-container { gap: 3px; margin: 6px 0; }
+            body.song-landing .platform-btn { min-height: 29px; padding: 4px 10px; font-size: .82rem; }
+            body.song-landing .action-buttons { gap: 7px; }
+            body.song-landing .action-btn.preview { min-height: 32px; padding: 5px 10px; }
             .album-grid {
                 grid-template-columns: 1fr 1fr;
                 gap: 8px;
@@ -560,14 +617,19 @@
             <img id="artwork" src="" alt="Capa" />
             <h2 id="song-title"></h2>
             <p id="song-artist"></p>
+            <a id="primary-listen-button" class="action-btn main-listen-btn" href="#" target="_blank" rel="noopener noreferrer" style="display: none;">Ouvir música completa</a>
+            <div id="links-container" aria-label="Ouvir em outra plataforma"></div>
             <div class="action-buttons">
-                <button id="share-button" class="action-btn share" style="display: none;">📤 Compartilhar</button>
                 <button id="preview-button" class="action-btn preview" style="display: none;">▶ Ouvir prévia</button>
+                <button id="share-button" class="action-btn share" style="display: none;">📤 Compartilhar</button>
             </div>
         </div>
 
         <div class="card" id="links-card">
-            <div id="links-container"></div>
+            <div id="extra-platforms-section" style="display: none;">
+                <h3 id="extra-platforms-title">Mais plataformas</h3>
+                <div id="additional-links-container"></div>
+            </div>
             <div id="social-links-container">
                 <h3>📲 Usar esta música em seu post</h3>
                 <div id="social-buttons"></div>
@@ -613,12 +675,15 @@
     const songTitle = document.getElementById('song-title');
     const songArtist = document.getElementById('song-artist');
     const linksContainer = document.getElementById('links-container');
+    const additionalLinksContainer = document.getElementById('additional-links-container');
+    const extraPlatformsSection = document.getElementById('extra-platforms-section');
     const socialLinksContainer = document.getElementById('social-links-container');
     const socialBtns = document.getElementById('social-buttons');
     const embedContainer = document.getElementById('embed-container');
     const embedContent = document.getElementById('embed-content');
     const shareBtn = document.getElementById('share-button');
     const previewBtn = document.getElementById('preview-button');
+    const primaryListenBtn = document.getElementById('primary-listen-button');
     const albumGrid = document.getElementById('album-grid');
 
     // ----- PARÂMETROS DA URL -----
@@ -643,6 +708,7 @@
 
     const artistaUrl = normalizeUrlText(params.get('artista'));
     const musicaUrl = normalizeUrlText(params.get('musica'));
+    if (artistaUrl && musicaUrl) document.body.classList.add('song-landing');
     const artworkUrl = params.get('artwork_url');
     const tiktokUrl = params.get('tiktok_url');
     const instagramUrl = params.get('ig_url');
@@ -698,6 +764,11 @@
     let currentSong = '';
     let currentPreviewUrl = '';
     let previewAudio = null;
+    let previewCTARevealed = false;
+    const availablePlatformLinks = new Map();
+    const directPlatformLinks = new Map();
+    const PLATFORM_LIST_ORDER = ['Spotify', 'Apple Music', 'YouTube Music', 'Deezer', 'TikTok Music', 'Amazon Music', 'SoundCloud', 'Tidal'];
+    const PRIMARY_PLATFORM_LIST = ['Spotify', 'Apple Music', 'YouTube Music', 'Deezer', 'TikTok Music'];
 
     // ========================================================================
     //  LANÇAMENTOS REAIS DO MARCELO HACKER
@@ -774,7 +845,7 @@
     // ========================================================================
     function trackEvent(eventName, params = {}) {
         if (typeof gtag === 'function') {
-            gtag('event', eventName, { ...params, transport: 'beacon' });
+            gtag('event', eventName, { ...params, transport_type: 'beacon', transport: 'beacon' });
         }
         if (typeof ttq !== 'undefined' && ttq.track) {
             ttq.track(eventName, params);
@@ -785,20 +856,22 @@
     }
 
     function openTrackedLink(url, eventName, extraParams = {}) {
-        let newWindow = null;
-        try {
-            newWindow = window.open(url, '_blank', 'noopener,noreferrer');
-        } catch (e) {}
-        if (!newWindow) {
-            setTimeout(() => window.open(url, '_blank', 'noopener,noreferrer'), 100);
-        }
         trackEvent(eventName, {
             ...extraParams,
             destination_url: url,
             musica: currentSong || songInput.value || '',
             artista: currentArtist || artistInput.value || '',
-            source: 'manual'
+            source: 'manual',
+            transport_type: 'beacon'
         });
+
+        let newWindow = null;
+        try {
+            newWindow = window.open('about:blank', '_blank');
+            if (newWindow) newWindow.opener = null;
+        } catch (e) {}
+        if (newWindow) setTimeout(() => { try { newWindow.location.replace(url); } catch (e) {} }, 150);
+        else setTimeout(() => { window.location.assign(url); }, 150);
     }
 
     // ========================================================================
@@ -1013,24 +1086,105 @@
         markPreferredPlatform(name);
     }
 
-    function createPlatformButton(name, url, cssClass) {
-        const a = document.createElement('a');
+    function isAppleMobileDevice() {
+        const ua = navigator.userAgent || '';
+        const isIPadOS = navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1;
+        return /iPhone|iPad|iPod/i.test(ua) || isIPadOS;
+    }
+
+    function sortPlatformButtons() {
+        const buttons = [
+            ...linksContainer.querySelectorAll('.platform-btn'),
+            ...additionalLinksContainer.querySelectorAll('.platform-btn')
+        ];
+        buttons.sort((a, b) => {
+            const aIndex = PLATFORM_LIST_ORDER.indexOf(a.dataset.platform);
+            const bIndex = PLATFORM_LIST_ORDER.indexOf(b.dataset.platform);
+            return (aIndex < 0 ? PLATFORM_LIST_ORDER.length : aIndex) - (bIndex < 0 ? PLATFORM_LIST_ORDER.length : bIndex);
+        });
+        buttons.forEach(button => {
+            const destination = PRIMARY_PLATFORM_LIST.includes(button.dataset.platform)
+                ? linksContainer
+                : additionalLinksContainer;
+            destination.appendChild(button);
+        });
+        extraPlatformsSection.style.display = additionalLinksContainer.children.length ? 'block' : 'none';
+    }
+
+    function updatePrimaryListenButton() {
+        const requestedOrder = isAppleMobileDevice()
+            ? (directPlatformLinks.has('Apple Music')
+                ? ['Apple Music', 'Spotify', ...PLATFORM_LIST_ORDER.filter(name => name !== 'Apple Music' && name !== 'Spotify')]
+                : ['Spotify', ...PLATFORM_LIST_ORDER.filter(name => name !== 'Spotify' && name !== 'Apple Music'), 'Apple Music'])
+            : ['Spotify', ...PLATFORM_LIST_ORDER.filter(name => name !== 'Spotify')];
+        const selectedPlatform = requestedOrder.find(name => availablePlatformLinks.has(name));
+        if (!selectedPlatform) {
+            primaryListenBtn.style.display = 'none';
+            primaryListenBtn.removeAttribute('href');
+            delete primaryListenBtn.dataset.platform;
+            return;
+        }
+
+        primaryListenBtn.href = availablePlatformLinks.get(selectedPlatform);
+        primaryListenBtn.dataset.platform = selectedPlatform;
+        primaryListenBtn.textContent = previewCTARevealed ? 'Gostou? Ouça completa' : 'Ouvir música completa';
+        primaryListenBtn.setAttribute('aria-label', `Ouvir ${currentSong} no ${selectedPlatform}`);
+        primaryListenBtn.style.display = 'flex';
+    }
+
+    function revealFullListenPrompt() {
+        if (previewCTARevealed) return;
+        previewCTARevealed = true;
+        updatePrimaryListenButton();
+    }
+
+    primaryListenBtn.addEventListener('click', () => {
+        const platform = primaryListenBtn.dataset.platform;
+        if (!platform || !primaryListenBtn.href) return;
+        rememberPreferredStreaming(platform);
+        trackEvent('click_streaming', {
+            link_tipo: platform,
+            plataforma: platform,
+            musica: currentSong,
+            artista: currentArtist,
+            destination_url: primaryListenBtn.href,
+            source: 'main_cta',
+            transport_type: 'beacon'
+        });
+    });
+
+    function createPlatformButton(name, url, cssClass, isDirect = false) {
+        const a = Array.from(document.querySelectorAll('#links-container .platform-btn, #additional-links-container .platform-btn'))
+            .find(button => button.dataset.platform === name) || document.createElement('a');
         a.className = 'platform-btn ' + cssClass;
         a.dataset.platform = name;
         a.innerHTML = '<span class="platform-name">' + name + '</span><span class="click-arrow">➜</span>';
-        a.href = '#';
-        a.addEventListener('click', (e) => {
-            e.preventDefault();
-            rememberPreferredStreaming(name);
-            openTrackedLink(url, 'click_streaming', {
-                link_tipo: name,
-                plataforma: name,
-                musica: currentSong,
-                artista: currentArtist
+        a.href = url;
+        a.target = '_blank';
+        a.rel = 'noopener noreferrer';
+        availablePlatformLinks.set(name, url);
+        if (isDirect) directPlatformLinks.set(name, url);
+        else directPlatformLinks.delete(name);
+        if (!a.dataset.trackingAttached) {
+            a.dataset.trackingAttached = 'true';
+            a.addEventListener('click', () => {
+                const platformName = a.dataset.platform;
+                rememberPreferredStreaming(platformName);
+                trackEvent('click_streaming', {
+                    link_tipo: platformName,
+                    plataforma: platformName,
+                    musica: currentSong,
+                    artista: currentArtist,
+                    destination_url: a.href,
+                    source: 'platform_list',
+                    transport_type: 'beacon'
+                });
             });
-        });
-        linksContainer.appendChild(a);
+        }
+        if (!a.parentElement) linksContainer.appendChild(a);
         if (getPreferredStreaming() === name) markPreferredPlatform(name);
+        sortPlatformButtons();
+        updatePrimaryListenButton();
     }
     function createSocialButton(text, url, cssClass) {
         const a = document.createElement('a');
@@ -1065,6 +1219,14 @@
         loading.style.display = 'block';
         resultsContainer.style.display = 'none';
         linksContainer.innerHTML = '';
+        additionalLinksContainer.innerHTML = '';
+        extraPlatformsSection.style.display = 'none';
+        availablePlatformLinks.clear();
+        primaryListenBtn.style.display = 'none';
+        primaryListenBtn.removeAttribute('href');
+        delete primaryListenBtn.dataset.platform;
+        primaryListenBtn.textContent = 'Ouvir música completa';
+        previewCTARevealed = false;
         socialBtns.innerHTML = '';
         artwork.style.display = 'none';
         previewBtn.style.display = 'none';
@@ -1080,6 +1242,31 @@
         const query = `${artist} ${song}`.normalize('NFC');
         const fallbackQuery = withoutAccents(query);
         trackEvent('search_submitted', { artista: artist, musica: song, query });
+
+        // Mostra já o caminho até às plataformas. As consultas externas abaixo
+        // só trocam a busca por um link direto quando confirmam a faixa exata.
+        songTitle.textContent = song;
+        songArtist.textContent = artist;
+        if (!artwork.style.display || artwork.style.display === 'none') {
+            showArtwork(artworkUrl || '');
+            updateMetaTags(song, `${artist} - Ouça agora`, artwork.src);
+        }
+        const initialPlatforms = [
+            { name: 'Spotify', url: `https://open.spotify.com/search/${encodeURIComponent(query)}`, cls: 'spotify' },
+            { name: 'Apple Music', url: (knownRelease && knownRelease.appleMusic) || `https://music.apple.com/br/search?term=${encodeURIComponent(query)}`, cls: 'appleMusic', direct: Boolean(knownRelease && knownRelease.appleMusic) },
+            { name: 'YouTube Music', url: (knownRelease && knownRelease.youtubeMusic) || `https://music.youtube.com/search?q=${encodeURIComponent(query)}`, cls: 'youtubeMusic', direct: Boolean(knownRelease && knownRelease.youtubeMusic) },
+            { name: 'Deezer', url: `https://www.deezer.com/search/${encodeURIComponent(query)}`, cls: 'deezer' },
+            { name: 'TikTok Music', url: `https://www.tiktok.com/search/music?q=${encodeURIComponent(query)}`, cls: 'tiktokMusic' },
+            { name: 'Amazon Music', url: `https://music.amazon.com.br/search/${encodeURIComponent(query)}`, cls: 'amazonMusic' },
+            { name: 'SoundCloud', url: `https://soundcloud.com/search/sounds?q=${encodeURIComponent(query)}`, cls: 'soundCloud' },
+            { name: 'Tidal', url: `https://listen.tidal.com/search?q=${encodeURIComponent(query)}`, cls: 'tidal' }
+        ];
+        initialPlatforms.forEach(platform => createPlatformButton(platform.name, platform.url, platform.cls, platform.direct || false));
+        sortPlatformButtons();
+        updatePrimaryListenButton();
+        resultsContainer.style.display = 'block';
+        loading.style.display = 'none';
+        trackEvent('results_rendered', { musica: currentSong, artista: currentArtist });
 
         // 1. iTunes
         let appleButtonAdded = false;
@@ -1107,7 +1294,7 @@
                 }
                 const appleUrl = track.trackViewUrl || (knownRelease && knownRelease.appleMusic);
                 if (appleUrl) {
-                    createPlatformButton('Apple Music', appleUrl, 'appleMusic');
+                    createPlatformButton('Apple Music', appleUrl, 'appleMusic', true);
                     appleButtonAdded = true;
                 }
             } else {
@@ -1121,8 +1308,10 @@
             songArtist.textContent = artist;
         }
 
-        if (!appleButtonAdded && knownRelease && knownRelease.appleMusic) {
-            createPlatformButton('Apple Music', knownRelease.appleMusic, 'appleMusic');
+        if (!appleButtonAdded) {
+            const appleFallbackUrl = (knownRelease && knownRelease.appleMusic)
+                || `https://music.apple.com/br/search?term=${encodeURIComponent(query)}`;
+            createPlatformButton('Apple Music', appleFallbackUrl, 'appleMusic', Boolean(knownRelease && knownRelease.appleMusic));
         }
 
         if (!artwork.style.display || artwork.style.display === 'none') {
@@ -1132,12 +1321,17 @@
         }
 
         // 2. Deezer
+        let deezerButtonAdded = false;
         try {
             let deezerData = await searchDeezer(query);
             if (!deezerData && fallbackQuery !== query) {
                 deezerData = await searchDeezer(fallbackQuery);
             }
-            if (deezerData) {
+            const normalizeDeezerMatch = value => withoutAccents(value || '').toLowerCase().replace(/[^a-z0-9]+/g, ' ').trim();
+            const deezerMatchesTrack = deezerData
+                && normalizeDeezerMatch(deezerData.artist && deezerData.artist.name) === normalizeDeezerMatch(artist)
+                && normalizeDeezerMatch(deezerData.title) === normalizeDeezerMatch(song);
+            if (deezerMatchesTrack) {
                 if ((!artwork.style.display || artwork.style.display === 'none') && deezerData.album) {
                     showArtwork(deezerData.album.cover_big || deezerData.album.cover_medium);
                     updateMetaTags(song, `${artist} - Ouça agora`, artwork.src);
@@ -1147,25 +1341,22 @@
                     previewBtn.style.display = 'block';
                     previewBtn.textContent = '▶ Ouvir prévia';
                 }
-                createPlatformButton('Deezer', deezerData.link, 'deezer');
+                createPlatformButton('Deezer', deezerData.link, 'deezer', true);
+                deezerButtonAdded = true;
             }
         } catch (e) { console.warn('Deezer error:', e); }
+        if (!deezerButtonAdded) {
+            createPlatformButton('Deezer', `https://www.deezer.com/search/${encodeURIComponent(query)}`, 'deezer');
+        }
 
         if (!artwork.style.display || artwork.style.display === 'none') {
             showArtwork('');
             updateMetaTags(song, `${artist} - Ouça agora`, artwork.src);
         }
 
-        // 3. Plataformas fixas
-        const platforms = [
-            { name: 'Spotify', url: `https://open.spotify.com/search/${encodeURIComponent(query)}`, cls: 'spotify' },
-            { name: 'YouTube Music', url: (knownRelease && knownRelease.youtubeMusic) || `https://music.youtube.com/search?q=${encodeURIComponent(query)}`, cls: 'youtubeMusic' },
-            { name: 'TikTok Music', url: `https://www.tiktok.com/search/music?q=${encodeURIComponent(query)}`, cls: 'tiktokMusic' },
-            { name: 'Amazon Music', url: `https://music.amazon.com.br/search/${encodeURIComponent(query)}`, cls: 'amazonMusic' },
-            { name: 'SoundCloud', url: `https://soundcloud.com/search/sounds?q=${encodeURIComponent(query)}`, cls: 'soundCloud' },
-            { name: 'Tidal', url: `https://listen.tidal.com/search?q=${encodeURIComponent(query)}`, cls: 'tidal' }
-        ];
-        platforms.forEach(p => createPlatformButton(p.name, p.url, p.cls));
+        // 3. Atualiza a ordem e o destino principal após as confirmações das APIs.
+        sortPlatformButtons();
+        updatePrimaryListenButton();
 
         // 4. Links sociais
         let hasSocial = false;
@@ -1204,6 +1395,11 @@
                 previewAudio.onended = () => {
                     previewBtn.textContent = '▶ Ouvir prévia';
                     previewBtn.classList.remove('is-playing');
+                    trackEvent('previa_fim', { musica: currentSong, artista: currentArtist, link_tipo: 'Preview iTunes' });
+                    revealFullListenPrompt();
+                };
+                previewAudio.ontimeupdate = () => {
+                    if (previewAudio.currentTime >= 20) revealFullListenPrompt();
                 };
             }
             if (previewAudio.paused) {
@@ -1224,7 +1420,6 @@
 
         resultsContainer.style.display = 'block';
         loading.style.display = 'none';
-        trackEvent('results_rendered', { musica: currentSong, artista: currentArtist });
     }
 
     // ----- ITUNES E DEEZER (JSONP: funciona também no HTML local) -----
@@ -1298,7 +1493,7 @@
     // ========================================================================
     //  CARREGAMENTO INICIAL
     // ========================================================================
-    window.addEventListener('load', () => {
+    document.addEventListener('DOMContentLoaded', () => {
         // Renderiza álbuns fixos
         renderAlbums();
 
