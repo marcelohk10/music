@@ -55,3 +55,10 @@
 - Em `ouvir.html` e nas páginas estáticas, o evento existente `click_streaming` padroniza `link_tipo`/`plataforma`, preserva o rótulo do CTA, distingue busca de link direto e envia UTM/GCLID da página de entrada. A publicação foi confirmada por HTTP; não houve acesso ao DebugView/GA4 para confirmar chegada dos eventos.
 - A home ganhou descrição de busca e deixou de limitar o zoom móvel. `scripts/audit_site.mjs` agora inclui todas as rotas do sitemap e seus recursos internos; continua sendo uma checagem HTTP, sem confirmar players, eventos, plays ou ouvintes.
 - O código está publicado no GitHub Pages. Não há crescimento de audiência ou dados de reprodução confirmados; o navegador de YouTube Studio e a propriedade GA4 não estavam conectados nesta sessão.
+
+## Checagem dos destinos públicos (04/12/2026)
+
+- As seis páginas prioritárias responderam HTTP 200. Os seis vídeos oficiais ligados a elas também foram confirmados via oEmbed do YouTube, que retornou os títulos correspondentes e o canal “Marcelo Hacker - Topic”.
+- Esses sinais confirmam que páginas e vídeos estão disponíveis, mas não provam reprodução iniciada no player incorporado, streams de áudio ou novos ouvintes.
+- A automação do navegador retornou “The browser access host is unavailable”. Os MP4s de Bela Tchau e Você Vai Ouvir? continuam locais e ainda não publicados; enviar ao canal e consultar YouTube Studio permanece pendente.
+- Depois dessa checagem, o smartlink e as seis páginas prioritárias passaram a oferecer links diretos para YouTube Music usando os mesmos IDs dos vídeos oficiais. O evento de saída distingue YouTube Music de YouTube. Os seis links YT Music responderam HTTP 200; o link de Noite Sem Lua foi confirmado pelo oEmbed com título e canal corretos. Publicação do site: commit f635dde, run 47330944688 concluído; as oito URLs públicas conferidas responderam HTTP 200. Nenhum crescimento de streams ou ouvintes foi medido.

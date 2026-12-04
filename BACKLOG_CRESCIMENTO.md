@@ -77,3 +77,16 @@ Objetivo: aumentar ouvintes reais e recorrentes. Métrica de clique é sinal int
 - O único worker persistente atualmente é a auditoria semanal no GitHub Actions; ela verifica respostas HTTP de páginas e recursos internos, não mede plays nem publica conteúdo. Agentes de Codex nesta conversa executam tarefas discretas e encerram.
 - Relatório recorrente de Ads/Analytics depende de acesso/API do Google Ads e GA4; publicação social depende de integração autorizada da plataforma. O login de `gh auth login` habilita GitHub, não essas contas.
 - Atualização em 29/11: há MP3s em Downloads e vídeos recém-gerados em `exportados-youtube/`; a afirmação acima descrevia a rodada histórica de 27/11 e não o estado atual. Arquivo de vídeo local não significa upload nem reprodução pública.
+
+## Verificação de destino — 04/12/2026
+
+- As seis páginas prioritárias responderam HTTP 200 em 04/12/2026.
+- Os seis IDs de YouTube ligados a essas páginas responderam ao endpoint público oEmbed com os títulos esperados e autor “Marcelo Hacker - Topic”. Isso confirma que os vídeos estão disponíveis como recursos públicos do YouTube; não confirma que o player dentro das páginas funcione em todos os navegadores nem conta reproduções.
+- A sessão CUA desta rodada retornou “The browser access host is unavailable”; por isso nenhum upload ao canal pôde ser feito. Não há publicação dos novos MP4s nesta rodada.
+- Próximo passo de maior impacto ainda é publicar os dois vídeos longos e os seis Shorts, e depois medir retenção/ouvintes no YouTube Studio; o acesso ao canal precisa estar disponível para concluir isso.
+
+## Link direto YouTube Music publicado — 04/12/2026
+
+- Adicionado link YouTube Music com o mesmo ID do vídeo oficial nas seis páginas de faixa e no smartlink. Os seis endereços music.youtube.com/watch?v=… responderam HTTP 200; o link de Noite Sem Lua foi validado também pelo oEmbed com o título correspondente.
+- O evento GA4 agora classifica music.youtube.com como YouTube Music, separado de YouTube. Commit f635dde; GitHub Pages run 47330944688 concluído com sucesso; smartlink, seis páginas e script público responderam HTTP 200.
+- Isso reduz um passo para quem prefere YouTube Music. Ainda não há confirmação de aumento de streams ou ouvintes.
