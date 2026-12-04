@@ -1153,12 +1153,12 @@
         });
     });
 
-    function createPlatformButton(name, url, cssClass, isDirect = false) {
+    function createPlatformButton(name, url, cssClass, isDirect = false, displayName = name) {
         const a = Array.from(document.querySelectorAll('#links-container .platform-btn, #additional-links-container .platform-btn'))
             .find(button => button.dataset.platform === name) || document.createElement('a');
         a.className = 'platform-btn ' + cssClass;
         a.dataset.platform = name;
-        a.innerHTML = '<span class="platform-name">' + name + '</span><span class="click-arrow">➜</span>';
+        a.innerHTML = '<span class="platform-name">' + displayName + '</span><span class="click-arrow">➜</span>';
         a.href = url;
         a.target = '_blank';
         a.rel = 'noopener noreferrer';
@@ -1256,12 +1256,12 @@
             { name: 'Apple Music', url: (knownRelease && knownRelease.appleMusic) || `https://music.apple.com/br/search?term=${encodeURIComponent(query)}`, cls: 'appleMusic', direct: Boolean(knownRelease && knownRelease.appleMusic) },
             { name: 'YouTube Music', url: (knownRelease && knownRelease.youtubeMusic) || `https://music.youtube.com/search?q=${encodeURIComponent(query)}`, cls: 'youtubeMusic', direct: Boolean(knownRelease && knownRelease.youtubeMusic) },
             { name: 'Deezer', url: `https://www.deezer.com/search/${encodeURIComponent(query)}`, cls: 'deezer' },
-            { name: 'TikTok Music', url: `https://www.tiktok.com/search/music?q=${encodeURIComponent(query)}`, cls: 'tiktokMusic' },
+            { name: 'TikTok Music', displayName: 'TikTok · sons', url: `https://www.tiktok.com/search/music?q=${encodeURIComponent(query)}`, cls: 'tiktokMusic' },
             { name: 'Amazon Music', url: `https://music.amazon.com.br/search/${encodeURIComponent(query)}`, cls: 'amazonMusic' },
             { name: 'SoundCloud', url: `https://soundcloud.com/search/sounds?q=${encodeURIComponent(query)}`, cls: 'soundCloud' },
             { name: 'Tidal', url: `https://listen.tidal.com/search?q=${encodeURIComponent(query)}`, cls: 'tidal' }
         ];
-        initialPlatforms.forEach(platform => createPlatformButton(platform.name, platform.url, platform.cls, platform.direct || false));
+        initialPlatforms.forEach(platform => createPlatformButton(platform.name, platform.url, platform.cls, platform.direct || false, platform.displayName || platform.name));
         sortPlatformButtons();
         updatePrimaryListenButton();
         resultsContainer.style.display = 'block';
