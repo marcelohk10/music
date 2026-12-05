@@ -1241,7 +1241,11 @@
 
         const query = `${artist} ${song}`.normalize('NFC');
         const fallbackQuery = withoutAccents(query);
-        trackEvent('search_submitted', { artista: artist, musica: song, query });
+        // URL landings load this function automatically; do not count them as
+        // a user-initiated search. song_landing_view tracks those entries.
+        if (!artistaUrl || !musicaUrl) {
+            trackEvent('search_submitted', { artista: artist, musica: song, query });
+        }
 
         // Mostra já o caminho até às plataformas. As consultas externas abaixo
         // só trocam a busca por um link direto quando confirmam a faixa exata.

@@ -102,3 +102,10 @@ Objetivo: aumentar ouvintes reais e recorrentes. Métrica de clique é sinal int
 - A busca pública do Spotify para Noite Sem Lua (Ao Vivo) não expôs um Spotify track ID; não inventar link direto. O fallback existente de busca permanece.
 - [x] Corrigir a etiqueta TikTok Music no smartlink para “TikTok · sons”; preservar URL e `link_tipo: TikTok Music` para manter a série histórica do GA4. O serviço standalone encerrou em 28/11/2024; a URL atual abre a busca de músicas do TikTok. Fonte: TechCrunch, 24/09/2024, https://techcrunch.com/2024/09/24/bytedance-is-shutting-down-tiktok-music-globally/.
 - A API oficial da Apple confirmou Amor Eterno (Remix) por Marcelo Hacker no storefront brasileiro (track ID 1829435033, streamable). A landing page usava `/us/song/`; corrigida para o link `/br/album/` da faixa. Revisão das demais plataformas e versões nas cinco faixas continua aberta.
+
+## GA4 — leitura das capturas de 03–04/12/2026
+
+- O relatório mostra média de engajamento de 5 s e 0,28 sessões engajadas por usuário ativo. No período: 3,1 mil visualizações; cerca de 1,8 mil `page_view_song`/`song_landing_view`; `click_streaming` teve 37 eventos e 26 usuários.
+- `Noite Sem Lua (Ao Vivo)` lidera com 29 cliques de streaming e 22 usuários; por destino: Spotify 17, Apple Music 10, YouTube Music 5, Deezer 3, Amazon Music 2. São cliques de saída, não reproduções confirmadas.
+- O código disparava `search_submitted` também ao abrir uma página com `?artista=...&musica=...`; o relatório tinha cerca de 1,8 mil desses eventos, próximo ao volume de entradas por URL. Corrigido para contar apenas buscas iniciadas no formulário. O período inclui dados anteriores e posteriores ao deploy mobile; não serve sozinho para medir o efeito da mudança.
+- A captura do Google Ads para 02–04/12 mostra `click_streaming` importado do GA4, ativo e marcado como Principal, mas “Incluída nas metas da conta: Não”; aparecem 17,99 em Todas as conversões e valor 2,00. Esse evento é clique de saída, não play. Não sabemos se a campanha usa meta específica; conferir a meta da campanha antes de mudar a otimização. Período diferente do GA4, então não comparar contagens diretamente.
