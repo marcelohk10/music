@@ -27,7 +27,7 @@ Objetivo: aumentar ouvintes reais e recorrentes. Métrica de clique é sinal int
 - [x] Configurar auditoria automática semanal e manual de páginas/recursos internos em `.github/workflows/site-audit.yml` e `scripts/audit_site.mjs`; validar execução concluída com sucesso em 27/11/2026 (run `45931089711`).
 - [x] Ampliar o script da auditoria para descobrir e consultar todas as rotas listadas no sitemap e os recursos internos dessas páginas; a rotina continua verificando HTTP, não reprodução.
 - [x] Padronizar o evento de saída da página individual com música, artista, tipo de link e destino.
-- [ ] Revisar cada destino nas cinco faixas mais clicadas e confirmar versão: Amor Eterno (Remix), Noite Sem Lua (Ao Vivo), Calorê, Enganar a Dor (Remix) e Bandido Acústico.
+- [ ] Revisar todos os destinos nas cinco faixas mais clicadas e confirmar versão: Amor Eterno (Remix), Noite Sem Lua (Ao Vivo), Calorê, Enganar a Dor (Remix) e Bandido Acústico. Apple Music confirmado no storefront BRA pela API oficial para as cinco (IDs 1829435033, 1829435034, 6793701992, 1829435014, 6768765445; artista/títulos correspondentes e `isStreamable=true`); ainda falta confirmar os demais destinos/plataformas.
 - [x] Criar páginas estáticas de compartilhamento com metadados sociais, link oficial de YouTube e evento GA4 para as seis faixas prioritárias (`faixas/*.html`).
 - [x] Incorporar player oficial nessas páginas e registrar início, marcos de 25/50/75% de cobertura assistida estimada e conclusão após cobertura estimada de 90%, separados do clique/abertura.
 - [x] Padronizar `link_tipo`/`plataforma`, preservar rótulo do CTA, distinguir busca de link direto e propagar UTM/GCLID em `ouvir.html` e nas landing pages estáticas.
