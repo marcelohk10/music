@@ -426,6 +426,11 @@
             text-underline-offset: .2em;
         }
         .listen-next[hidden] { display: none; }
+        .discovery-link {
+            display: block;
+            width: fit-content;
+            font-weight: 600;
+        }
         .song-landing #home-listen {
             display: none;
         }
@@ -609,6 +614,7 @@
         </div>
         <a class="action-btn main-listen-btn" id="home-streaming" href="https://music.youtube.com/watch?v=Veb96I91BVA" target="_blank" rel="noopener">Ouvir no YouTube Music</a>
         <a class="listen-next" id="home-next" href="?artista=Marcelo%20Hacker&amp;musica=Bandido%20Ac%C3%BAstico">Prefere sertanejo? Ouça Bandido Acústico →</a>
+        <a class="listen-next discovery-link" id="home-discovery" href="ouvir.html?faixa=bandido-acustico">Escolha outra música pelo seu clima →</a>
     </section>
 
     <!-- ========== BUSCA ========== -->
@@ -633,6 +639,7 @@
                 <button id="share-button" class="action-btn share" style="display: none;">📤 Compartilhar</button>
             </div>
             <a class="listen-next" id="song-next" hidden></a>
+            <a class="listen-next discovery-link" id="song-discovery" href="ouvir.html" hidden>Explore mais músicas de Marcelo Hacker →</a>
         </div>
 
         <div class="card" id="links-card">
@@ -703,6 +710,7 @@
     const songPlayer = document.getElementById('song-player');
     const songInfo = document.getElementById('song-info');
     const songNext = document.getElementById('song-next');
+    const songDiscovery = document.getElementById('song-discovery');
 
     // ----- PARÂMETROS DA URL -----
     const params = new URLSearchParams(window.location.search);
@@ -1054,13 +1062,14 @@
 
     function recommendNextSong(artist, song) {
         songNext.hidden = withoutAccents(artist).toLowerCase() !== 'marcelo hacker';
+        songDiscovery.hidden = songNext.hidden;
         if (songNext.hidden) return;
-        const next = withoutAccents(song).toLowerCase().includes('noite sem lua')
-            ? 'Bandido Acústico'
-            : 'Noite Sem Lua (Ao Vivo)';
+        const isNoiteSemLua = withoutAccents(song).toLowerCase().includes('noite sem lua');
+        const next = isNoiteSemLua ? 'Bandido Acústico' : 'Noite Sem Lua (Ao Vivo)';
         songNext.dataset.track = next;
         songNext.href = '?' + new URLSearchParams({ artista: 'Marcelo Hacker', musica: next });
         songNext.textContent = `Outra para ouvir: ${next} →`;
+        songDiscovery.href = isNoiteSemLua ? 'ouvir.html?faixa=bandido-acustico' : 'ouvir.html';
     }
 
     function extractYouTubeId(input) {
@@ -1599,6 +1608,12 @@
         }));
         songNext.addEventListener('click', () => gtag('event', 'click_next_track', {
             musica: currentSong, next_track: songNext.dataset.track, cta_position: 'song'
+        }));
+        document.getElementById('home-discovery').addEventListener('click', () => gtag('event', 'open_music_discovery', {
+            musica: 'Noite Sem Lua (Ao Vivo)', cta_position: 'home', transport_type: 'beacon'
+        }));
+        songDiscovery.addEventListener('click', () => gtag('event', 'open_music_discovery', {
+            musica: currentSong, cta_position: 'song', transport_type: 'beacon'
         }));
         searchBtn.addEventListener('click', searchMusic);
         artistInput.addEventListener('keydown', (e) => { if (e.key === 'Enter') searchMusic(); });

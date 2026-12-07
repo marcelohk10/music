@@ -126,3 +126,9 @@ Objetivo: aumentar ouvintes reais e recorrentes. Métrica de clique é sinal int
 | `click_next_track` | Clique para conhecer a faixa sugerida, registrada em `next_track`. |
 
 Comparar a primeira semana completa após a publicação com a linha de base pelo mesmo canal e por faixa. Usar sessões com pelo menos um evento, divididas pelas sessões de entrada, para obter as taxas de play, 30 segundos, saída para link direto e próxima faixa. Conferir a chegada dos eventos antes de interpretar as diferenças. Na leitura de `youtube_playback_started`, separar a home e as páginas de faixa com `player_location` para que os eventos de outras páginas não entrem no mesmo funil. O tempo do player não comprova som audível, contagem pública do YouTube nem reprodução em outro serviço. Conferir ouvintes e streams nos painéis dos artistas, por música e período.
+
+## Descoberta e compartilhamento — 07/12/2026
+
+- A home e as páginas de faixa com parâmetros apontam para `ouvir.html`. A página de descoberta reúne seis vídeos oficiais num player e oferece escolhas por clima: saudade, acústico, cantar junto e levantar o astral. Os links de cada faixa continuam acessíveis no HTML e por endereço próprio para quem chega pela busca.
+- `open_music_discovery` mede a abertura pela home ou por uma faixa. `discovery_track_selected` inclui `selection_method` e, nas escolhas de clima, `mood`. `discovery_second_track_played` dispara uma vez quando o player inicia uma segunda música distinta na visita. Usar sessões com esse evento divididas pelas sessões que iniciaram uma música com `player_location=discovery`.
+- O botão “Mandar pra alguém” compartilha a página da faixa. `share_track` só é registrado quando o navegador confirma o compartilhamento ou a cópia. O link usa `utm_source=marcelo_site`, `utm_medium=share` e `utm_campaign=descobrir_musicas` para medir as sessões de retorno e os cliques dessas visitas.

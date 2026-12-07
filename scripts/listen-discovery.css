@@ -1,0 +1,142 @@
+.hero {
+    padding: 0 0 20px;
+}
+
+.hero h1 {
+    font-size: clamp(1.8rem, 5.2vw, 3.35rem);
+    line-height: 1.06;
+    margin-top: 0;
+}
+
+.mood-choices {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 7px;
+}
+
+.mood-choices a {
+    display: inline-flex;
+    align-items: center;
+    min-height: 44px;
+    padding: 0 11px;
+    border: 1px solid #746892;
+    border-radius: 100px;
+    background: #211a31;
+    color: var(--ink);
+    font-size: .88rem;
+    font-weight: 650;
+    text-decoration: none;
+}
+
+.mood-choices a[aria-current="true"] {
+    background: #d6c8ff;
+    color: #201333;
+    border-color: #d6c8ff;
+}
+
+.listening-room {
+    max-width: 640px;
+    margin: 0 auto 18px;
+    padding: clamp(14px, 3vw, 22px);
+    border: 1px solid var(--line);
+    border-radius: 18px;
+    background: var(--panel);
+    scroll-margin-top: 10px;
+}
+
+.listening-room h2 {
+    font-size: clamp(1.2rem, 4vw, 1.65rem);
+    margin: 0 0 12px;
+}
+
+.discovery-player iframe {
+    display: block;
+    width: 100%;
+    aspect-ratio: 16 / 9;
+    min-height: 200px;
+    border: 0;
+    border-radius: 12px;
+    background: #08080a;
+}
+
+.discovery-player .inline-video-fallback {
+    display: inline-flex;
+    align-items: center;
+    min-height: 36px;
+    color: var(--muted);
+    font-size: .85rem;
+}
+
+.discovery-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-top: 6px;
+}
+
+.discovery-actions a,
+.discovery-actions button,
+.links .select-track {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 44px;
+    padding: 0 12px;
+    border: 1px solid var(--line);
+    border-radius: 10px;
+    font: inherit;
+    font-size: .88rem;
+    font-weight: 720;
+    color: var(--ink);
+    background: #21202a;
+    text-decoration: none;
+    cursor: pointer;
+}
+
+.discovery-actions a,
+.links .select-track {
+    color: #08140c;
+    background: var(--green);
+    border-color: var(--green);
+}
+
+#discovery-apple {
+    color: var(--ink);
+    background: #21202a;
+    border-color: var(--line);
+}
+
+.links .select-track[aria-pressed="true"] {
+    color: var(--green);
+    background: #10251a;
+}
+
+.links a.primary {
+    color: var(--ink);
+    background: transparent;
+    border-color: var(--line);
+}
+
+.discovery-actions :focus-visible,
+.mood-choices :focus-visible,
+.links :focus-visible {
+    outline: 2px solid var(--ink);
+    outline-offset: 3px;
+}
+
+#discovery-status {
+    color: var(--muted);
+    font-size: .88rem;
+    margin: 10px 0 0;
+}
+
+#discovery-status:empty {
+    display: none;
+}
+
+.track > p a,
+#discovery-status a {
+    color: #c5baff;
+    text-underline-offset: .18em;
+}

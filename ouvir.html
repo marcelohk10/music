@@ -4,11 +4,11 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Marcelo Hacker — escolha uma música para ouvir</title>
-  <meta name="description" content="Conheça seis músicas de Marcelo Hacker. Escolha sua favorita, assista no YouTube ou encontre a faixa no seu streaming.">
+  <meta name="description" content="Ouça seis músicas de Marcelo Hacker no site. Escolha a próxima faixa e abra sua favorita no YouTube Music, Apple Music ou Deezer.">
   <link rel="canonical" href="https://marcelohk10.github.io/music/ouvir.html">
   <meta property="og:type" content="website">
   <meta property="og:title" content="Qual música do Marcelo Hacker combina com você?">
-  <meta property="og:description" content="Escolha entre seis faixas de Marcelo Hacker e ouça no YouTube ou no seu streaming favorito.">
+  <meta property="og:description" content="Dê o play e descubra seis faixas de Marcelo Hacker, de Noite Sem Lua ao vivo a Bandido Acústico.">
   <meta property="og:url" content="https://marcelohk10.github.io/music/ouvir.html">
   <meta property="og:image" content="https://marcelohk10.github.io/music/marcelo-hacker-banner.png">
   <meta name="twitter:card" content="summary_large_image">
@@ -20,50 +20,64 @@
   <style>
     :root{color-scheme:dark;--bg:#09090c;--panel:#17171f;--line:#32313d;--ink:#fff;--muted:#bbb6c5;--green:#45dc83;--pink:#ff76bd}*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at 50% -20%,#443078 0,transparent 55%),var(--bg);color:var(--ink);font-family:Inter,system-ui,-apple-system,"Segoe UI",sans-serif}.wrap{width:min(980px,calc(100% - 32px));margin:auto}header{padding:30px 0 20px;display:flex;justify-content:space-between;align-items:center}header a{color:#ddd7e8;text-decoration:none;font-weight:700}.hero{text-align:center;padding:38px 0 34px}.hero img{width:min(100%,800px);max-height:270px;object-fit:cover;border-radius:22px;border:1px solid var(--line)}.eyebrow{color:var(--pink);font-weight:850;text-transform:uppercase;letter-spacing:.16em;font-size:.72rem;margin-top:25px}.hero h1{font-size:clamp(2.2rem,7vw,4.5rem);line-height:.98;letter-spacing:-.055em;margin:13px auto;max-width:800px}.hero p{color:var(--muted);font-size:1.05rem;max-width:640px;margin:0 auto}.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;padding:10px 0 34px}.track{background:linear-gradient(145deg,#1c1b25,#111116);border:1px solid var(--line);border-radius:18px;padding:22px;min-height:190px;display:flex;flex-direction:column;justify-content:space-between}.track h2{font-size:1.5rem;letter-spacing:-.035em;margin:0 0 6px}.track p{color:var(--muted);margin:0 0 18px}.links{display:flex;flex-wrap:wrap;gap:8px}.links a{display:inline-flex;align-items:center;justify-content:center;min-height:42px;padding:0 13px;border:1px solid var(--line);border-radius:10px;text-decoration:none;color:#fff;font-weight:750;font-size:.9rem}.links a.primary{background:var(--green);color:#08140c;border-color:var(--green)}.links a:hover{filter:brightness(1.1)}.note{color:#8d8997;font-size:.82rem;line-height:1.5;padding:0 0 28px}footer{border-top:1px solid var(--line);padding:22px 0 35px;color:#807b89;font-size:.85rem}footer a{color:#ddd}@media(max-width:620px){.grid{grid-template-columns:1fr}.hero{padding-top:22px}.track{min-height:170px}}
   </style>
+  <link rel="stylesheet" href="scripts/listen-discovery.css">
 </head>
 <body>
   <div class="wrap">
-    <header><a href="catalogo.html">Marcelo Hacker</a><a href="catalogo.html">Ver catálogo →</a></header>
+    <header><a href="./">Marcelo Hacker</a><a href="catalogo.html">Ver catálogo →</a></header>
     <main>
       <section class="hero">
-        <img src="marcelo-hacker-banner.png" alt="Marcelo Hacker — música, lançamentos e catálogo" fetchpriority="high">
-        <div class="eyebrow">Comece por aqui</div>
-        <h1>Qual dessas músicas é a sua cara?</h1>
-        <p>Escolha uma faixa, ouça e me conte qual ficou na cabeça. Os botões levam ao vídeo oficial ou à busca da faixa na plataforma.</p>
+        <h1>Qual é o seu clima hoje?</h1>
+        <nav class="mood-choices" aria-label="Escolha pelo clima">
+          <a href="#noite-sem-lua-ao-vivo" data-mood="saudade">Bateu saudade</a>
+          <a href="#bandido-acustico" data-mood="acustico">Quero um acústico</a>
+          <a href="#bonita-bonita" data-mood="cantar">Quero cantar junto</a>
+          <a href="#calore" data-mood="astral">Quero levantar o astral</a>
+        </nav>
       </section>
-      <section class="grid" aria-label="Músicas para ouvir">
-        <article class="track" data-track="Amor Eterno (Remix)">
+      <section class="listening-room" id="listening-room" aria-labelledby="now-playing-title" hidden>
+        <h2 id="now-playing-title" tabindex="-1">Noite Sem Lua (Ao Vivo)</h2>
+        <div class="discovery-player" id="discovery-player"></div>
+        <div class="discovery-actions">
+          <a id="discovery-streaming" target="_blank" rel="noopener">YouTube Music ↗</a>
+          <a id="discovery-apple" target="_blank" rel="noopener">Apple Music ↗</a>
+          <button type="button" id="discovery-share">Mandar pra alguém</button>
+          <button type="button" id="discovery-next">Próxima faixa →</button>
+        </div>
+        <p id="discovery-status" role="status"></p>
+      </section>
+      <section class="grid" aria-label="Músicas para ouvir" id="music-list">
+        <article class="track" id="amor-eterno-remix" data-track="Amor Eterno (Remix)">
           <div><h2>Amor Eterno (Remix)</h2><p>Uma versão para ouvir com o coração.</p></div>
           <p><a href="faixas/amor-eterno-remix.html">Abrir página para compartilhar esta faixa</a></p>
           <div class="links"><a class="primary" href="https://www.youtube.com/watch?v=5SbgC-yufZI" target="_blank" rel="noopener">▶ YouTube</a><a href="https://music.youtube.com/watch?v=5SbgC-yufZI" target="_blank" rel="noopener">YouTube Music</a><a href="https://open.spotify.com/search/Marcelo%20Hacker%20Amor%20Eterno%20Remix" target="_blank" rel="noopener">Spotify · buscar faixa</a><a href="https://music.apple.com/br/album/amor-eterno-remix/1829434662?i=1829435033&uo=4" target="_blank" rel="noopener">Apple Music · faixa direta</a></div>
         </article>
-        <article class="track" data-track="Noite Sem Lua (Ao Vivo)">
+        <article class="track" id="noite-sem-lua-ao-vivo" data-track="Noite Sem Lua (Ao Vivo)">
           <div><h2>Noite Sem Lua (Ao Vivo)</h2><p>A energia da apresentação ao vivo.</p></div>
           <p><a href="faixas/noite-sem-lua-ao-vivo.html">Abrir página para compartilhar esta faixa</a></p>
           <div class="links"><a class="primary" href="https://www.youtube.com/watch?v=Veb96I91BVA" target="_blank" rel="noopener">▶ YouTube</a><a href="https://open.spotify.com/search/Marcelo%20Hacker%20Noite%20Sem%20Lua%20Ao%20Vivo" target="_blank" rel="noopener">Spotify · buscar faixa</a><a href="https://music.apple.com/br/album/noite-sem-lua-ao-vivo/1829434662?i=1829435034&uo=4" target="_blank" rel="noopener">Apple Music · faixa direta</a></div>
         </article>
-        <article class="track" data-track="Calorê">
+        <article class="track" id="calore" data-track="Calorê">
           <div><h2>Calorê</h2><p>Um refrão para levantar o astral.</p></div>
           <p><a href="faixas/calore.html">Abrir página para compartilhar esta faixa</a></p>
           <div class="links"><a class="primary" href="https://www.youtube.com/watch?v=_82xxm1HBsM" target="_blank" rel="noopener">▶ YouTube</a><a href="https://open.spotify.com/search/Marcelo%20Hacker%20Calor%C3%AA" target="_blank" rel="noopener">Spotify · buscar faixa</a><a href="https://music.apple.com/br/album/calor%C3%AA-single/6793701990?i=6793701992" target="_blank" rel="noopener">Apple Music · faixa direta</a></div>
         </article>
-        <article class="track" data-track="Enganar a Dor (Remix)">
+        <article class="track" id="enganar-a-dor-remix" data-track="Enganar a Dor (Remix)">
           <div><h2>Enganar a Dor (Remix)</h2><p>Uma faixa para atravessar sentimentos.</p></div>
           <p><a href="faixas/enganar-a-dor-remix.html">Abrir página para compartilhar esta faixa</a></p>
           <div class="links"><a class="primary" href="https://www.youtube.com/watch?v=7wi8QRotG1k" target="_blank" rel="noopener">▶ YouTube</a><a href="https://open.spotify.com/search/Marcelo%20Hacker%20Enganar%20a%20Dor%20Remix" target="_blank" rel="noopener">Spotify · buscar faixa</a><a href="https://music.apple.com/br/album/enganar-a-dor-remix/1829434662?i=1829435014&uo=4" target="_blank" rel="noopener">Apple Music · faixa direta</a></div>
         </article>
-        <article class="track" data-track="Bandido Acústico">
+        <article class="track" id="bandido-acustico" data-track="Bandido Acústico">
           <div><h2>Bandido Acústico</h2><p>Uma versão acústica para ouvir com atenção.</p></div>
           <p><a href="faixas/bandido-acustico.html">Abrir página para compartilhar esta faixa</a></p>
           <div class="links"><a class="primary" href="https://www.youtube.com/watch?v=kq7rOUd-6ys" target="_blank" rel="noopener">▶ YouTube</a><a href="https://open.spotify.com/search/Marcelo%20Hacker%20Bandido%20Ac%C3%BAstico" target="_blank" rel="noopener">Spotify · buscar faixa</a><a href="https://music.apple.com/br/album/bandido-acustico/6768765444?i=6768765445" target="_blank" rel="noopener">Apple Music · faixa direta</a><a href="https://www.deezer.com/track/4025214121" target="_blank" rel="noopener">Deezer · faixa direta</a></div>
         </article>
-        <article class="track" data-track="Bonita Bonita">
+        <article class="track" id="bonita-bonita" data-track="Bonita Bonita">
           <div><h2>Bonita Bonita</h2><p>Uma canção para acompanhar os bons momentos.</p></div>
           <p><a href="faixas/bonita-bonita.html">Abrir página para compartilhar esta faixa</a></p>
           <div class="links"><a class="primary" href="https://www.youtube.com/watch?v=dCD8mVvLs9w" target="_blank" rel="noopener">▶ YouTube</a><a href="https://open.spotify.com/search/Marcelo%20Hacker%20Bonita%20Bonita" target="_blank" rel="noopener">Spotify · buscar faixa</a><a href="https://music.apple.com/br/album/bonita-bonita/6784433808?i=6784433929" target="_blank" rel="noopener">Apple Music · faixa direta</a><a href="https://www.deezer.com/track/4114185331" target="_blank" rel="noopener">Deezer · faixa direta</a></div>
         </article>
       </section>
-      <p class="note">Os dados que motivaram esta seleção mostram cliques para plataformas, não reproduções confirmadas. Alguns botões abrem uma busca porque o link direto dessa gravação ainda não foi confirmado.</p>
     </main>
     <footer>© 2026 Marcelo Hacker · <a href="catalogo.html">Explorar toda a discografia</a></footer>
   </div>
@@ -79,5 +93,7 @@
       gtag('event','click_streaming',{...attribution,musica:card.dataset.track,artista:'Marcelo Hacker',link_tipo:plataforma,plataforma,cta_label:link.textContent.trim(),destino_tipo:busca?'busca':'direto',destination_url:link.href,source_page:'ouvir.html',transport_type:'beacon'});
     }));
   </script>
+  <script src="scripts/inline-youtube.js" defer></script>
+  <script src="scripts/listen-discovery.js" defer></script>
 </body>
 </html>
