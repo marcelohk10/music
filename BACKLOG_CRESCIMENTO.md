@@ -109,3 +109,20 @@ Objetivo: aumentar ouvintes reais e recorrentes. Métrica de clique é sinal int
 - `Noite Sem Lua (Ao Vivo)` lidera com 29 cliques de streaming e 22 usuários; por destino: Spotify 17, Apple Music 10, YouTube Music 5, Deezer 3, Amazon Music 2. São cliques de saída, não reproduções confirmadas.
 - O código disparava `search_submitted` também ao abrir uma página com `?artista=...&musica=...`; o relatório tinha cerca de 1,8 mil desses eventos, próximo ao volume de entradas por URL. Corrigido para contar apenas buscas iniciadas no formulário. O período inclui dados anteriores e posteriores ao deploy mobile; não serve sozinho para medir o efeito da mudança.
 - A captura do Google Ads para 02–04/12 mostra `click_streaming` importado do GA4, ativo e marcado como Principal, mas “Incluída nas metas da conta: Não”; aparecem 17,99 em Todas as conversões e valor 2,00. Esse evento é clique de saída, não play. Não sabemos se a campanha usa meta específica; conferir a meta da campanha antes de mudar a otimização. Período diferente do GA4, então não comparar contagens diretamente.
+
+## Acompanhamento de escutas na página — 07/12/2026
+
+- Linha de base no GA4, 03–04/12: 2.690 sessões no total. Na tabela de URLs completas, 2.667 sessões em URLs com artista e música e 8 na home sem faixa (3 no endereço limpo e 5 com parâmetros sem faixa). `google / cpc` trouxe 2.574 sessões. As principais URLs tiveram 1.722 sessões e 1,74% com `click_streaming` em **Noite Sem Lua (Ao Vivo)**, e 837 sessões e 0,48% em **Bandido Acústico**. São taxas de sessões com clique, medidas antes do player na primeira tela.
+- No Google Ads, as URLs finais dos dois anúncios já incluíam a música. De 04–07/12, juntos receberam 53.853 de 58.324 impressões (92%) e 2.441 de 2.576 cliques (95%). Essa distribuição explica por que essas faixas lideraram as entradas. Não usar os dois períodos para calcular conversão de anúncio em visita.
+- Mudança de 07/12: a home abre com **Noite Sem Lua (Ao Vivo)** em destaque e sugere **Bandido Acústico**. Quem chega por URL de faixa vê o próprio vídeo no topo quando há vídeo cadastrado ou ID válido fornecido no link. O play é acionado pelo controle do YouTube. O botão externo prioriza um link direto conhecido.
+
+| Evento no GA4 | Ação medida |
+| --- | --- |
+| `home_listen_view` | Entrada na home sem faixa, com a faixa em destaque. |
+| `song_landing_view` | Abertura da página com artista e música na URL, mantendo a medição existente. |
+| `youtube_playback_started` | O player entrou em reprodução pela primeira vez na página. `player_location` distingue `home` e `song`. |
+| `youtube_playback_30s` | Cerca de 30 segundos em reprodução no player do site, sem somar saltos grandes do controle de tempo. |
+| `click_streaming` | Clique de saída. `destino_tipo` distingue `direto` de `busca`. |
+| `click_next_track` | Clique para conhecer a faixa sugerida, registrada em `next_track`. |
+
+Comparar a primeira semana completa após a publicação com a linha de base pelo mesmo canal e por faixa. Usar sessões com pelo menos um evento, divididas pelas sessões de entrada, para obter as taxas de play, 30 segundos, saída para link direto e próxima faixa. Conferir a chegada dos eventos antes de interpretar as diferenças. Na leitura de `youtube_playback_started`, separar a home e as páginas de faixa com `player_location` para que os eventos de outras páginas não entrem no mesmo funil. O tempo do player não comprova som audível, contagem pública do YouTube nem reprodução em outro serviço. Conferir ouvintes e streams nos painéis dos artistas, por música e período.

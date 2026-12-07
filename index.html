@@ -376,59 +376,58 @@
             color: #b3b3b3;
             margin-bottom: 12px;
         }
-        .embed-card {
-            background: #111;
-            border-radius: 12px;
-            overflow: hidden;
-            margin-bottom: 12px;
-            border: 1px solid #2a2a2a;
-        }
-        .embed-card .embed-header {
-            padding: 10px 14px;
-            background: #1d1d1d;
-            font-weight: 700;
-            font-size: 0.9rem;
-            border-bottom: 1px solid #2a2a2a;
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-        }
-        .embed-card .embed-header a {
-            color: #1DB954;
-            text-decoration: none;
-            font-size: 0.8rem;
-        }
         .embed-frame {
             width: 100%;
             border: 0;
             display: block;
             background: #000;
         }
-        .youtube-local-preview {
-            position: relative;
-            display: block;
-            min-height: 260px;
-            overflow: hidden;
-            background: #080808;
-            color: #fff;
-            text-decoration: none;
+        .home-listen {
+            background: linear-gradient(145deg, #193125, #171918 48%);
+            border: 1px solid #30463a;
         }
-        .youtube-local-preview img {
+        .home-listen h2 {
+            margin-bottom: 12px;
+            font-size: clamp(1.25rem, 5vw, 1.65rem);
+            line-height: 1.15;
+        }
+        .inline-video {
+            margin: 8px 0 10px;
+            text-align: center;
+        }
+        .inline-video iframe {
             width: 100%;
-            height: 280px;
+            aspect-ratio: 16 / 9;
+            min-height: 200px;
             display: block;
-            object-fit: cover;
-            opacity: 0.78;
+            border: 0;
+            border-radius: 12px;
+            background: #090909;
         }
-        .youtube-local-preview span {
-            position: absolute;
-            inset: 50% auto auto 50%;
-            transform: translate(-50%, -50%);
-            padding: 12px 18px;
-            border-radius: 999px;
-            background: #ff0000;
-            font-weight: 800;
-            white-space: nowrap;
+        .inline-video-fallback {
+            display: inline-flex;
+            align-items: center;
+            min-height: 36px;
+            padding: 3px 6px;
+            color: #c7d0c9;
+            font-size: .84rem;
+        }
+        #song-info.has-inline-video #artwork {
+            display: none !important;
+        }
+        .listen-next {
+            display: inline-block;
+            margin-top: 8px;
+            padding: 8px 0;
+            color: #b9efc8;
+            font-size: .92rem;
+            font-weight: 700;
+            line-height: 1.35;
+            text-underline-offset: .2em;
+        }
+        .listen-next[hidden] { display: none; }
+        .song-landing #home-listen {
+            display: none;
         }
 
         /* ===== COMPARTILHAMENTO RÁPIDO ===== */
@@ -603,6 +602,15 @@
         <a href="catalogo.html" style="display:inline-block;margin-top:12px;color:#fff;text-decoration:none;font-size:.88rem;font-weight:700;border:1px solid #3a3a3a;border-radius:999px;padding:8px 13px;">✨ Discografia, histórias e letras</a>
     </div>
 
+    <section class="card home-listen" id="home-listen" aria-labelledby="home-track-title">
+        <h2 id="home-track-title">Noite Sem Lua (Ao Vivo)</h2>
+        <div class="inline-video" id="home-player">
+            <a class="inline-video-fallback" href="https://www.youtube.com/watch?v=Veb96I91BVA" target="_blank" rel="noopener">▶ Ouvir no YouTube</a>
+        </div>
+        <a class="action-btn main-listen-btn" id="home-streaming" href="https://music.youtube.com/watch?v=Veb96I91BVA" target="_blank" rel="noopener">Ouvir no YouTube Music</a>
+        <a class="listen-next" id="home-next" href="?artista=Marcelo%20Hacker&amp;musica=Bandido%20Ac%C3%BAstico">Prefere sertanejo? Ouça Bandido Acústico →</a>
+    </section>
+
     <!-- ========== BUSCA ========== -->
     <div class="card search-box" id="search-box">
         <input type="text" id="artist-input" placeholder="Artista" value="Marcelo Hacker" />
@@ -617,12 +625,14 @@
             <img id="artwork" src="" alt="Capa" />
             <h2 id="song-title"></h2>
             <p id="song-artist"></p>
+            <div class="inline-video" id="song-player" hidden></div>
             <a id="primary-listen-button" class="action-btn main-listen-btn" href="#" target="_blank" rel="noopener noreferrer" style="display: none;">Ouvir música completa</a>
             <div id="links-container" aria-label="Ouvir em outra plataforma"></div>
             <div class="action-buttons">
                 <button id="preview-button" class="action-btn preview" style="display: none;">▶ Ouvir prévia</button>
                 <button id="share-button" class="action-btn share" style="display: none;">📤 Compartilhar</button>
             </div>
+            <a class="listen-next" id="song-next" hidden></a>
         </div>
 
         <div class="card" id="links-card">
@@ -644,8 +654,8 @@
             </div>
         </div>
 
-        <div class="card" id="embed-container">
-            <h3>🎧 Ouvir aqui também</h3>
+        <div class="card" id="embed-container" style="display: none;">
+            <h3>Ouvir no SoundCloud</h3>
             <div id="embed-content"></div>
         </div>
     </div>
@@ -660,6 +670,7 @@
 
 </div>
 
+<script src="scripts/inline-youtube.js" defer></script>
 <script>
     // ========================================================================
     //  CÓDIGO PRINCIPAL – SEM RANKING, ÁLBUNS FIXOS
@@ -685,6 +696,13 @@
     const previewBtn = document.getElementById('preview-button');
     const primaryListenBtn = document.getElementById('primary-listen-button');
     const albumGrid = document.getElementById('album-grid');
+    const homeListen = document.getElementById('home-listen');
+    const homePlayer = document.getElementById('home-player');
+    const homeNext = document.getElementById('home-next');
+    const homeStreaming = document.getElementById('home-streaming');
+    const songPlayer = document.getElementById('song-player');
+    const songInfo = document.getElementById('song-info');
+    const songNext = document.getElementById('song-next');
 
     // ----- PARÂMETROS DA URL -----
     const params = new URLSearchParams(window.location.search);
@@ -717,6 +735,13 @@
     const soundcloudUrlParam = params.get('soundcloud_url');
 
     const knownReleases = {
+        'marcelo hacker|noite sem lua (ao vivo)': {
+            appleCollectionId: '1829434662',
+            appleMusic: 'https://music.apple.com/br/album/noite-sem-lua-ao-vivo/1829434662?i=1829435034',
+            youtubeId: 'Veb96I91BVA',
+            youtubeUrl: 'https://www.youtube.com/watch?v=Veb96I91BVA',
+            youtubeMusic: 'https://music.youtube.com/watch?v=Veb96I91BVA'
+        },
         'marcelo hacker|calore': {
             appleCollectionId: '6793701990',
             appleMusic: 'https://music.apple.com/br/album/calor%C3%AA-single/6793701990',
@@ -744,6 +769,7 @@
         'marcelo hacker|bandido acustico': {
             appleCollectionId: '6768765444',
             appleMusic: 'https://music.apple.com/br/album/bandido-acustico/6768765444?i=6768765445',
+            deezer: 'https://www.deezer.com/track/4025214121',
             artwork: 'https://is1-ssl.mzstatic.com/image/thumb/Music221/v4/14/cd/5f/14cd5fe1-5e4f-8b88-d6b3-b0ddcc65770a/0.jpg/600x600bb.jpg',
             youtubeId: 'kq7rOUd-6ys',
             youtubeUrl: 'https://www.youtube.com/watch?v=kq7rOUd-6ys',
@@ -765,6 +791,8 @@
     let currentPreviewUrl = '';
     let previewAudio = null;
     let previewCTARevealed = false;
+    let activeVideo = null;
+    let latestSearch = 0;
     const availablePlatformLinks = new Map();
     const directPlatformLinks = new Map();
     const PLATFORM_LIST_ORDER = ['Spotify', 'Apple Music', 'YouTube Music', 'Deezer', 'TikTok Music', 'Amazon Music', 'SoundCloud', 'Tidal'];
@@ -861,7 +889,7 @@
             destination_url: url,
             musica: currentSong || songInput.value || '',
             artista: currentArtist || artistInput.value || '',
-            source: 'manual',
+            interaction_type: 'manual',
             transport_type: 'beacon'
         });
 
@@ -987,48 +1015,52 @@
         });
     }
 
-    function renderEmbeds(release = null) {
-        embedContent.innerHTML = '';
-        const youtubeId = youtubeIdParam || extractYouTubeId(youtubeUrlParam) || (release && release.youtubeId);
-        const hasYt = Boolean(youtubeId);
-        const hasSc = Boolean(soundcloudUrlParam);
-
-        if (!hasYt && !hasSc) {
-            embedContainer.style.display = 'none';
-            return;
-        }
-
-        if (hasYt) {
-            const card = document.createElement('div');
-            const youtubeUrl = 'https://www.youtube.com/watch?v=' + youtubeId;
-            card.className = 'embed-card';
-            const youtubeBody = window.location.protocol === 'file:'
-                ? '<a class="youtube-local-preview" href="' + youtubeUrl + '" target="_blank" rel="noopener noreferrer"><img src="https://i.ytimg.com/vi/' + youtubeId + '/hqdefault.jpg" alt="Capa do vídeo oficial"><span>▶ Assistir vídeo oficial</span></a>'
-                : '<iframe class="embed-frame" height="280" src="https://www.youtube.com/embed/' + youtubeId + '" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen loading="lazy"></iframe>';
-            card.innerHTML = '<div class="embed-header"><span>▶ YouTube</span><a href="' + youtubeUrl + '" target="_blank" rel="noopener noreferrer">Abrir ↗</a></div>' + youtubeBody;
-            embedContent.appendChild(card);
-            card.querySelectorAll('a').forEach(link => {
-                link.addEventListener('click', (e) => {
-                    e.preventDefault();
-                    openTrackedLink(youtubeUrl, 'click_youtube', { link_tipo: 'Abrir YouTube embed' });
+    function mountListeningPlayer(container, videoId, artist, song, position) {
+        return window.mountInlineYouTube(container, {
+            videoId,
+            title: `${song} · ${artist}`,
+            onPlay() {
+                if (previewAudio && !previewAudio.paused) {
+                    previewAudio.pause();
+                    previewBtn.textContent = '▶ Ouvir prévia';
+                    previewBtn.classList.remove('is-playing');
+                }
+            },
+            onEvent(event, extra) {
+                gtag('event', event, {
+                    ...extra,
+                    musica: song,
+                    artista: artist,
+                    youtube_video_id: videoId,
+                    player_location: position,
+                    transport_type: 'beacon'
                 });
-            });
-        }
-        if (hasSc) {
-            const embedUrl = `https://w.soundcloud.com/player/?url=${encodeURIComponent(soundcloudUrlParam)}&color=%23ff5500&auto_play=false&hide_related=false&show_comments=true&show_user=true&visual=true`;
-            const card = document.createElement('div');
-            card.className = 'embed-card';
-            card.innerHTML = `
-                <div class="embed-header">
-                    <span>🎧 SoundCloud</span>
-                </div>
-                <iframe class="embed-frame" height="166" scrolling="no" allow="autoplay"
-                    src="${embedUrl}" loading="lazy"></iframe>
-            `;
-            embedContent.appendChild(card);
-        }
+            }
+        });
+    }
 
-        embedContainer.style.display = 'block';
+    function renderSoundCloud() {
+        embedContent.replaceChildren();
+        embedContainer.style.display = soundcloudUrlParam ? 'block' : 'none';
+        if (!soundcloudUrlParam) return;
+        const frame = document.createElement('iframe');
+        frame.className = 'embed-frame';
+        frame.title = 'Ouvir no SoundCloud';
+        frame.height = 166;
+        frame.loading = 'lazy';
+        frame.src = `https://w.soundcloud.com/player/?url=${encodeURIComponent(soundcloudUrlParam)}&auto_play=false&hide_related=false`;
+        embedContent.append(frame);
+    }
+
+    function recommendNextSong(artist, song) {
+        songNext.hidden = withoutAccents(artist).toLowerCase() !== 'marcelo hacker';
+        if (songNext.hidden) return;
+        const next = withoutAccents(song).toLowerCase().includes('noite sem lua')
+            ? 'Bandido Acústico'
+            : 'Noite Sem Lua (Ao Vivo)';
+        songNext.dataset.track = next;
+        songNext.href = '?' + new URLSearchParams({ artista: 'Marcelo Hacker', musica: next });
+        songNext.textContent = `Outra para ouvir: ${next} →`;
     }
 
     function extractYouTubeId(input) {
@@ -1036,11 +1068,12 @@
         if (/^[a-zA-Z0-9_-]{11}$/.test(input)) return input;
         try {
             const url = new URL(input);
-            if (url.hostname.includes('youtu.be')) return url.pathname.replace('/', '').trim();
-            const v = url.searchParams.get('v');
-            if (v) return v;
-            const match = url.pathname.match(/\/embed\/([a-zA-Z0-9_-]{11})/);
-            if (match) return match[1];
+            if (!/^https?:$/.test(url.protocol)) return '';
+            if (url.hostname === 'youtu.be') return extractYouTubeId(url.pathname.split('/')[1]);
+            if (!/(^|\.)youtube\.com$/.test(url.hostname)) return '';
+            const match = url.pathname.match(/^\/(?:embed|shorts|live)\/([a-zA-Z0-9_-]{11})(?:\/|$)/);
+            const id = url.searchParams.get('v') || match?.[1];
+            if (/^[a-zA-Z0-9_-]{11}$/.test(id || '')) return id;
         } catch (e) {}
         return '';
     }
@@ -1112,12 +1145,11 @@
     }
 
     function updatePrimaryListenButton() {
-        const requestedOrder = isAppleMobileDevice()
-            ? (directPlatformLinks.has('Apple Music')
-                ? ['Apple Music', 'Spotify', ...PLATFORM_LIST_ORDER.filter(name => name !== 'Apple Music' && name !== 'Spotify')]
-                : ['Spotify', ...PLATFORM_LIST_ORDER.filter(name => name !== 'Spotify' && name !== 'Apple Music'), 'Apple Music'])
-            : ['Spotify', ...PLATFORM_LIST_ORDER.filter(name => name !== 'Spotify')];
-        const selectedPlatform = requestedOrder.find(name => availablePlatformLinks.has(name));
+        const directOrder = isAppleMobileDevice()
+            ? ['Apple Music', 'YouTube Music', ...PLATFORM_LIST_ORDER]
+            : ['YouTube Music', ...PLATFORM_LIST_ORDER];
+        const selectedPlatform = directOrder.find(name => directPlatformLinks.has(name))
+            || PLATFORM_LIST_ORDER.find(name => availablePlatformLinks.has(name));
         if (!selectedPlatform) {
             primaryListenBtn.style.display = 'none';
             primaryListenBtn.removeAttribute('href');
@@ -1127,8 +1159,11 @@
 
         primaryListenBtn.href = availablePlatformLinks.get(selectedPlatform);
         primaryListenBtn.dataset.platform = selectedPlatform;
-        primaryListenBtn.textContent = previewCTARevealed ? 'Gostou? Ouça completa' : 'Ouvir música completa';
-        primaryListenBtn.setAttribute('aria-label', `Ouvir ${currentSong} no ${selectedPlatform}`);
+        const isDirect = directPlatformLinks.has(selectedPlatform);
+        const action = isDirect ? 'Ouvir' : 'Buscar';
+        const label = `${action} no ${selectedPlatform}`;
+        primaryListenBtn.textContent = previewCTARevealed ? `Gostou? ${label}` : label;
+        primaryListenBtn.setAttribute('aria-label', `${action} ${currentSong} no ${selectedPlatform}`);
         primaryListenBtn.style.display = 'flex';
     }
 
@@ -1138,20 +1173,24 @@
         updatePrimaryListenButton();
     }
 
-    primaryListenBtn.addEventListener('click', () => {
-        const platform = primaryListenBtn.dataset.platform;
-        if (!platform || !primaryListenBtn.href) return;
+    function trackStreamingClick(button, position) {
+        const platform = button.dataset.platform;
+        if (!platform || !button.href) return;
+        activeVideo?.pause();
         rememberPreferredStreaming(platform);
         trackEvent('click_streaming', {
             link_tipo: platform,
             plataforma: platform,
             musica: currentSong,
             artista: currentArtist,
-            destination_url: primaryListenBtn.href,
-            source: 'main_cta',
+            destination_url: button.href,
+            destino_tipo: directPlatformLinks.has(platform) ? 'direto' : 'busca',
+            cta_position: position,
             transport_type: 'beacon'
         });
-    });
+    }
+
+    primaryListenBtn.addEventListener('click', () => trackStreamingClick(primaryListenBtn, 'main_cta'));
 
     function createPlatformButton(name, url, cssClass, isDirect = false, displayName = name) {
         const a = Array.from(document.querySelectorAll('#links-container .platform-btn, #additional-links-container .platform-btn'))
@@ -1167,19 +1206,7 @@
         else directPlatformLinks.delete(name);
         if (!a.dataset.trackingAttached) {
             a.dataset.trackingAttached = 'true';
-            a.addEventListener('click', () => {
-                const platformName = a.dataset.platform;
-                rememberPreferredStreaming(platformName);
-                trackEvent('click_streaming', {
-                    link_tipo: platformName,
-                    plataforma: platformName,
-                    musica: currentSong,
-                    artista: currentArtist,
-                    destination_url: a.href,
-                    source: 'platform_list',
-                    transport_type: 'beacon'
-                });
-            });
+            a.addEventListener('click', () => trackStreamingClick(a, 'platform_list'));
         }
         if (!a.parentElement) linksContainer.appendChild(a);
         if (getPreferredStreaming() === name) markPreferredPlatform(name);
@@ -1215,13 +1242,22 @@
 
         currentArtist = artist;
         currentSong = song;
+        const search = ++latestSearch;
         const knownRelease = getKnownRelease(artist, song);
+        const videoId = extractYouTubeId(youtubeIdParam) || extractYouTubeId(youtubeUrlParam) || knownRelease?.youtubeId;
+        activeVideo?.destroy();
+        activeVideo = null;
+        homeListen.hidden = true;
+        songPlayer.hidden = !videoId || !window.mountInlineYouTube;
+        songInfo.classList.toggle('has-inline-video', !songPlayer.hidden);
+        recommendNextSong(artist, song);
         loading.style.display = 'block';
         resultsContainer.style.display = 'none';
         linksContainer.innerHTML = '';
         additionalLinksContainer.innerHTML = '';
         extraPlatformsSection.style.display = 'none';
         availablePlatformLinks.clear();
+        directPlatformLinks.clear();
         primaryListenBtn.style.display = 'none';
         primaryListenBtn.removeAttribute('href');
         delete primaryListenBtn.dataset.platform;
@@ -1259,7 +1295,7 @@
             { name: 'Spotify', url: `https://open.spotify.com/search/${encodeURIComponent(query)}`, cls: 'spotify' },
             { name: 'Apple Music', url: (knownRelease && knownRelease.appleMusic) || `https://music.apple.com/br/search?term=${encodeURIComponent(query)}`, cls: 'appleMusic', direct: Boolean(knownRelease && knownRelease.appleMusic) },
             { name: 'YouTube Music', url: (knownRelease && knownRelease.youtubeMusic) || `https://music.youtube.com/search?q=${encodeURIComponent(query)}`, cls: 'youtubeMusic', direct: Boolean(knownRelease && knownRelease.youtubeMusic) },
-            { name: 'Deezer', url: `https://www.deezer.com/search/${encodeURIComponent(query)}`, cls: 'deezer' },
+            { name: 'Deezer', url: (knownRelease && knownRelease.deezer) || `https://www.deezer.com/search/${encodeURIComponent(query)}`, cls: 'deezer', direct: Boolean(knownRelease && knownRelease.deezer) },
             { name: 'TikTok Music', displayName: 'TikTok · sons', url: `https://www.tiktok.com/search/music?q=${encodeURIComponent(query)}`, cls: 'tiktokMusic' },
             { name: 'Amazon Music', url: `https://music.amazon.com.br/search/${encodeURIComponent(query)}`, cls: 'amazonMusic' },
             { name: 'SoundCloud', url: `https://soundcloud.com/search/sounds?q=${encodeURIComponent(query)}`, cls: 'soundCloud' },
@@ -1270,6 +1306,8 @@
         updatePrimaryListenButton();
         resultsContainer.style.display = 'block';
         loading.style.display = 'none';
+        if (!songPlayer.hidden) activeVideo = mountListeningPlayer(songPlayer, videoId, artist, song, 'song');
+        renderSoundCloud();
         trackEvent('results_rendered', { musica: currentSong, artista: currentArtist });
 
         // 1. iTunes
@@ -1281,6 +1319,7 @@
             if ((!data.results || !data.results.length) && fallbackQuery !== query) {
                 data = await searchItunes(fallbackQuery);
             }
+            if (search !== latestSearch) return;
             if (data.results && data.results.length) {
                 const normalizeMatch = value => withoutAccents(value || '').toLowerCase().replace(/[^a-z0-9]+/g, ' ').trim();
                 const track = data.results.find(item => item.wrapperType === 'track' && normalizeMatch(item.artistName) === normalizeMatch(artist) && normalizeMatch(item.trackName) === normalizeMatch(song));
@@ -1307,6 +1346,7 @@
                 updateMetaTags(song, artist, artworkUrl || '');
             }
         } catch (e) {
+            if (search !== latestSearch) return;
             console.warn('iTunes error:', e);
             songTitle.textContent = song;
             songArtist.textContent = artist;
@@ -1331,6 +1371,7 @@
             if (!deezerData && fallbackQuery !== query) {
                 deezerData = await searchDeezer(fallbackQuery);
             }
+            if (search !== latestSearch) return;
             const normalizeDeezerMatch = value => withoutAccents(value || '').toLowerCase().replace(/[^a-z0-9]+/g, ' ').trim();
             const deezerMatchesTrack = deezerData
                 && normalizeDeezerMatch(deezerData.artist && deezerData.artist.name) === normalizeDeezerMatch(artist)
@@ -1348,8 +1389,11 @@
                 createPlatformButton('Deezer', deezerData.link, 'deezer', true);
                 deezerButtonAdded = true;
             }
-        } catch (e) { console.warn('Deezer error:', e); }
-        if (!deezerButtonAdded) {
+        } catch (e) {
+            if (search !== latestSearch) return;
+            console.warn('Deezer error:', e);
+        }
+        if (!deezerButtonAdded && !(knownRelease && knownRelease.deezer)) {
             createPlatformButton('Deezer', `https://www.deezer.com/search/${encodeURIComponent(query)}`, 'deezer');
         }
 
@@ -1407,6 +1451,7 @@
                 };
             }
             if (previewAudio.paused) {
+                activeVideo?.pause();
                 previewAudio.play().then(() => {
                     previewBtn.textContent = '⏸ Pausar';
                     previewBtn.classList.add('is-playing');
@@ -1420,7 +1465,6 @@
         };
 
         setupQuickShare();
-        renderEmbeds(knownRelease);
 
         resultsContainer.style.display = 'block';
         loading.style.display = 'none';
@@ -1514,14 +1558,14 @@
             trackEvent('page_view_song', {
                 musica: `${artistaUrl} ${musicaUrl}`,
                 artista: artistaUrl,
-                source: 'url'
+                entry_type: 'url'
             });
             trackEvent('song_landing_view', {
                 musica: `${artistaUrl} ${musicaUrl}`,
                 artista: artistaUrl,
                 musica_origem: `${artistaUrl} ${musicaUrl}`,
                 artista_origem: artistaUrl,
-                source: 'url',
+                entry_type: 'url',
                 landing_url: window.location.href,
                 has_artwork_url: Boolean(artworkUrl),
                 has_tiktok_url: Boolean(tiktokUrl),
@@ -1531,8 +1575,31 @@
             searchMusic();
         } else {
             updateMetaTags('🎵 Marcelo Hacker', 'Ouça minhas músicas em todas as plataformas.', '');
+            const featuredSong = 'Noite Sem Lua (Ao Vivo)';
+            if (window.mountInlineYouTube) {
+                activeVideo = mountListeningPlayer(homePlayer, 'Veb96I91BVA', 'Marcelo Hacker', featuredSong, 'home');
+            }
+            gtag('event', 'home_listen_view', { musica: featuredSong, player_location: 'home' });
+            homeStreaming.addEventListener('click', () => {
+                activeVideo?.pause();
+                trackEvent('click_streaming', {
+                    musica: featuredSong,
+                    artista: 'Marcelo Hacker',
+                    plataforma: 'YouTube Music',
+                    link_tipo: 'YouTube Music',
+                    destino_tipo: 'direto',
+                    cta_position: 'home_featured',
+                    destination_url: homeStreaming.href
+                });
+            });
         }
 
+        homeNext.addEventListener('click', () => gtag('event', 'click_next_track', {
+            musica: 'Noite Sem Lua (Ao Vivo)', next_track: 'Bandido Acústico', cta_position: 'home'
+        }));
+        songNext.addEventListener('click', () => gtag('event', 'click_next_track', {
+            musica: currentSong, next_track: songNext.dataset.track, cta_position: 'song'
+        }));
         searchBtn.addEventListener('click', searchMusic);
         artistInput.addEventListener('keydown', (e) => { if (e.key === 'Enter') searchMusic(); });
         songInput.addEventListener('keydown', (e) => { if (e.key === 'Enter') searchMusic(); });
@@ -1561,7 +1628,7 @@
   if(container) container.insertBefore(box,container.firstChild);
   const attribution={utm_source:p.get("utm_source")||"",utm_medium:p.get("utm_medium")||"",utm_campaign:p.get("utm_campaign")||"",utm_content:p.get("utm_content")||"",fbclid:p.get("fbclid")||"",gclid:p.get("gclid")||""};
   box.querySelectorAll("a").forEach(a=>a.addEventListener("click",()=>{
-    const payload={event_category:"streaming",link_tipo:a.dataset.platform,plataforma:a.dataset.platform,musica:"Bonita Bonita",artista:"Marcelo Hacker",cta_position:"campaign_top",...attribution};
+    const payload={event_category:"streaming",link_tipo:a.dataset.platform,plataforma:a.dataset.platform,musica:"Bonita Bonita",artista:"Marcelo Hacker",cta_position:"campaign_top",destino_tipo:a.dataset.platform==="Spotify"?"busca":"direto",destination_url:a.href,...attribution};
     if(typeof gtag==="function") gtag("event","click_streaming",payload);
     if(typeof fbq==="function") fbq("trackCustom","click_streaming",payload);
     if(typeof ttq!=="undefined"&&ttq.track) ttq.track("click_streaming",payload);
@@ -1580,7 +1647,7 @@
     a.target='_blank'; a.rel='noopener noreferrer'; a.dataset.platform='Deezer';
     a.textContent='▶ Deezer';
     a.style.cssText='display:inline-flex;align-items:center;min-height:44px;padding:0 15px;border-radius:999px;background:#feaa2d;color:#111;text-decoration:none;font-weight:800';
-    a.addEventListener('click',function(){ if(typeof trackEvent==='function') trackEvent('click_streaming',{link_tipo:'Deezer',plataforma:'Deezer',musica:'Bonita Bonita',artista:'Marcelo Hacker',cta_position:'campaign_top'}); });
+    a.addEventListener('click',function(){ if(typeof trackEvent==='function') trackEvent('click_streaming',{link_tipo:'Deezer',plataforma:'Deezer',musica:'Bonita Bonita',artista:'Marcelo Hacker',cta_position:'campaign_top',destino_tipo:'direto',destination_url:a.href}); });
     row.appendChild(a);
   }
   if(document.readyState==='loading') document.addEventListener('DOMContentLoaded',addDeezer); else addDeezer();
