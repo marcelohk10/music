@@ -27,7 +27,7 @@
         window.dataLayer = window.dataLayer || [];
         function gtag(){ dataLayer.push(arguments); }
         gtag('js', new Date());
-        gtag('config', 'G-2VQ0ZJ5JEY', { transport: 'beacon' });
+        gtag('config', 'G-2VQ0ZJ5JEY', { transport: 'beacon', send_page_view: false });
     </script>
 
     <!-- ===== TIKTOK PIXEL ===== -->
@@ -605,6 +605,7 @@
         <h1>🎵 Marcelo Hacker</h1>
         <p>Ouça minhas músicas em todas as plataformas</p>
         <a href="catalogo.html" style="display:inline-block;margin-top:12px;color:#fff;text-decoration:none;font-size:.88rem;font-weight:700;border:1px solid #3a3a3a;border-radius:999px;padding:8px 13px;">✨ Discografia, histórias e letras</a>
+        <p><a href="https://www.instagram.com/marcelo_hacker_/" target="_blank" rel="noopener noreferrer" style="color:#f5a5d5">Instagram · @marcelo_hacker_</a></p>
     </div>
 
     <section class="card home-listen" id="home-listen" aria-labelledby="home-track-title">
@@ -613,7 +614,7 @@
             <a class="inline-video-fallback" href="https://www.youtube.com/watch?v=Veb96I91BVA" target="_blank" rel="noopener">▶ Ouvir no YouTube</a>
         </div>
         <a class="action-btn main-listen-btn" id="home-streaming" href="https://music.youtube.com/watch?v=Veb96I91BVA" target="_blank" rel="noopener">Ouvir no YouTube Music</a>
-        <a class="listen-next" id="home-next" href="?artista=Marcelo%20Hacker&amp;musica=Bandido%20Ac%C3%BAstico">Prefere sertanejo? Ouça Bandido Acústico →</a>
+        <a class="listen-next" id="home-next" href="?artista=Marcelo%20Hacker&amp;musica=Bandido%20Ac%C3%BAstico">Ouça também: Bandido Acústico</a>
         <a class="listen-next discovery-link" id="home-discovery" href="ouvir.html?faixa=bandido-acustico">Escolha outra música pelo seu clima →</a>
     </section>
 
@@ -677,6 +678,8 @@
 
 </div>
 
+<script src="scripts/streaming-links.js"></script>
+<script src="scripts/streaming-resolver.js"></script>
 <script src="scripts/inline-youtube.js" defer></script>
 <script>
     // ========================================================================
@@ -752,7 +755,7 @@
         },
         'marcelo hacker|calore': {
             appleCollectionId: '6793701990',
-            appleMusic: 'https://music.apple.com/br/album/calor%C3%AA-single/6793701990',
+            appleMusic: 'https://music.apple.com/br/album/calor%C3%AA-single/6793701990?i=6793701992',
             artwork: 'https://is1-ssl.mzstatic.com/image/thumb/Music211/v4/ad/b3/33/adb33387-3d67-5eb7-6507-35718eca0805/0.jpg/600x600bb.jpg',
             youtubeId: '_82xxm1HBsM',
             youtubeUrl: 'https://www.youtube.com/watch?v=_82xxm1HBsM',
@@ -786,6 +789,12 @@
     };
 
     function getKnownRelease(artist, song) {
+        const verified = StreamingResolver.find(artist, song);
+        if (verified) return {
+            name: verified.nome, spotify: verified.spotify, appleMusic: verified.apple,
+            youtubeMusic: verified.youtube, deezer: verified.deezer, artwork: verified.artwork,
+            youtubeId: verified.youtube ? new URL(verified.youtube).searchParams.get('v') : ''
+        };
         const key = withoutAccents(`${artist}|${song}`)
             .toLocaleLowerCase('pt-BR')
             .replace(/\s+/g, ' ')
@@ -815,7 +824,7 @@
             year: '2026 · Novo single',
             cover: 'https://is1-ssl.mzstatic.com/image/thumb/Music211/v4/ad/b3/33/adb33387-3d67-5eb7-6507-35718eca0805/0.jpg/600x600bb.jpg',
             links: {
-                spotify: 'https://open.spotify.com/search/Marcelo%20Hacker%20Calor%C3%AA',
+                spotify: 'https://open.spotify.com/track/6dD2OacLjirDIQdeYQJ3mM',
                 apple: 'https://music.apple.com/br/album/calor%C3%AA/6793701990?i=6793701992',
                 youtube: 'https://www.youtube.com/watch?v=_82xxm1HBsM'
             }
@@ -825,7 +834,7 @@
             year: '2026',
             cover: 'https://is1-ssl.mzstatic.com/image/thumb/Music221/v4/3f/d0/f1/3fd0f152-dec1-dd6e-117d-b964d56ac718/0.jpg/600x600bb.jpg',
             links: {
-                spotify: 'https://open.spotify.com/search/Marcelo%20Hacker%20Bonita%20Bonita',
+                spotify: 'https://open.spotify.com/track/0qwy67PvSQRLLlz28rTmWH',
                 apple: 'https://music.apple.com/br/album/bonita-bonita/6784433808?i=6784433929',
                 youtube: 'https://www.youtube.com/watch?v=dCD8mVvLs9w',
                 deezer: 'https://www.deezer.com/track/4114185331'
@@ -836,7 +845,7 @@
             year: '2026',
             cover: 'https://is1-ssl.mzstatic.com/image/thumb/Music221/v4/14/cd/5f/14cd5fe1-5e4f-8b88-d6b3-b0ddcc65770a/0.jpg/600x600bb.jpg',
             links: {
-                spotify: 'https://open.spotify.com/search/Marcelo%20Hacker%20Bandido%20Acustico',
+                spotify: 'https://open.spotify.com/track/1FgRmUT8kH8v8PEYnP47O0',
                 apple: 'https://music.apple.com/br/album/bandido-acustico/6768765444?i=6768765445',
                 youtube: 'https://www.youtube.com/watch?v=kq7rOUd-6ys',
                 deezer: 'https://www.deezer.com/track/4025214121'
@@ -1155,8 +1164,8 @@
 
     function updatePrimaryListenButton() {
         const directOrder = isAppleMobileDevice()
-            ? ['Apple Music', 'YouTube Music', ...PLATFORM_LIST_ORDER]
-            : ['YouTube Music', ...PLATFORM_LIST_ORDER];
+            ? ['Apple Music', 'Spotify', 'YouTube Music', ...PLATFORM_LIST_ORDER]
+            : ['Spotify', 'YouTube Music', ...PLATFORM_LIST_ORDER];
         const selectedPlatform = directOrder.find(name => directPlatformLinks.has(name))
             || PLATFORM_LIST_ORDER.find(name => availablePlatformLinks.has(name));
         if (!selectedPlatform) {
@@ -1193,7 +1202,8 @@
             musica: currentSong,
             artista: currentArtist,
             destination_url: button.href,
-            destino_tipo: directPlatformLinks.has(platform) ? 'direto' : 'busca',
+            destino_tipo: 'direto',
+            destino: 'faixa',
             cta_position: position,
             transport_type: 'beacon'
         });
@@ -1202,6 +1212,11 @@
     primaryListenBtn.addEventListener('click', () => trackStreamingClick(primaryListenBtn, 'main_cta'));
 
     function createPlatformButton(name, url, cssClass, isDirect = false, displayName = name) {
+        if (!StreamingResolver.isTrack(url)) {
+            if (url) console.warn('Destino de streaming descartado:', name, url);
+            return;
+        }
+        isDirect = true;
         const a = Array.from(document.querySelectorAll('#links-container .platform-btn, #additional-links-container .platform-btn'))
             .find(button => button.dataset.platform === name) || document.createElement('a');
         a.className = 'platform-btn ' + cssClass;
@@ -1243,7 +1258,8 @@
     // ========================================================================
     async function searchMusic() {
         const artist = artistInput.value.trim() || currentArtist;
-        const song = songInput.value.trim() || currentSong;
+        const requestedSong = songInput.value.trim() || currentSong;
+        const song = StreamingResolver.find(artist, requestedSong)?.nome || requestedSong;
         if (!artist || !song) {
             alert('Preencha o artista e a música.');
             return;
@@ -1292,8 +1308,7 @@
             trackEvent('search_submitted', { artista: artist, musica: song, query });
         }
 
-        // Mostra já o caminho até às plataformas. As consultas externas abaixo
-        // só trocam a busca por um link direto quando confirmam a faixa exata.
+        // Verified links render immediately; APIs only supplement exact matches.
         songTitle.textContent = song;
         songArtist.textContent = artist;
         if (!artwork.style.display || artwork.style.display === 'none') {
@@ -1301,16 +1316,12 @@
             updateMetaTags(song, `${artist} - Ouça agora`, artwork.src);
         }
         const initialPlatforms = [
-            { name: 'Spotify', url: `https://open.spotify.com/search/${encodeURIComponent(query)}`, cls: 'spotify' },
-            { name: 'Apple Music', url: (knownRelease && knownRelease.appleMusic) || `https://music.apple.com/br/search?term=${encodeURIComponent(query)}`, cls: 'appleMusic', direct: Boolean(knownRelease && knownRelease.appleMusic) },
-            { name: 'YouTube Music', url: (knownRelease && knownRelease.youtubeMusic) || `https://music.youtube.com/search?q=${encodeURIComponent(query)}`, cls: 'youtubeMusic', direct: Boolean(knownRelease && knownRelease.youtubeMusic) },
-            { name: 'Deezer', url: (knownRelease && knownRelease.deezer) || `https://www.deezer.com/search/${encodeURIComponent(query)}`, cls: 'deezer', direct: Boolean(knownRelease && knownRelease.deezer) },
-            { name: 'TikTok Music', displayName: 'TikTok · sons', url: `https://www.tiktok.com/search/music?q=${encodeURIComponent(query)}`, cls: 'tiktokMusic' },
-            { name: 'Amazon Music', url: `https://music.amazon.com.br/search/${encodeURIComponent(query)}`, cls: 'amazonMusic' },
-            { name: 'SoundCloud', url: `https://soundcloud.com/search/sounds?q=${encodeURIComponent(query)}`, cls: 'soundCloud' },
-            { name: 'Tidal', url: `https://listen.tidal.com/search?q=${encodeURIComponent(query)}`, cls: 'tidal' }
+            {name: 'Spotify', url: knownRelease?.spotify, cls: 'spotify'},
+            {name: 'Apple Music', url: knownRelease?.appleMusic, cls: 'appleMusic'},
+            {name: 'YouTube Music', url: knownRelease?.youtubeMusic, cls: 'youtubeMusic'},
+            {name: 'Deezer', url: knownRelease?.deezer, cls: 'deezer'}
         ];
-        initialPlatforms.forEach(platform => createPlatformButton(platform.name, platform.url, platform.cls, platform.direct || false, platform.displayName || platform.name));
+        initialPlatforms.forEach(p => { if (p.url) createPlatformButton(p.name, p.url, p.cls, true); });
         sortPlatformButtons();
         updatePrimaryListenButton();
         resultsContainer.style.display = 'block';
@@ -1362,8 +1373,7 @@
         }
 
         if (!appleButtonAdded) {
-            const appleFallbackUrl = (knownRelease && knownRelease.appleMusic)
-                || `https://music.apple.com/br/search?term=${encodeURIComponent(query)}`;
+            const appleFallbackUrl = knownRelease?.appleMusic;
             createPlatformButton('Apple Music', appleFallbackUrl, 'appleMusic', Boolean(knownRelease && knownRelease.appleMusic));
         }
 
@@ -1403,7 +1413,7 @@
             console.warn('Deezer error:', e);
         }
         if (!deezerButtonAdded && !(knownRelease && knownRelease.deezer)) {
-            createPlatformButton('Deezer', `https://www.deezer.com/search/${encodeURIComponent(query)}`, 'deezer');
+            // No search fallback: an unconfirmed destination stays hidden.
         }
 
         if (!artwork.style.display || artwork.style.display === 'none') {
@@ -1551,12 +1561,16 @@
     //  CARREGAMENTO INICIAL
     // ========================================================================
     document.addEventListener('DOMContentLoaded', () => {
+        const official = StreamingResolver.find(artistaUrl, musicaUrl);
+        const landingSong = official?.nome || musicaUrl;
+        document.title = artistaUrl && musicaUrl ? `${landingSong} · ${artistaUrl}` : '🎵 Marcelo Hacker · Ouça agora';
+        gtag('event', 'page_view', {page_title: document.title, page_location: location.href, musica: landingSong || ''});
         // Renderiza álbuns fixos
         renderAlbums();
 
         if (artistaUrl && musicaUrl) {
             artistInput.value = artistaUrl;
-            songInput.value = musicaUrl;
+            songInput.value = landingSong;
             currentArtist = artistaUrl;
             currentSong = musicaUrl;
             document.getElementById('search-box').style.display = 'none';
@@ -1565,14 +1579,14 @@
             // existiam na versão anterior e são a base histórica do relatório
             // song_landing_view; mantê-los evita perder a medição de landing.
             trackEvent('page_view_song', {
-                musica: `${artistaUrl} ${musicaUrl}`,
+                musica: landingSong,
                 artista: artistaUrl,
                 entry_type: 'url'
             });
             trackEvent('song_landing_view', {
-                musica: `${artistaUrl} ${musicaUrl}`,
+                musica: landingSong,
                 artista: artistaUrl,
-                musica_origem: `${artistaUrl} ${musicaUrl}`,
+                musica_origem: landingSong,
                 artista_origem: artistaUrl,
                 entry_type: 'url',
                 landing_url: window.location.href,
@@ -1584,9 +1598,27 @@
             searchMusic();
         } else {
             updateMetaTags('🎵 Marcelo Hacker', 'Ouça minhas músicas em todas as plataformas.', '');
-            const featuredSong = 'Noite Sem Lua (Ao Vivo)';
+            const choices = Object.values(window.STREAMING_LINKS).filter(track => track.youtube);
+            let index = Math.floor(Math.random() * choices.length);
+            try {
+                const previous = localStorage.getItem('homeLastTrack');
+                if (choices[index].slug === previous) index = (index + 1) % choices.length;
+                localStorage.setItem('homeLastTrack', choices[index].slug);
+            } catch {}
+            const featured = choices[index];
+            const suggestion = choices[(index + 1) % choices.length];
+            const featuredSong = featured.nome;
+            document.getElementById('home-track-title').textContent = featuredSong;
+            homeStreaming.href = featured.youtube;
+            homeNext.href = '?' + new URLSearchParams({artista:'Marcelo Hacker', musica:suggestion.nome});
+            homeNext.textContent = `Ouça também: ${suggestion.nome}`;
+            homeNext.dataset.track = suggestion.nome;
+            homeNext.dataset.origin = featuredSong;
+            document.getElementById('home-discovery').dataset.track = featuredSong;
+            document.getElementById('home-discovery').href = 'ouvir.html';
+            homePlayer.replaceChildren();
             if (window.mountInlineYouTube) {
-                activeVideo = mountListeningPlayer(homePlayer, 'Veb96I91BVA', 'Marcelo Hacker', featuredSong, 'home');
+                activeVideo = mountListeningPlayer(homePlayer, new URL(featured.youtube).searchParams.get('v'), 'Marcelo Hacker', featuredSong, 'home');
             }
             gtag('event', 'home_listen_view', { musica: featuredSong, player_location: 'home' });
             homeStreaming.addEventListener('click', () => {
@@ -1597,6 +1629,7 @@
                     plataforma: 'YouTube Music',
                     link_tipo: 'YouTube Music',
                     destino_tipo: 'direto',
+                    destino: 'faixa',
                     cta_position: 'home_featured',
                     destination_url: homeStreaming.href
                 });
@@ -1604,13 +1637,13 @@
         }
 
         homeNext.addEventListener('click', () => gtag('event', 'click_next_track', {
-            musica: 'Noite Sem Lua (Ao Vivo)', next_track: 'Bandido Acústico', cta_position: 'home'
+            musica: homeNext.dataset.origin, next_track: homeNext.dataset.track, cta_position: 'home'
         }));
         songNext.addEventListener('click', () => gtag('event', 'click_next_track', {
             musica: currentSong, next_track: songNext.dataset.track, cta_position: 'song'
         }));
         document.getElementById('home-discovery').addEventListener('click', () => gtag('event', 'open_music_discovery', {
-            musica: 'Noite Sem Lua (Ao Vivo)', cta_position: 'home', transport_type: 'beacon'
+            musica: document.getElementById('home-discovery').dataset.track, cta_position: 'home', transport_type: 'beacon'
         }));
         songDiscovery.addEventListener('click', () => gtag('event', 'open_music_discovery', {
             musica: currentSong, cta_position: 'song', transport_type: 'beacon'
@@ -1622,49 +1655,3 @@
 </script>
 </body>
 </html>
-
-<script>
-(function(){
-  const p=new URLSearchParams(location.search);
-  const artist=(p.get("artista")||"").toLowerCase();
-  const song=(p.get("musica")||"").toLowerCase();
-  if(!artist.includes("marcelo hacker")||!song.includes("bonita")) return;
-  const q=encodeURIComponent("Marcelo Hacker Bonita Bonita");
-  const links=[
-    ["Spotify",`https://open.spotify.com/search/${q}`,"#1db954"],
-    ["YouTube","https://www.youtube.com/watch?v=dCD8mVvLs9w","#ff0033"],
-    ["Apple Music","https://music.apple.com/br/album/bonita-bonita/6784433808?i=6784433929","#e84ec4"]
-  ];
-  const box=document.createElement("section");
-  box.setAttribute("data-campaign-cta","bonita-bonita");
-  box.style="margin:0 0 18px;padding:18px;border:1px solid #4a3a5a;border-radius:14px;background:linear-gradient(135deg,#251b35,#17171b);color:#fff;font-family:inherit";
-  box.innerHTML=`<h2 style="margin:0 0 6px;font-size:1.25rem">🎧 Ouça Bonita Bonita agora</h2><p style="margin:0 0 13px;color:#d1cad9">Escolha onde você quer ouvir:</p><div style="display:flex;flex-wrap:wrap;gap:9px">${links.map(x=>`<a href="${x[1]}" target="_blank" rel="noopener noreferrer" data-platform="${x[0]}" style="display:inline-flex;align-items:center;min-height:44px;padding:0 15px;border-radius:999px;background:${x[2]};color:#fff;text-decoration:none;font-weight:800">▶ ${x[0]}</a>`).join("")}</div>`;
-  const container=document.querySelector(".container");
-  if(container) container.insertBefore(box,container.firstChild);
-  const attribution={utm_source:p.get("utm_source")||"",utm_medium:p.get("utm_medium")||"",utm_campaign:p.get("utm_campaign")||"",utm_content:p.get("utm_content")||"",fbclid:p.get("fbclid")||"",gclid:p.get("gclid")||""};
-  box.querySelectorAll("a").forEach(a=>a.addEventListener("click",()=>{
-    const payload={event_category:"streaming",link_tipo:a.dataset.platform,plataforma:a.dataset.platform,musica:"Bonita Bonita",artista:"Marcelo Hacker",cta_position:"campaign_top",destino_tipo:a.dataset.platform==="Spotify"?"busca":"direto",destination_url:a.href,...attribution};
-    if(typeof gtag==="function") gtag("event","click_streaming",payload);
-    if(typeof fbq==="function") fbq("trackCustom","click_streaming",payload);
-    if(typeof ttq!=="undefined"&&ttq.track) ttq.track("click_streaming",payload);
-  }));
-})();
-</script>
-<script>
-(function(){
-  function addDeezer(){
-    var c=document.querySelector('[data-campaign-cta="bonita-bonita"]');
-    if(!c) return;
-    var row=c.querySelector('div');
-    if(!row || row.querySelector('[data-platform="Deezer"]')) return;
-    var a=document.createElement('a');
-    a.href='https://www.deezer.com/track/4114185331';
-    a.target='_blank'; a.rel='noopener noreferrer'; a.dataset.platform='Deezer';
-    a.textContent='▶ Deezer';
-    a.style.cssText='display:inline-flex;align-items:center;min-height:44px;padding:0 15px;border-radius:999px;background:#feaa2d;color:#111;text-decoration:none;font-weight:800';
-    a.addEventListener('click',function(){ if(typeof trackEvent==='function') trackEvent('click_streaming',{link_tipo:'Deezer',plataforma:'Deezer',musica:'Bonita Bonita',artista:'Marcelo Hacker',cta_position:'campaign_top',destino_tipo:'direto',destination_url:a.href}); });
-    row.appendChild(a);
-  }
-  if(document.readyState==='loading') document.addEventListener('DOMContentLoaded',addDeezer); else addDeezer();
-})();
-</script>

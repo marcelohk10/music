@@ -25,7 +25,9 @@
     <section class="section"><div class="player"><div class="player-head">▶ Ouvir agora no YouTube</div><iframe id="youtube" title="Ouvir música de Marcelo Hacker no YouTube" src="" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe></div></section>
     <section class="section"><h2 id="lyrics-title">Letra</h2><div id="lyrics" class="lyrics"></div></section>
   </main><footer>© 2026 Marcelo Hacker · Página oficial da música.</footer>
-</div><script>
+</div><script src="scripts/streaming-links.js"></script>
+<script src="scripts/streaming-resolver.js"></script>
+<script>
   const songs={
     'calore':{name:'Calorê',id:'_82xxm1HBsM',cover:'https://is1-ssl.mzstatic.com/image/thumb/Music211/v4/ad/b3/33/adb33387-3d67-5eb7-6507-35718eca0805/0.jpg/600x600bb.jpg',desc:'Calorê, de Marcelo Hacker. Composição e letra por Marcelo Hacker.',lyrics:`Vai, vem.\nCalorê.\nCalorê.\n\nEi, vem, vem. Ela chega e a rua muda. Luz no rosto, pé no chão. Não precisa dizer nada, todo mundo entende a intenção.\n\nVai chegando devagar, mas o grave quer correr. Quando o corpo chama o corpo, não tem língua para aprender.\n\nChega perto, deixa acontecer. Sem pergunta, só vem responder. Quando é a batida, toca o chão, todo mundo canta o mesmo refrão.\n\nCalorê, calora, mexe o corpo, vem para cá.\nCalorê, calorou, bate palma, gira e voltou.\nCalorê e mesmo sem saber, você vai dizer calorê, calorar.\nQuando o mundo canta, ninguém vai parar.`},
     'bonita-bonita':{name:'Bonita Bonita',id:'dCD8mVvLs9w',cover:'https://is1-ssl.mzstatic.com/image/thumb/Music221/v4/3f/d0/f1/3fd0f152-dec1-dd6e-117d-b964d56ac718/0.jpg/600x600bb.jpg',desc:'Bonita Bonita, de Marcelo Hacker. Ouça a faixa nas principais plataformas.'},
@@ -36,32 +38,15 @@
   const normalize=n=>n.normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase();const coverFor=name=>{const n=normalize(name);for(const [group,names] of Object.entries(groups)){if(names.some(item=>n.includes(normalize(item))))return covers[group]}return 'default-cover.jpg'};
   const params=new URLSearchParams(location.search);const key=(params.get('faixa')||'calore').toLowerCase();const requestedName=params.get('nome')||'';const requestedId=params.get('id')||'';const song=songs[key]||{name:requestedName||key.replace(/-/g,' '),id:requestedId,cover:coverFor(requestedName||key),desc:`${requestedName||key} — música de Marcelo Hacker. Ouça nas principais plataformas.`};if(song.cover==='default-cover.jpg'&&song.id)song.cover=`https://i.ytimg.com/vi/${song.id}/hqdefault.jpg`;const base='https://marcelohk10.github.io/music/faixa.html?faixa='+encodeURIComponent(key);const title=`${song.name} — Marcelo Hacker`;
   document.title=title;document.getElementById('title').textContent=song.name;document.getElementById('subtitle').textContent=song.desc;document.getElementById('cover').src=song.cover;document.getElementById('cover').alt=`Capa de ${song.name}, de Marcelo Hacker`;const youtubeFrame=document.getElementById('youtube');if(location.protocol==='file:'){youtubeFrame.style.display='none';youtubeFrame.insertAdjacentHTML('afterend',`<div class="notice" style="padding:28px 18px">O player aparece quando esta página é aberta pelo GitHub Pages ou por um servidor local. <a style="color:#8df5b5;font-weight:800" target="_blank" rel="noopener" href="https://www.youtube.com/watch?v=${song.id}">Abrir no YouTube →</a></div>`)}else{youtubeFrame.src=`https://www.youtube.com/embed/${song.id}?rel=0&enablejsapi=1&origin=${encodeURIComponent(location.origin)}`};
-  document.getElementById('buttons').innerHTML=`<a class="primary" target="_blank" rel="noopener" href="https://www.youtube.com/watch?v=${song.id}">Abrir no YouTube ↗</a><a target="_blank" rel="noopener" href="https://open.spotify.com/search/${encodeURIComponent('Marcelo Hacker '+song.name)}">Spotify</a><a target="_blank" rel="noopener" href="https://music.apple.com/br/search?term=${encodeURIComponent('Marcelo Hacker '+song.name)}">Apple Music</a><a target="_blank" rel="noopener" href="https://www.deezer.com/search/${encodeURIComponent('Marcelo Hacker '+song.name)}">Deezer</a>`;
-  const deezerTracks={'bonita-bonita':'4114185331','bandido-acustico':'4025214121'};
-  const appleTracks={'calore':'https://music.apple.com/br/album/calor%C3%AA/6793701990?i=6793701992','bonita-bonita':'https://music.apple.com/br/album/bonita-bonita/6784433808?i=6784433929','bandido-acustico':'https://music.apple.com/br/album/bandido-acustico/6768765444?i=6768765445','amor-eterno-remix-':'https://music.apple.com/br/song/1829435033','amor-eterno-remix':'https://music.apple.com/br/song/1829435033'};
-  const streamingButtons=document.querySelectorAll('#buttons a');
-  streamingButtons[1].textContent='Buscar no Spotify ↗';
-  if(appleTracks[key]) streamingButtons[2].href=appleTracks[key];
-  else streamingButtons[2].textContent='Buscar no Apple Music ↗';
-  if(deezerTracks[key]) streamingButtons[3].href='https://www.deezer.com/track/'+deezerTracks[key];
-  else streamingButtons[3].textContent='Buscar no Deezer ↗';
-  streamingButtons.forEach(link=>link.addEventListener('click',()=>gtag('event','click_streaming',{musica:song.name,link_tipo:link.textContent.trim().replace(/^Buscar no /,''),destination_url:link.href,transport_type:'beacon'})));
-  // Só substitui a busca quando artista e título coincidem exatamente.
-  if(!appleTracks[key]) {
-    const matchText=value=>value.normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase().replace(/[^a-z0-9]+/g,' ').trim();
-    const callback='appleTrackLookup';
-    const script=document.createElement('script');
-    const cleanup=()=>{delete window[callback];script.remove()};
-    window[callback]=data=>{
-      const track=(data.results||[]).find(item=>item.kind==='song' && matchText(item.artistName||'')==='marcelo hacker' && matchText(item.trackName||'')===matchText(song.name));
-      if(track && track.trackViewUrl){streamingButtons[2].href=track.trackViewUrl;streamingButtons[2].textContent='Apple Music ↗'}
-      cleanup();
-    };
-    script.onerror=cleanup;
-    script.src='https://itunes.apple.com/search?entity=song&country=BR&limit=50&term='+encodeURIComponent('Marcelo Hacker '+song.name)+'&callback='+callback;
-    document.body.appendChild(script);
-    setTimeout(cleanup,8000);
-  }
+  const direct = StreamingResolver.find('Marcelo Hacker',song.name);
+  const buttons=document.getElementById('buttons');
+  const destinations=[['YouTube Music', direct?.youtube || (song.id ? `https://music.youtube.com/watch?v=${song.id}` : '')],['Spotify',direct?.spotify],['Apple Music',direct?.apple],['Deezer',direct?.deezer]];
+  destinations.forEach(([platform,url])=>{
+    if(!StreamingResolver.isTrack(url))return;
+    const link=document.createElement('a');link.href=url;link.target='_blank';link.rel='noopener';link.textContent=platform;
+    link.addEventListener('click',()=>gtag('event','click_streaming',{musica:direct?.nome||song.name,link_tipo:platform,destino:'faixa',destino_tipo:'direto',destination_url:link.href,transport_type:'beacon'}));
+    buttons.append(link);
+  });
   const lyrics=document.getElementById('lyrics');if(song.lyrics){lyrics.textContent=song.lyrics}else{lyrics.innerHTML='<p class="notice">A letra oficial desta faixa será publicada aqui assim que a transcrição for revisada.</p>'};
   for(const [id,content] of [['description',song.desc],['og-title',title],['og-description',song.desc],['tw-title',title],['tw-description',song.desc]])document.getElementById(id).setAttribute('content',content);document.getElementById('og-image').setAttribute('content',song.cover);document.getElementById('tw-image').setAttribute('content',song.cover);document.getElementById('canonical').setAttribute('href',base);document.getElementById('og-url').setAttribute('content',base);document.getElementById('schema').textContent=JSON.stringify({'@context':'https://schema.org','@type':'MusicRecording',name:song.name,byArtist:{'@type':'MusicGroup',name:'Marcelo Hacker'},url:base,image:song.cover,inLanguage:'pt-BR'});
-</script></body></html>
+</script><p style="text-align:center"><a style="color:#f5a5d5" href="https://www.instagram.com/marcelo_hacker_/" target="_blank" rel="noopener noreferrer">Instagram · @marcelo_hacker_</a></p></body></html>

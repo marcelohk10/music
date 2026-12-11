@@ -46,6 +46,7 @@
       plataforma: platform,
       cta_label: link.textContent.trim(),
       destino_tipo: isSearch ? 'busca' : 'direto',
+      destino: isSearch ? 'busca' : 'faixa',
       destination_url: link.href,
       transport_type: 'beacon'
     }));

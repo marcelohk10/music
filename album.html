@@ -374,17 +374,8 @@
         return [artistParam, albumParam].filter(Boolean).join(' ');
     }
 
-    function buildStreamingUrl(platform, query, isAlbum = true) {
-        const q = encodeURIComponent(query);
-        switch(platform) {
-            case 'spotify':     return `https://open.spotify.com/search/${q}`;
-            case 'youtube':     return `https://music.youtube.com/search?q=${q}`;
-            case 'apple':       return `https://music.apple.com/br/search?term=${q}`;
-            case 'deezer':      return `https://www.deezer.com/search/${q}`;
-            case 'amazon':      return `https://music.amazon.com.br/search/${q}`;
-            case 'soundcloud':  return `https://soundcloud.com/search?q=${q}`;
-            case 'tidal':       return `https://listen.tidal.com/search?q=${q}`;
-        }
+    function buildStreamingUrl(platform, query, album = null) {
+        return platform === 'apple' ? album?.collectionViewUrl || '' : '';
     }
 
     function buildSongPageUrl(artist, song, artworkUrl) {
@@ -441,8 +432,9 @@
 
         streamingButtons.innerHTML = '';
         mainPlatforms.forEach(p => {
+            if (!buildStreamingUrl(p.key, query, album)) return;
             const a = document.createElement('a');
-            a.href = buildStreamingUrl(p.key, query);
+            a.href = buildStreamingUrl(p.key, query, album);
             a.target = '_blank';
             a.rel = 'noopener noreferrer';
             a.className = `stream-btn ${p.cls}`;
@@ -453,8 +445,9 @@
 
         secondaryRow.innerHTML = '';
         secondaryPlatforms.forEach(p => {
+            if (!buildStreamingUrl(p.key, query, album)) return;
             const a = document.createElement('a');
-            a.href = buildStreamingUrl(p.key, query);
+            a.href = buildStreamingUrl(p.key, query, album);
             a.target = '_blank';
             a.rel = 'noopener noreferrer';
             a.className = `stream-btn ${p.cls}`;
@@ -600,5 +593,5 @@
 
     loadAlbum();
 </script>
-</body>
+<p style="text-align:center"><a style="color:#f5a5d5" href="https://www.instagram.com/marcelo_hacker_/" target="_blank" rel="noopener noreferrer">Instagram · @marcelo_hacker_</a></p></body>
 </html>

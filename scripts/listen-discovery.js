@@ -108,6 +108,7 @@
                 link_tipo: platform,
                 plataforma: platform,
                 destino_tipo: 'direto',
+                destino: 'faixa',
                 cta_position: 'discovery_player',
                 destination_url: link.href
             });
