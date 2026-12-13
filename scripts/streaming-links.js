@@ -13,7 +13,27 @@ window.STREAMING_LINKS = {
       "deezer": "https://api.deezer.com/search?q=Marcelo%20Hacker&limit=100",
       "youtube": "YouTube oEmbed"
     },
-    "artwork": "https://is1-ssl.mzstatic.com/image/thumb/Music211/v4/11/af/8a/11af8a2e-d198-a5ce-1c6d-cd3a01f00d78/0.jpg/600x600bb.jpg"
+    "artwork": "https://is1-ssl.mzstatic.com/image/thumb/Music211/v4/11/af/8a/11af8a2e-d198-a5ce-1c6d-cd3a01f00d78/0.jpg/600x600bb.jpg",
+    "releases": [
+      {
+        "album": "Sertanejo (Remix)",
+        "collectionId": 1829434662,
+        "datePublished": "2025-02-01",
+        "durationSeconds": 240,
+        "genre": "Sertanejo",
+        "trackNumber": 5,
+        "url": "https://music.apple.com/br/album/2012-remix/1829434662?i=1829435016&uo=4",
+        "albumUrl": "https://music.apple.com/br/album/2012-remix/1829434662?i=1829435016&uo=4",
+        "artistId": 1792285627
+      }
+    ],
+    "album": "Sertanejo (Remix)",
+    "datePublished": "2025-02-01",
+    "durationSeconds": 240,
+    "genre": "Sertanejo",
+    "trackNumber": 5,
+    "collectionId": 1829434662,
+    "albumUrl": "https://music.apple.com/br/album/2012-remix/1829434662?i=1829435016&uo=4"
   },
   "a saga do motoboy ninja": {
     "nome": "A Saga do Motoboy Ninja",
@@ -28,7 +48,27 @@ window.STREAMING_LINKS = {
       "deezer": "https://api.deezer.com/search?q=Marcelo%20Hacker&limit=100",
       "youtube": "YouTube oEmbed"
     },
-    "artwork": "https://is1-ssl.mzstatic.com/image/thumb/Music221/v4/1e/79/c4/1e79c475-bb1a-012a-58de-32b0753b9892/0.jpg/600x600bb.jpg"
+    "artwork": "https://is1-ssl.mzstatic.com/image/thumb/Music221/v4/1e/79/c4/1e79c475-bb1a-012a-58de-32b0753b9892/0.jpg/600x600bb.jpg",
+    "releases": [
+      {
+        "album": "La Lutita de Classe Bebe",
+        "collectionId": 1887349411,
+        "datePublished": "2026-03-17",
+        "durationSeconds": 124,
+        "genre": "Pop",
+        "trackNumber": 14,
+        "url": "https://music.apple.com/br/album/a-saga-do-motoboy-ninja/1887349411?i=1887349425&uo=4",
+        "albumUrl": "https://music.apple.com/br/album/a-saga-do-motoboy-ninja/1887349411?i=1887349425&uo=4",
+        "artistId": 1792285627
+      }
+    ],
+    "album": "La Lutita de Classe Bebe",
+    "datePublished": "2026-03-17",
+    "durationSeconds": 124,
+    "genre": "Pop",
+    "trackNumber": 14,
+    "collectionId": 1887349411,
+    "albumUrl": "https://music.apple.com/br/album/a-saga-do-motoboy-ninja/1887349411?i=1887349425&uo=4"
   },
   "acreditar remix": {
     "nome": "Acreditar (Remix)",
@@ -43,7 +83,27 @@ window.STREAMING_LINKS = {
       "deezer": "https://api.deezer.com/search?q=Marcelo%20Hacker&limit=100",
       "youtube": "YouTube oEmbed"
     },
-    "artwork": "https://is1-ssl.mzstatic.com/image/thumb/Music211/v4/11/af/8a/11af8a2e-d198-a5ce-1c6d-cd3a01f00d78/0.jpg/600x600bb.jpg"
+    "artwork": "https://is1-ssl.mzstatic.com/image/thumb/Music211/v4/11/af/8a/11af8a2e-d198-a5ce-1c6d-cd3a01f00d78/0.jpg/600x600bb.jpg",
+    "releases": [
+      {
+        "album": "Sertanejo (Remix)",
+        "collectionId": 1829434662,
+        "datePublished": "2025-02-01",
+        "durationSeconds": 240,
+        "genre": "Sertanejo",
+        "trackNumber": 15,
+        "url": "https://music.apple.com/br/album/acreditar-remix/1829434662?i=1829435026&uo=4",
+        "albumUrl": "https://music.apple.com/br/album/acreditar-remix/1829434662?i=1829435026&uo=4",
+        "artistId": 1792285627
+      }
+    ],
+    "album": "Sertanejo (Remix)",
+    "datePublished": "2025-02-01",
+    "durationSeconds": 240,
+    "genre": "Sertanejo",
+    "trackNumber": 15,
+    "collectionId": 1829434662,
+    "albumUrl": "https://music.apple.com/br/album/acreditar-remix/1829434662?i=1829435026&uo=4"
   },
   "aluguel que me aluga": {
     "nome": "Aluguel Que Me Aluga",
@@ -58,7 +118,27 @@ window.STREAMING_LINKS = {
       "deezer": "https://api.deezer.com/search?q=Marcelo%20Hacker&limit=100",
       "youtube": "YouTube oEmbed"
     },
-    "artwork": "https://is1-ssl.mzstatic.com/image/thumb/Music221/v4/1e/79/c4/1e79c475-bb1a-012a-58de-32b0753b9892/0.jpg/600x600bb.jpg"
+    "artwork": "https://is1-ssl.mzstatic.com/image/thumb/Music221/v4/1e/79/c4/1e79c475-bb1a-012a-58de-32b0753b9892/0.jpg/600x600bb.jpg",
+    "releases": [
+      {
+        "album": "La Lutita de Classe Bebe",
+        "collectionId": 1887349411,
+        "datePublished": "2026-03-17",
+        "durationSeconds": 112,
+        "genre": "Pop",
+        "trackNumber": 10,
+        "url": "https://music.apple.com/br/album/aluguel-que-me-aluga/1887349411?i=1887349421&uo=4",
+        "albumUrl": "https://music.apple.com/br/album/aluguel-que-me-aluga/1887349411?i=1887349421&uo=4",
+        "artistId": 1792285627
+      }
+    ],
+    "album": "La Lutita de Classe Bebe",
+    "datePublished": "2026-03-17",
+    "durationSeconds": 112,
+    "genre": "Pop",
+    "trackNumber": 10,
+    "collectionId": 1887349411,
+    "albumUrl": "https://music.apple.com/br/album/aluguel-que-me-aluga/1887349411?i=1887349421&uo=4"
   },
   "amor em cativeiro remix": {
     "nome": "Amor em Cativeiro (Remix)",
@@ -73,7 +153,27 @@ window.STREAMING_LINKS = {
       "deezer": "https://api.deezer.com/search?q=Marcelo%20Hacker&limit=100",
       "youtube": "YouTube oEmbed"
     },
-    "artwork": "https://is1-ssl.mzstatic.com/image/thumb/Music211/v4/11/af/8a/11af8a2e-d198-a5ce-1c6d-cd3a01f00d78/0.jpg/600x600bb.jpg"
+    "artwork": "https://is1-ssl.mzstatic.com/image/thumb/Music211/v4/11/af/8a/11af8a2e-d198-a5ce-1c6d-cd3a01f00d78/0.jpg/600x600bb.jpg",
+    "releases": [
+      {
+        "album": "Sertanejo (Remix)",
+        "collectionId": 1829434662,
+        "datePublished": "2025-02-01",
+        "durationSeconds": 164,
+        "genre": "Sertanejo",
+        "trackNumber": 8,
+        "url": "https://music.apple.com/br/album/amor-em-cativeiro-remix/1829434662?i=1829435019&uo=4",
+        "albumUrl": "https://music.apple.com/br/album/amor-em-cativeiro-remix/1829434662?i=1829435019&uo=4",
+        "artistId": 1792285627
+      }
+    ],
+    "album": "Sertanejo (Remix)",
+    "datePublished": "2025-02-01",
+    "durationSeconds": 164,
+    "genre": "Sertanejo",
+    "trackNumber": 8,
+    "collectionId": 1829434662,
+    "albumUrl": "https://music.apple.com/br/album/amor-em-cativeiro-remix/1829434662?i=1829435019&uo=4"
   },
   "amor eterno remix": {
     "nome": "Amor Eterno (Remix)",
@@ -88,7 +188,27 @@ window.STREAMING_LINKS = {
       "deezer": "https://api.deezer.com/search?q=Marcelo%20Hacker&limit=100",
       "youtube": "YouTube oEmbed"
     },
-    "artwork": "https://is1-ssl.mzstatic.com/image/thumb/Music211/v4/11/af/8a/11af8a2e-d198-a5ce-1c6d-cd3a01f00d78/0.jpg/600x600bb.jpg"
+    "artwork": "https://is1-ssl.mzstatic.com/image/thumb/Music211/v4/11/af/8a/11af8a2e-d198-a5ce-1c6d-cd3a01f00d78/0.jpg/600x600bb.jpg",
+    "releases": [
+      {
+        "album": "Sertanejo (Remix)",
+        "collectionId": 1829434662,
+        "datePublished": "2025-02-01",
+        "durationSeconds": 204,
+        "genre": "Sertanejo",
+        "trackNumber": 21,
+        "url": "https://music.apple.com/br/album/amor-eterno-remix/1829434662?i=1829435033&uo=4",
+        "albumUrl": "https://music.apple.com/br/album/amor-eterno-remix/1829434662?i=1829435033&uo=4",
+        "artistId": 1792285627
+      }
+    ],
+    "album": "Sertanejo (Remix)",
+    "datePublished": "2025-02-01",
+    "durationSeconds": 204,
+    "genre": "Sertanejo",
+    "trackNumber": 21,
+    "collectionId": 1829434662,
+    "albumUrl": "https://music.apple.com/br/album/amor-eterno-remix/1829434662?i=1829435033&uo=4"
   },
   "aquela noite remix": {
     "nome": "Aquela Noite (Remix)",
@@ -103,7 +223,27 @@ window.STREAMING_LINKS = {
       "deezer": "https://api.deezer.com/search?q=Marcelo%20Hacker&limit=100",
       "youtube": "YouTube oEmbed"
     },
-    "artwork": "https://is1-ssl.mzstatic.com/image/thumb/Music211/v4/11/af/8a/11af8a2e-d198-a5ce-1c6d-cd3a01f00d78/0.jpg/600x600bb.jpg"
+    "artwork": "https://is1-ssl.mzstatic.com/image/thumb/Music211/v4/11/af/8a/11af8a2e-d198-a5ce-1c6d-cd3a01f00d78/0.jpg/600x600bb.jpg",
+    "releases": [
+      {
+        "album": "Sertanejo (Remix)",
+        "collectionId": 1829434662,
+        "datePublished": "2025-02-01",
+        "durationSeconds": 183,
+        "genre": "Sertanejo",
+        "trackNumber": 20,
+        "url": "https://music.apple.com/br/album/aquela-noite-remix/1829434662?i=1829435032&uo=4",
+        "albumUrl": "https://music.apple.com/br/album/aquela-noite-remix/1829434662?i=1829435032&uo=4",
+        "artistId": 1792285627
+      }
+    ],
+    "album": "Sertanejo (Remix)",
+    "datePublished": "2025-02-01",
+    "durationSeconds": 183,
+    "genre": "Sertanejo",
+    "trackNumber": 20,
+    "collectionId": 1829434662,
+    "albumUrl": "https://music.apple.com/br/album/aquela-noite-remix/1829434662?i=1829435032&uo=4"
   },
   "bandido acustico": {
     "nome": "Bandido Acústico",
@@ -119,7 +259,27 @@ window.STREAMING_LINKS = {
       "youtube": "YouTube oEmbed",
       "spotify": "Spotify public embed metadata"
     },
-    "artwork": "https://is1-ssl.mzstatic.com/image/thumb/Music221/v4/14/cd/5f/14cd5fe1-5e4f-8b88-d6b3-b0ddcc65770a/0.jpg/600x600bb.jpg"
+    "artwork": "https://is1-ssl.mzstatic.com/image/thumb/Music221/v4/14/cd/5f/14cd5fe1-5e4f-8b88-d6b3-b0ddcc65770a/0.jpg/600x600bb.jpg",
+    "releases": [
+      {
+        "album": "Bandido Acustico - Single",
+        "collectionId": 6768765444,
+        "datePublished": "2026-05-07",
+        "durationSeconds": 235,
+        "genre": "Música latina urbana",
+        "trackNumber": 1,
+        "url": "https://music.apple.com/br/album/bandido-acustico/6768765444?i=6768765445&uo=4",
+        "albumUrl": "https://music.apple.com/br/album/bandido-acustico/6768765444?i=6768765445&uo=4",
+        "artistId": 1792285627
+      }
+    ],
+    "album": "Bandido Acustico - Single",
+    "datePublished": "2026-05-07",
+    "durationSeconds": 235,
+    "genre": "Música latina urbana",
+    "trackNumber": 1,
+    "collectionId": 6768765444,
+    "albumUrl": "https://music.apple.com/br/album/bandido-acustico/6768765444?i=6768765445&uo=4"
   },
   "bandido cover": {
     "nome": "Bandido (Cover)",
@@ -135,7 +295,27 @@ window.STREAMING_LINKS = {
       "youtube": "YouTube oEmbed",
       "spotify": "Spotify public embed metadata"
     },
-    "artwork": "https://is1-ssl.mzstatic.com/image/thumb/Music211/v4/cf/55/3d/cf553ddf-6f20-2030-8e67-7a5e5a51a949/0.jpg/600x600bb.jpg"
+    "artwork": "https://is1-ssl.mzstatic.com/image/thumb/Music211/v4/cf/55/3d/cf553ddf-6f20-2030-8e67-7a5e5a51a949/0.jpg/600x600bb.jpg",
+    "releases": [
+      {
+        "album": "Bandido (Cover) - Single",
+        "collectionId": 1841268295,
+        "datePublished": "2025-10-10",
+        "durationSeconds": 219,
+        "genre": "Pop",
+        "trackNumber": 1,
+        "url": "https://music.apple.com/br/album/bandido-cover/1841268295?i=1841268296&uo=4",
+        "albumUrl": "https://music.apple.com/br/album/bandido-cover/1841268295?i=1841268296&uo=4",
+        "artistId": 1792285627
+      }
+    ],
+    "album": "Bandido (Cover) - Single",
+    "datePublished": "2025-10-10",
+    "durationSeconds": 219,
+    "genre": "Pop",
+    "trackNumber": 1,
+    "collectionId": 1841268295,
+    "albumUrl": "https://music.apple.com/br/album/bandido-cover/1841268295?i=1841268296&uo=4"
   },
   "beijo me liga remix": {
     "nome": "Beijo Me Liga (Remix)",
@@ -150,7 +330,27 @@ window.STREAMING_LINKS = {
       "deezer": "https://api.deezer.com/search?q=Marcelo%20Hacker&limit=100",
       "youtube": "YouTube oEmbed"
     },
-    "artwork": "https://is1-ssl.mzstatic.com/image/thumb/Music211/v4/11/af/8a/11af8a2e-d198-a5ce-1c6d-cd3a01f00d78/0.jpg/600x600bb.jpg"
+    "artwork": "https://is1-ssl.mzstatic.com/image/thumb/Music211/v4/11/af/8a/11af8a2e-d198-a5ce-1c6d-cd3a01f00d78/0.jpg/600x600bb.jpg",
+    "releases": [
+      {
+        "album": "Sertanejo (Remix)",
+        "collectionId": 1829434662,
+        "datePublished": "2025-02-01",
+        "durationSeconds": 133,
+        "genre": "Sertanejo",
+        "trackNumber": 16,
+        "url": "https://music.apple.com/br/album/beijo-me-liga-remix/1829434662?i=1829435027&uo=4",
+        "albumUrl": "https://music.apple.com/br/album/beijo-me-liga-remix/1829434662?i=1829435027&uo=4",
+        "artistId": 1792285627
+      }
+    ],
+    "album": "Sertanejo (Remix)",
+    "datePublished": "2025-02-01",
+    "durationSeconds": 133,
+    "genre": "Sertanejo",
+    "trackNumber": 16,
+    "collectionId": 1829434662,
+    "albumUrl": "https://music.apple.com/br/album/beijo-me-liga-remix/1829434662?i=1829435027&uo=4"
   },
   "bonita bonita": {
     "nome": "Bonita Bonita",
@@ -166,7 +366,27 @@ window.STREAMING_LINKS = {
       "youtube": "YouTube oEmbed",
       "spotify": "Spotify public embed metadata"
     },
-    "artwork": "https://is1-ssl.mzstatic.com/image/thumb/Music221/v4/3f/d0/f1/3fd0f152-dec1-dd6e-117d-b964d56ac718/0.jpg/600x600bb.jpg"
+    "artwork": "https://is1-ssl.mzstatic.com/image/thumb/Music221/v4/3f/d0/f1/3fd0f152-dec1-dd6e-117d-b964d56ac718/0.jpg/600x600bb.jpg",
+    "releases": [
+      {
+        "album": "Bonita Bonita - Single",
+        "collectionId": 6784433808,
+        "datePublished": "2026-05-19",
+        "durationSeconds": 267,
+        "genre": "Pop",
+        "trackNumber": 1,
+        "url": "https://music.apple.com/br/album/bonita-bonita/6784433808?i=6784433929&uo=4",
+        "albumUrl": "https://music.apple.com/br/album/bonita-bonita/6784433808?i=6784433929&uo=4",
+        "artistId": 1792285627
+      }
+    ],
+    "album": "Bonita Bonita - Single",
+    "datePublished": "2026-05-19",
+    "durationSeconds": 267,
+    "genre": "Pop",
+    "trackNumber": 1,
+    "collectionId": 6784433808,
+    "albumUrl": "https://music.apple.com/br/album/bonita-bonita/6784433808?i=6784433929&uo=4"
   },
   "brilho real": {
     "nome": "Brilho Real",
@@ -182,7 +402,27 @@ window.STREAMING_LINKS = {
       "youtube": "YouTube oEmbed",
       "spotify": "Spotify public embed metadata"
     },
-    "artwork": "https://is1-ssl.mzstatic.com/image/thumb/Music221/v4/e4/97/21/e49721ba-8d67-971d-196c-ce625b8b9419/0.jpg/600x600bb.jpg"
+    "artwork": "https://is1-ssl.mzstatic.com/image/thumb/Music221/v4/e4/97/21/e49721ba-8d67-971d-196c-ce625b8b9419/0.jpg/600x600bb.jpg",
+    "releases": [
+      {
+        "album": "Pop Piratas Brasil - EP",
+        "collectionId": 1842165495,
+        "datePublished": "2025-02-26",
+        "durationSeconds": 210,
+        "genre": "Pop",
+        "trackNumber": 3,
+        "url": "https://music.apple.com/br/album/brilho-real/1842165495?i=1842165498&uo=4",
+        "albumUrl": "https://music.apple.com/br/album/brilho-real/1842165495?i=1842165498&uo=4",
+        "artistId": 1792285627
+      }
+    ],
+    "album": "Pop Piratas Brasil - EP",
+    "datePublished": "2025-02-26",
+    "durationSeconds": 210,
+    "genre": "Pop",
+    "trackNumber": 3,
+    "collectionId": 1842165495,
+    "albumUrl": "https://music.apple.com/br/album/brilho-real/1842165495?i=1842165498&uo=4"
   },
   "bruxaria a noite remix": {
     "nome": "Bruxaria a Noite (Remix)",
@@ -197,7 +437,27 @@ window.STREAMING_LINKS = {
       "deezer": "https://api.deezer.com/search?q=Marcelo%20Hacker&limit=100",
       "youtube": "YouTube oEmbed"
     },
-    "artwork": "https://is1-ssl.mzstatic.com/image/thumb/Music211/v4/11/af/8a/11af8a2e-d198-a5ce-1c6d-cd3a01f00d78/0.jpg/600x600bb.jpg"
+    "artwork": "https://is1-ssl.mzstatic.com/image/thumb/Music211/v4/11/af/8a/11af8a2e-d198-a5ce-1c6d-cd3a01f00d78/0.jpg/600x600bb.jpg",
+    "releases": [
+      {
+        "album": "Sertanejo (Remix)",
+        "collectionId": 1829434662,
+        "datePublished": "2025-02-01",
+        "durationSeconds": 199,
+        "genre": "Sertanejo",
+        "trackNumber": 19,
+        "url": "https://music.apple.com/br/album/bruxaria-a-noite-remix/1829434662?i=1829435031&uo=4",
+        "albumUrl": "https://music.apple.com/br/album/bruxaria-a-noite-remix/1829434662?i=1829435031&uo=4",
+        "artistId": 1792285627
+      }
+    ],
+    "album": "Sertanejo (Remix)",
+    "datePublished": "2025-02-01",
+    "durationSeconds": 199,
+    "genre": "Sertanejo",
+    "trackNumber": 19,
+    "collectionId": 1829434662,
+    "albumUrl": "https://music.apple.com/br/album/bruxaria-a-noite-remix/1829434662?i=1829435031&uo=4"
   },
   "calore": {
     "nome": "Calorê",
@@ -213,7 +473,27 @@ window.STREAMING_LINKS = {
       "youtube": "YouTube oEmbed",
       "spotify": "Spotify public embed metadata"
     },
-    "artwork": "https://is1-ssl.mzstatic.com/image/thumb/Music211/v4/ad/b3/33/adb33387-3d67-5eb7-6507-35718eca0805/0.jpg/600x600bb.jpg"
+    "artwork": "https://is1-ssl.mzstatic.com/image/thumb/Music211/v4/ad/b3/33/adb33387-3d67-5eb7-6507-35718eca0805/0.jpg/600x600bb.jpg",
+    "releases": [
+      {
+        "album": "Calorê - Single",
+        "collectionId": 6793701990,
+        "datePublished": "2026-07-25",
+        "durationSeconds": 218,
+        "genre": "Música latina urbana",
+        "trackNumber": 1,
+        "url": "https://music.apple.com/br/album/calor%C3%AA/6793701990?i=6793701992&uo=4",
+        "albumUrl": "https://music.apple.com/br/album/calor%C3%AA/6793701990?i=6793701992&uo=4",
+        "artistId": 1792285627
+      }
+    ],
+    "album": "Calorê - Single",
+    "datePublished": "2026-07-25",
+    "durationSeconds": 218,
+    "genre": "Música latina urbana",
+    "trackNumber": 1,
+    "collectionId": 6793701990,
+    "albumUrl": "https://music.apple.com/br/album/calor%C3%AA/6793701990?i=6793701992&uo=4"
   },
   "carro no jardins": {
     "nome": "Carro no Jardins",
@@ -228,7 +508,27 @@ window.STREAMING_LINKS = {
       "deezer": "https://api.deezer.com/search?q=Marcelo%20Hacker&limit=100",
       "youtube": "YouTube oEmbed"
     },
-    "artwork": "https://is1-ssl.mzstatic.com/image/thumb/Music221/v4/e4/97/21/e49721ba-8d67-971d-196c-ce625b8b9419/0.jpg/600x600bb.jpg"
+    "artwork": "https://is1-ssl.mzstatic.com/image/thumb/Music221/v4/e4/97/21/e49721ba-8d67-971d-196c-ce625b8b9419/0.jpg/600x600bb.jpg",
+    "releases": [
+      {
+        "album": "Pop Piratas Brasil - EP",
+        "collectionId": 1842165495,
+        "datePublished": "2025-02-26",
+        "durationSeconds": 152,
+        "genre": "Pop",
+        "trackNumber": 4,
+        "url": "https://music.apple.com/br/album/carro-no-jardins/1842165495?i=1842165499&uo=4",
+        "albumUrl": "https://music.apple.com/br/album/carro-no-jardins/1842165495?i=1842165499&uo=4",
+        "artistId": 1792285627
+      }
+    ],
+    "album": "Pop Piratas Brasil - EP",
+    "datePublished": "2025-02-26",
+    "durationSeconds": 152,
+    "genre": "Pop",
+    "trackNumber": 4,
+    "collectionId": 1842165495,
+    "albumUrl": "https://music.apple.com/br/album/carro-no-jardins/1842165495?i=1842165499&uo=4"
   },
   "correr atras do sol remix": {
     "nome": "Correr Atrás do Sol (Remix)",
@@ -243,7 +543,27 @@ window.STREAMING_LINKS = {
       "deezer": "https://api.deezer.com/search?q=Marcelo%20Hacker&limit=100",
       "youtube": "YouTube oEmbed"
     },
-    "artwork": "https://is1-ssl.mzstatic.com/image/thumb/Music211/v4/59/8c/bb/598cbb9a-f471-049c-d63d-734a33a8c31e/0.jpg/600x600bb.jpg"
+    "artwork": "https://is1-ssl.mzstatic.com/image/thumb/Music211/v4/59/8c/bb/598cbb9a-f471-049c-d63d-734a33a8c31e/0.jpg/600x600bb.jpg",
+    "releases": [
+      {
+        "album": "Revolução (Remix)",
+        "collectionId": 1794367774,
+        "datePublished": "2025-02-02",
+        "durationSeconds": 222,
+        "genre": "Pop",
+        "trackNumber": 11,
+        "url": "https://music.apple.com/br/album/correr-atr%C3%A1s-do-sol-remix/1794367774?i=1794367785&uo=4",
+        "albumUrl": "https://music.apple.com/br/album/correr-atr%C3%A1s-do-sol-remix/1794367774?i=1794367785&uo=4",
+        "artistId": 1792285627
+      }
+    ],
+    "album": "Revolução (Remix)",
+    "datePublished": "2025-02-02",
+    "durationSeconds": 222,
+    "genre": "Pop",
+    "trackNumber": 11,
+    "collectionId": 1794367774,
+    "albumUrl": "https://music.apple.com/br/album/correr-atr%C3%A1s-do-sol-remix/1794367774?i=1794367785&uo=4"
   },
   "crise capital remix": {
     "nome": "Crise Capital (Remix)",
@@ -258,7 +578,27 @@ window.STREAMING_LINKS = {
       "deezer": "https://api.deezer.com/search?q=Marcelo%20Hacker&limit=100",
       "youtube": "YouTube oEmbed"
     },
-    "artwork": "https://is1-ssl.mzstatic.com/image/thumb/Music211/v4/59/8c/bb/598cbb9a-f471-049c-d63d-734a33a8c31e/0.jpg/600x600bb.jpg"
+    "artwork": "https://is1-ssl.mzstatic.com/image/thumb/Music211/v4/59/8c/bb/598cbb9a-f471-049c-d63d-734a33a8c31e/0.jpg/600x600bb.jpg",
+    "releases": [
+      {
+        "album": "Revolução (Remix)",
+        "collectionId": 1794367774,
+        "datePublished": "2025-02-02",
+        "durationSeconds": 127,
+        "genre": "Pop",
+        "trackNumber": 6,
+        "url": "https://music.apple.com/br/album/crise-capital-remix/1794367774?i=1794367780&uo=4",
+        "albumUrl": "https://music.apple.com/br/album/crise-capital-remix/1794367774?i=1794367780&uo=4",
+        "artistId": 1792285627
+      }
+    ],
+    "album": "Revolução (Remix)",
+    "datePublished": "2025-02-02",
+    "durationSeconds": 127,
+    "genre": "Pop",
+    "trackNumber": 6,
+    "collectionId": 1794367774,
+    "albumUrl": "https://music.apple.com/br/album/crise-capital-remix/1794367774?i=1794367780&uo=4"
   },
   "curitiba remix": {
     "nome": "Curitiba (Remix)",
@@ -273,7 +613,27 @@ window.STREAMING_LINKS = {
       "deezer": "https://api.deezer.com/search?q=Marcelo%20Hacker&limit=100",
       "youtube": "YouTube oEmbed"
     },
-    "artwork": "https://is1-ssl.mzstatic.com/image/thumb/Music211/v4/59/8c/bb/598cbb9a-f471-049c-d63d-734a33a8c31e/0.jpg/600x600bb.jpg"
+    "artwork": "https://is1-ssl.mzstatic.com/image/thumb/Music211/v4/59/8c/bb/598cbb9a-f471-049c-d63d-734a33a8c31e/0.jpg/600x600bb.jpg",
+    "releases": [
+      {
+        "album": "Revolução (Remix)",
+        "collectionId": 1794367774,
+        "datePublished": "2025-02-02",
+        "durationSeconds": 219,
+        "genre": "Pop",
+        "trackNumber": 13,
+        "url": "https://music.apple.com/br/album/curitiba-remix/1794367774?i=1794367787&uo=4",
+        "albumUrl": "https://music.apple.com/br/album/curitiba-remix/1794367774?i=1794367787&uo=4",
+        "artistId": 1792285627
+      }
+    ],
+    "album": "Revolução (Remix)",
+    "datePublished": "2025-02-02",
+    "durationSeconds": 219,
+    "genre": "Pop",
+    "trackNumber": 13,
+    "collectionId": 1794367774,
+    "albumUrl": "https://music.apple.com/br/album/curitiba-remix/1794367774?i=1794367787&uo=4"
   },
   "de volta pra voce remix": {
     "nome": "De Volta pra Você (Remix)",
@@ -288,7 +648,27 @@ window.STREAMING_LINKS = {
       "deezer": "https://api.deezer.com/search?q=Marcelo%20Hacker&limit=100",
       "youtube": "YouTube oEmbed"
     },
-    "artwork": "https://is1-ssl.mzstatic.com/image/thumb/Music211/v4/11/af/8a/11af8a2e-d198-a5ce-1c6d-cd3a01f00d78/0.jpg/600x600bb.jpg"
+    "artwork": "https://is1-ssl.mzstatic.com/image/thumb/Music211/v4/11/af/8a/11af8a2e-d198-a5ce-1c6d-cd3a01f00d78/0.jpg/600x600bb.jpg",
+    "releases": [
+      {
+        "album": "Sertanejo (Remix)",
+        "collectionId": 1829434662,
+        "datePublished": "2025-02-01",
+        "durationSeconds": 211,
+        "genre": "Sertanejo",
+        "trackNumber": 12,
+        "url": "https://music.apple.com/br/album/de-volta-pra-voc%C3%AA-remix/1829434662?i=1829435023&uo=4",
+        "albumUrl": "https://music.apple.com/br/album/de-volta-pra-voc%C3%AA-remix/1829434662?i=1829435023&uo=4",
+        "artistId": 1792285627
+      }
+    ],
+    "album": "Sertanejo (Remix)",
+    "datePublished": "2025-02-01",
+    "durationSeconds": 211,
+    "genre": "Sertanejo",
+    "trackNumber": 12,
+    "collectionId": 1829434662,
+    "albumUrl": "https://music.apple.com/br/album/de-volta-pra-voc%C3%AA-remix/1829434662?i=1829435023&uo=4"
   },
   "deixa pra amanha": {
     "nome": "Deixa pra Amanhã",
@@ -304,7 +684,27 @@ window.STREAMING_LINKS = {
       "youtube": "YouTube oEmbed",
       "spotify": "Spotify public embed metadata"
     },
-    "artwork": "https://is1-ssl.mzstatic.com/image/thumb/Music221/v4/1e/79/c4/1e79c475-bb1a-012a-58de-32b0753b9892/0.jpg/600x600bb.jpg"
+    "artwork": "https://is1-ssl.mzstatic.com/image/thumb/Music221/v4/1e/79/c4/1e79c475-bb1a-012a-58de-32b0753b9892/0.jpg/600x600bb.jpg",
+    "releases": [
+      {
+        "album": "La Lutita de Classe Bebe",
+        "collectionId": 1887349411,
+        "datePublished": "2026-03-17",
+        "durationSeconds": 109,
+        "genre": "Pop",
+        "trackNumber": 16,
+        "url": "https://music.apple.com/br/album/deixa-pra-amanh%C3%A3/1887349411?i=1887349427&uo=4",
+        "albumUrl": "https://music.apple.com/br/album/deixa-pra-amanh%C3%A3/1887349411?i=1887349427&uo=4",
+        "artistId": 1792285627
+      }
+    ],
+    "album": "La Lutita de Classe Bebe",
+    "datePublished": "2026-03-17",
+    "durationSeconds": 109,
+    "genre": "Pop",
+    "trackNumber": 16,
+    "collectionId": 1887349411,
+    "albumUrl": "https://music.apple.com/br/album/deixa-pra-amanh%C3%A3/1887349411?i=1887349427&uo=4"
   },
   "desilusoes e superacao remix": {
     "nome": "Desilusões e Superação (Remix)",
@@ -319,7 +719,27 @@ window.STREAMING_LINKS = {
       "deezer": "https://api.deezer.com/search?q=Marcelo%20Hacker&limit=100",
       "youtube": "YouTube oEmbed"
     },
-    "artwork": "https://is1-ssl.mzstatic.com/image/thumb/Music211/v4/11/af/8a/11af8a2e-d198-a5ce-1c6d-cd3a01f00d78/0.jpg/600x600bb.jpg"
+    "artwork": "https://is1-ssl.mzstatic.com/image/thumb/Music211/v4/11/af/8a/11af8a2e-d198-a5ce-1c6d-cd3a01f00d78/0.jpg/600x600bb.jpg",
+    "releases": [
+      {
+        "album": "Sertanejo (Remix)",
+        "collectionId": 1829434662,
+        "datePublished": "2025-02-01",
+        "durationSeconds": 237,
+        "genre": "Sertanejo",
+        "trackNumber": 9,
+        "url": "https://music.apple.com/br/album/desilus%C3%B5es-e-supera%C3%A7%C3%A3o-remix/1829434662?i=1829435020&uo=4",
+        "albumUrl": "https://music.apple.com/br/album/desilus%C3%B5es-e-supera%C3%A7%C3%A3o-remix/1829434662?i=1829435020&uo=4",
+        "artistId": 1792285627
+      }
+    ],
+    "album": "Sertanejo (Remix)",
+    "datePublished": "2025-02-01",
+    "durationSeconds": 237,
+    "genre": "Sertanejo",
+    "trackNumber": 9,
+    "collectionId": 1829434662,
+    "albumUrl": "https://music.apple.com/br/album/desilus%C3%B5es-e-supera%C3%A7%C3%A3o-remix/1829434662?i=1829435020&uo=4"
   },
   "dizem que o mundo ta acabando": {
     "nome": "Dizem Que o Mundo Tá Acabando",
@@ -334,7 +754,27 @@ window.STREAMING_LINKS = {
       "deezer": "https://api.deezer.com/search?q=Marcelo%20Hacker&limit=100",
       "youtube": "YouTube oEmbed"
     },
-    "artwork": "https://is1-ssl.mzstatic.com/image/thumb/Music221/v4/1e/79/c4/1e79c475-bb1a-012a-58de-32b0753b9892/0.jpg/600x600bb.jpg"
+    "artwork": "https://is1-ssl.mzstatic.com/image/thumb/Music221/v4/1e/79/c4/1e79c475-bb1a-012a-58de-32b0753b9892/0.jpg/600x600bb.jpg",
+    "releases": [
+      {
+        "album": "La Lutita de Classe Bebe",
+        "collectionId": 1887349411,
+        "datePublished": "2026-03-17",
+        "durationSeconds": 248,
+        "genre": "Pop",
+        "trackNumber": 15,
+        "url": "https://music.apple.com/br/album/dizem-que-o-mundo-t%C3%A1-acabando/1887349411?i=1887349426&uo=4",
+        "albumUrl": "https://music.apple.com/br/album/dizem-que-o-mundo-t%C3%A1-acabando/1887349411?i=1887349426&uo=4",
+        "artistId": 1792285627
+      }
+    ],
+    "album": "La Lutita de Classe Bebe",
+    "datePublished": "2026-03-17",
+    "durationSeconds": 248,
+    "genre": "Pop",
+    "trackNumber": 15,
+    "collectionId": 1887349411,
+    "albumUrl": "https://music.apple.com/br/album/dizem-que-o-mundo-t%C3%A1-acabando/1887349411?i=1887349426&uo=4"
   },
   "doce encontro remix": {
     "nome": "Doce Encontro (Remix)",
@@ -349,7 +789,27 @@ window.STREAMING_LINKS = {
       "deezer": "https://api.deezer.com/search?q=Marcelo%20Hacker&limit=100",
       "youtube": "YouTube oEmbed"
     },
-    "artwork": "https://is1-ssl.mzstatic.com/image/thumb/Music211/v4/11/af/8a/11af8a2e-d198-a5ce-1c6d-cd3a01f00d78/0.jpg/600x600bb.jpg"
+    "artwork": "https://is1-ssl.mzstatic.com/image/thumb/Music211/v4/11/af/8a/11af8a2e-d198-a5ce-1c6d-cd3a01f00d78/0.jpg/600x600bb.jpg",
+    "releases": [
+      {
+        "album": "Sertanejo (Remix)",
+        "collectionId": 1829434662,
+        "datePublished": "2025-02-01",
+        "durationSeconds": 201,
+        "genre": "Sertanejo",
+        "trackNumber": 14,
+        "url": "https://music.apple.com/br/album/doce-encontro-remix/1829434662?i=1829435025&uo=4",
+        "albumUrl": "https://music.apple.com/br/album/doce-encontro-remix/1829434662?i=1829435025&uo=4",
+        "artistId": 1792285627
+      }
+    ],
+    "album": "Sertanejo (Remix)",
+    "datePublished": "2025-02-01",
+    "durationSeconds": 201,
+    "genre": "Sertanejo",
+    "trackNumber": 14,
+    "collectionId": 1829434662,
+    "albumUrl": "https://music.apple.com/br/album/doce-encontro-remix/1829434662?i=1829435025&uo=4"
   },
   "dois realzinho": {
     "nome": "Dois Realzinho",
@@ -364,7 +824,27 @@ window.STREAMING_LINKS = {
       "deezer": "https://api.deezer.com/search?q=Marcelo%20Hacker&limit=100",
       "youtube": "YouTube oEmbed"
     },
-    "artwork": "https://is1-ssl.mzstatic.com/image/thumb/Music221/v4/1e/79/c4/1e79c475-bb1a-012a-58de-32b0753b9892/0.jpg/600x600bb.jpg"
+    "artwork": "https://is1-ssl.mzstatic.com/image/thumb/Music221/v4/1e/79/c4/1e79c475-bb1a-012a-58de-32b0753b9892/0.jpg/600x600bb.jpg",
+    "releases": [
+      {
+        "album": "La Lutita de Classe Bebe",
+        "collectionId": 1887349411,
+        "datePublished": "2026-03-17",
+        "durationSeconds": 88,
+        "genre": "Pop",
+        "trackNumber": 13,
+        "url": "https://music.apple.com/br/album/dois-realzinho/1887349411?i=1887349424&uo=4",
+        "albumUrl": "https://music.apple.com/br/album/dois-realzinho/1887349411?i=1887349424&uo=4",
+        "artistId": 1792285627
+      }
+    ],
+    "album": "La Lutita de Classe Bebe",
+    "datePublished": "2026-03-17",
+    "durationSeconds": 88,
+    "genre": "Pop",
+    "trackNumber": 13,
+    "collectionId": 1887349411,
+    "albumUrl": "https://music.apple.com/br/album/dois-realzinho/1887349411?i=1887349424&uo=4"
   },
   "e mano": {
     "nome": "É Mano",
@@ -379,7 +859,27 @@ window.STREAMING_LINKS = {
       "deezer": "https://api.deezer.com/search?q=Marcelo%20Hacker&limit=100",
       "youtube": "YouTube oEmbed"
     },
-    "artwork": "https://is1-ssl.mzstatic.com/image/thumb/Music221/v4/1e/79/c4/1e79c475-bb1a-012a-58de-32b0753b9892/0.jpg/600x600bb.jpg"
+    "artwork": "https://is1-ssl.mzstatic.com/image/thumb/Music221/v4/1e/79/c4/1e79c475-bb1a-012a-58de-32b0753b9892/0.jpg/600x600bb.jpg",
+    "releases": [
+      {
+        "album": "La Lutita de Classe Bebe",
+        "collectionId": 1887349411,
+        "datePublished": "2026-03-17",
+        "durationSeconds": 192,
+        "genre": "Pop",
+        "trackNumber": 18,
+        "url": "https://music.apple.com/br/album/%C3%A9-mano/1887349411?i=1887349429&uo=4",
+        "albumUrl": "https://music.apple.com/br/album/%C3%A9-mano/1887349411?i=1887349429&uo=4",
+        "artistId": 1792285627
+      }
+    ],
+    "album": "La Lutita de Classe Bebe",
+    "datePublished": "2026-03-17",
+    "durationSeconds": 192,
+    "genre": "Pop",
+    "trackNumber": 18,
+    "collectionId": 1887349411,
+    "albumUrl": "https://music.apple.com/br/album/%C3%A9-mano/1887349411?i=1887349429&uo=4"
   },
   "ela sempre volta": {
     "nome": "Ela Sempre Volta",
@@ -395,7 +895,27 @@ window.STREAMING_LINKS = {
       "youtube": "YouTube oEmbed",
       "spotify": "Spotify public embed metadata"
     },
-    "artwork": "https://is1-ssl.mzstatic.com/image/thumb/Music221/v4/1e/79/c4/1e79c475-bb1a-012a-58de-32b0753b9892/0.jpg/600x600bb.jpg"
+    "artwork": "https://is1-ssl.mzstatic.com/image/thumb/Music221/v4/1e/79/c4/1e79c475-bb1a-012a-58de-32b0753b9892/0.jpg/600x600bb.jpg",
+    "releases": [
+      {
+        "album": "La Lutita de Classe Bebe",
+        "collectionId": 1887349411,
+        "datePublished": "2026-03-17",
+        "durationSeconds": 123,
+        "genre": "Pop",
+        "trackNumber": 11,
+        "url": "https://music.apple.com/br/album/ela-sempre-volta/1887349411?i=1887349422&uo=4",
+        "albumUrl": "https://music.apple.com/br/album/ela-sempre-volta/1887349411?i=1887349422&uo=4",
+        "artistId": 1792285627
+      }
+    ],
+    "album": "La Lutita de Classe Bebe",
+    "datePublished": "2026-03-17",
+    "durationSeconds": 123,
+    "genre": "Pop",
+    "trackNumber": 11,
+    "collectionId": 1887349411,
+    "albumUrl": "https://music.apple.com/br/album/ela-sempre-volta/1887349411?i=1887349422&uo=4"
   },
   "enganar a dor": {
     "nome": "Enganar a Dor",
@@ -409,7 +929,27 @@ window.STREAMING_LINKS = {
       "apple": "https://itunes.apple.com/search",
       "youtube": "YouTube oEmbed"
     },
-    "artwork": "https://is1-ssl.mzstatic.com/image/thumb/Music221/v4/a6/a1/2c/a6a12c57-0162-9daf-5a9e-0c796df65020/0.jpg/600x600bb.jpg"
+    "artwork": "https://is1-ssl.mzstatic.com/image/thumb/Music221/v4/a6/a1/2c/a6a12c57-0162-9daf-5a9e-0c796df65020/0.jpg/600x600bb.jpg",
+    "releases": [
+      {
+        "album": "Enganar a Dor - Single",
+        "collectionId": 1792514152,
+        "datePublished": "2025-01-23",
+        "durationSeconds": 212,
+        "genre": "Sertanejo",
+        "trackNumber": 1,
+        "url": "https://music.apple.com/br/album/enganar-a-dor/1792514152?i=1792514153&uo=4",
+        "albumUrl": "https://music.apple.com/br/album/enganar-a-dor/1792514152?i=1792514153&uo=4",
+        "artistId": 1792285627
+      }
+    ],
+    "album": "Enganar a Dor - Single",
+    "datePublished": "2025-01-23",
+    "durationSeconds": 212,
+    "genre": "Sertanejo",
+    "trackNumber": 1,
+    "collectionId": 1792514152,
+    "albumUrl": "https://music.apple.com/br/album/enganar-a-dor/1792514152?i=1792514153&uo=4"
   },
   "enganar a dor remix": {
     "nome": "Enganar a Dor (Remix)",
@@ -425,7 +965,27 @@ window.STREAMING_LINKS = {
       "youtube": "YouTube oEmbed",
       "spotify": "Spotify public embed metadata"
     },
-    "artwork": "https://is1-ssl.mzstatic.com/image/thumb/Music211/v4/11/af/8a/11af8a2e-d198-a5ce-1c6d-cd3a01f00d78/0.jpg/600x600bb.jpg"
+    "artwork": "https://is1-ssl.mzstatic.com/image/thumb/Music211/v4/11/af/8a/11af8a2e-d198-a5ce-1c6d-cd3a01f00d78/0.jpg/600x600bb.jpg",
+    "releases": [
+      {
+        "album": "Sertanejo (Remix)",
+        "collectionId": 1829434662,
+        "datePublished": "2025-01-23",
+        "durationSeconds": 212,
+        "genre": "Sertanejo",
+        "trackNumber": 3,
+        "url": "https://music.apple.com/br/album/enganar-a-dor-remix/1829434662?i=1829435014&uo=4",
+        "albumUrl": "https://music.apple.com/br/album/enganar-a-dor-remix/1829434662?i=1829435014&uo=4",
+        "artistId": 1792285627
+      }
+    ],
+    "album": "Sertanejo (Remix)",
+    "datePublished": "2025-01-23",
+    "durationSeconds": 212,
+    "genre": "Sertanejo",
+    "trackNumber": 3,
+    "collectionId": 1829434662,
+    "albumUrl": "https://music.apple.com/br/album/enganar-a-dor-remix/1829434662?i=1829435014&uo=4"
   },
   "eu falo isso": {
     "nome": "Eu Falo Isso",
@@ -441,7 +1001,27 @@ window.STREAMING_LINKS = {
       "youtube": "YouTube oEmbed",
       "spotify": "Spotify public embed metadata"
     },
-    "artwork": "https://is1-ssl.mzstatic.com/image/thumb/Music221/v4/1e/79/c4/1e79c475-bb1a-012a-58de-32b0753b9892/0.jpg/600x600bb.jpg"
+    "artwork": "https://is1-ssl.mzstatic.com/image/thumb/Music221/v4/1e/79/c4/1e79c475-bb1a-012a-58de-32b0753b9892/0.jpg/600x600bb.jpg",
+    "releases": [
+      {
+        "album": "La Lutita de Classe Bebe",
+        "collectionId": 1887349411,
+        "datePublished": "2026-03-17",
+        "durationSeconds": 170,
+        "genre": "Pop",
+        "trackNumber": 17,
+        "url": "https://music.apple.com/br/album/eu-falo-isso/1887349411?i=1887349428&uo=4",
+        "albumUrl": "https://music.apple.com/br/album/eu-falo-isso/1887349411?i=1887349428&uo=4",
+        "artistId": 1792285627
+      }
+    ],
+    "album": "La Lutita de Classe Bebe",
+    "datePublished": "2026-03-17",
+    "durationSeconds": 170,
+    "genre": "Pop",
+    "trackNumber": 17,
+    "collectionId": 1887349411,
+    "albumUrl": "https://music.apple.com/br/album/eu-falo-isso/1887349411?i=1887349428&uo=4"
   },
   "eu fiquei rico remix": {
     "nome": "Eu Fiquei Rico (Remix)",
@@ -456,7 +1036,27 @@ window.STREAMING_LINKS = {
       "deezer": "https://api.deezer.com/search?q=Marcelo%20Hacker&limit=100",
       "youtube": "YouTube oEmbed"
     },
-    "artwork": "https://is1-ssl.mzstatic.com/image/thumb/Music211/v4/59/8c/bb/598cbb9a-f471-049c-d63d-734a33a8c31e/0.jpg/600x600bb.jpg"
+    "artwork": "https://is1-ssl.mzstatic.com/image/thumb/Music211/v4/59/8c/bb/598cbb9a-f471-049c-d63d-734a33a8c31e/0.jpg/600x600bb.jpg",
+    "releases": [
+      {
+        "album": "Revolução (Remix)",
+        "collectionId": 1794367774,
+        "datePublished": "2025-02-02",
+        "durationSeconds": 174,
+        "genre": "Pop",
+        "trackNumber": 15,
+        "url": "https://music.apple.com/br/album/eu-fiquei-rico-remix/1794367774?i=1794367879&uo=4",
+        "albumUrl": "https://music.apple.com/br/album/eu-fiquei-rico-remix/1794367774?i=1794367879&uo=4",
+        "artistId": 1792285627
+      }
+    ],
+    "album": "Revolução (Remix)",
+    "datePublished": "2025-02-02",
+    "durationSeconds": 174,
+    "genre": "Pop",
+    "trackNumber": 15,
+    "collectionId": 1794367774,
+    "albumUrl": "https://music.apple.com/br/album/eu-fiquei-rico-remix/1794367774?i=1794367879&uo=4"
   },
   "eu tava triste": {
     "nome": "Eu Tava Triste",
@@ -471,7 +1071,27 @@ window.STREAMING_LINKS = {
       "deezer": "https://api.deezer.com/search?q=Marcelo%20Hacker&limit=100",
       "spotify": "Spotify public embed metadata"
     },
-    "artwork": "https://is1-ssl.mzstatic.com/image/thumb/Music211/v4/5d/f5/1b/5df51bde-459d-fae5-a165-9dff475eedbb/0.jpg/600x600bb.jpg"
+    "artwork": "https://is1-ssl.mzstatic.com/image/thumb/Music211/v4/5d/f5/1b/5df51bde-459d-fae5-a165-9dff475eedbb/0.jpg/600x600bb.jpg",
+    "releases": [
+      {
+        "album": "Eu Tava Triste - Single",
+        "collectionId": 6838116702,
+        "datePublished": "2026-11-20",
+        "durationSeconds": 75,
+        "genre": "Pop",
+        "trackNumber": 1,
+        "url": "https://music.apple.com/br/album/eu-tava-triste/6838116702?i=6838116703&uo=4",
+        "albumUrl": "https://music.apple.com/br/album/eu-tava-triste/6838116702?i=6838116703&uo=4",
+        "artistId": 1792285627
+      }
+    ],
+    "album": "Eu Tava Triste - Single",
+    "datePublished": "2026-11-20",
+    "durationSeconds": 75,
+    "genre": "Pop",
+    "trackNumber": 1,
+    "collectionId": 6838116702,
+    "albumUrl": "https://music.apple.com/br/album/eu-tava-triste/6838116702?i=6838116703&uo=4"
   },
   "gente rica remix": {
     "nome": "Gente Rica (Remix)",
@@ -487,7 +1107,27 @@ window.STREAMING_LINKS = {
       "youtube": "YouTube oEmbed",
       "spotify": "Spotify public embed metadata"
     },
-    "artwork": "https://is1-ssl.mzstatic.com/image/thumb/Music211/v4/59/8c/bb/598cbb9a-f471-049c-d63d-734a33a8c31e/0.jpg/600x600bb.jpg"
+    "artwork": "https://is1-ssl.mzstatic.com/image/thumb/Music211/v4/59/8c/bb/598cbb9a-f471-049c-d63d-734a33a8c31e/0.jpg/600x600bb.jpg",
+    "releases": [
+      {
+        "album": "Revolução (Remix)",
+        "collectionId": 1794367774,
+        "datePublished": "2025-02-02",
+        "durationSeconds": 203,
+        "genre": "Pop",
+        "trackNumber": 1,
+        "url": "https://music.apple.com/br/album/gente-rica-remix/1794367774?i=1794367775&uo=4",
+        "albumUrl": "https://music.apple.com/br/album/gente-rica-remix/1794367774?i=1794367775&uo=4",
+        "artistId": 1792285627
+      }
+    ],
+    "album": "Revolução (Remix)",
+    "datePublished": "2025-02-02",
+    "durationSeconds": 203,
+    "genre": "Pop",
+    "trackNumber": 1,
+    "collectionId": 1794367774,
+    "albumUrl": "https://music.apple.com/br/album/gente-rica-remix/1794367774?i=1794367775&uo=4"
   },
   "geracao das ruas remix": {
     "nome": "Geração das Ruas (Remix)",
@@ -502,7 +1142,27 @@ window.STREAMING_LINKS = {
       "deezer": "https://api.deezer.com/search?q=Marcelo%20Hacker&limit=100",
       "youtube": "YouTube oEmbed"
     },
-    "artwork": "https://is1-ssl.mzstatic.com/image/thumb/Music211/v4/59/8c/bb/598cbb9a-f471-049c-d63d-734a33a8c31e/0.jpg/600x600bb.jpg"
+    "artwork": "https://is1-ssl.mzstatic.com/image/thumb/Music211/v4/59/8c/bb/598cbb9a-f471-049c-d63d-734a33a8c31e/0.jpg/600x600bb.jpg",
+    "releases": [
+      {
+        "album": "Revolução (Remix)",
+        "collectionId": 1794367774,
+        "datePublished": "2025-02-02",
+        "durationSeconds": 218,
+        "genre": "Pop",
+        "trackNumber": 8,
+        "url": "https://music.apple.com/br/album/gera%C3%A7%C3%A3o-das-ruas-remix/1794367774?i=1794367782&uo=4",
+        "albumUrl": "https://music.apple.com/br/album/gera%C3%A7%C3%A3o-das-ruas-remix/1794367774?i=1794367782&uo=4",
+        "artistId": 1792285627
+      }
+    ],
+    "album": "Revolução (Remix)",
+    "datePublished": "2025-02-02",
+    "durationSeconds": 218,
+    "genre": "Pop",
+    "trackNumber": 8,
+    "collectionId": 1794367774,
+    "albumUrl": "https://music.apple.com/br/album/gera%C3%A7%C3%A3o-das-ruas-remix/1794367774?i=1794367782&uo=4"
   },
   "hipernormalizacao remix": {
     "nome": "Hipernormalização (Remix)",
@@ -517,7 +1177,27 @@ window.STREAMING_LINKS = {
       "deezer": "https://api.deezer.com/search?q=Marcelo%20Hacker&limit=100",
       "youtube": "YouTube oEmbed"
     },
-    "artwork": "https://is1-ssl.mzstatic.com/image/thumb/Music211/v4/59/8c/bb/598cbb9a-f471-049c-d63d-734a33a8c31e/0.jpg/600x600bb.jpg"
+    "artwork": "https://is1-ssl.mzstatic.com/image/thumb/Music211/v4/59/8c/bb/598cbb9a-f471-049c-d63d-734a33a8c31e/0.jpg/600x600bb.jpg",
+    "releases": [
+      {
+        "album": "Revolução (Remix)",
+        "collectionId": 1794367774,
+        "datePublished": "2025-02-02",
+        "durationSeconds": 212,
+        "genre": "Pop",
+        "trackNumber": 3,
+        "url": "https://music.apple.com/br/album/hipernormaliza%C3%A7%C3%A3o-remix/1794367774?i=1794367777&uo=4",
+        "albumUrl": "https://music.apple.com/br/album/hipernormaliza%C3%A7%C3%A3o-remix/1794367774?i=1794367777&uo=4",
+        "artistId": 1792285627
+      }
+    ],
+    "album": "Revolução (Remix)",
+    "datePublished": "2025-02-02",
+    "durationSeconds": 212,
+    "genre": "Pop",
+    "trackNumber": 3,
+    "collectionId": 1794367774,
+    "albumUrl": "https://music.apple.com/br/album/hipernormaliza%C3%A7%C3%A3o-remix/1794367774?i=1794367777&uo=4"
   },
   "influencer politico": {
     "nome": "Influencer Político",
@@ -532,7 +1212,27 @@ window.STREAMING_LINKS = {
       "deezer": "https://api.deezer.com/search?q=Marcelo%20Hacker&limit=100",
       "youtube": "YouTube oEmbed"
     },
-    "artwork": "https://is1-ssl.mzstatic.com/image/thumb/Music221/v4/1e/79/c4/1e79c475-bb1a-012a-58de-32b0753b9892/0.jpg/600x600bb.jpg"
+    "artwork": "https://is1-ssl.mzstatic.com/image/thumb/Music221/v4/1e/79/c4/1e79c475-bb1a-012a-58de-32b0753b9892/0.jpg/600x600bb.jpg",
+    "releases": [
+      {
+        "album": "La Lutita de Classe Bebe",
+        "collectionId": 1887349411,
+        "datePublished": "2026-03-17",
+        "durationSeconds": 92,
+        "genre": "Pop",
+        "trackNumber": 7,
+        "url": "https://music.apple.com/br/album/influencer-politico/1887349411?i=1887349418&uo=4",
+        "albumUrl": "https://music.apple.com/br/album/influencer-politico/1887349411?i=1887349418&uo=4",
+        "artistId": 1792285627
+      }
+    ],
+    "album": "La Lutita de Classe Bebe",
+    "datePublished": "2026-03-17",
+    "durationSeconds": 92,
+    "genre": "Pop",
+    "trackNumber": 7,
+    "collectionId": 1887349411,
+    "albumUrl": "https://music.apple.com/br/album/influencer-politico/1887349411?i=1887349418&uo=4"
   },
   "me cancela mas me ama": {
     "nome": "Me Cancela Mas Me Ama",
@@ -547,7 +1247,27 @@ window.STREAMING_LINKS = {
       "deezer": "https://api.deezer.com/search?q=Marcelo%20Hacker&limit=100",
       "youtube": "YouTube oEmbed"
     },
-    "artwork": "https://is1-ssl.mzstatic.com/image/thumb/Music221/v4/e4/97/21/e49721ba-8d67-971d-196c-ce625b8b9419/0.jpg/600x600bb.jpg"
+    "artwork": "https://is1-ssl.mzstatic.com/image/thumb/Music221/v4/e4/97/21/e49721ba-8d67-971d-196c-ce625b8b9419/0.jpg/600x600bb.jpg",
+    "releases": [
+      {
+        "album": "Pop Piratas Brasil - EP",
+        "collectionId": 1842165495,
+        "datePublished": "2025-02-26",
+        "durationSeconds": 148,
+        "genre": "Pop",
+        "trackNumber": 5,
+        "url": "https://music.apple.com/br/album/me-cancela-mas-me-ama/1842165495?i=1842165500&uo=4",
+        "albumUrl": "https://music.apple.com/br/album/me-cancela-mas-me-ama/1842165495?i=1842165500&uo=4",
+        "artistId": 1792285627
+      }
+    ],
+    "album": "Pop Piratas Brasil - EP",
+    "datePublished": "2025-02-26",
+    "durationSeconds": 148,
+    "genre": "Pop",
+    "trackNumber": 5,
+    "collectionId": 1842165495,
+    "albumUrl": "https://music.apple.com/br/album/me-cancela-mas-me-ama/1842165495?i=1842165500&uo=4"
   },
   "mentiras do amor remix": {
     "nome": "Mentiras do Amor (Remix)",
@@ -562,7 +1282,27 @@ window.STREAMING_LINKS = {
       "deezer": "https://api.deezer.com/search?q=Marcelo%20Hacker&limit=100",
       "youtube": "YouTube oEmbed"
     },
-    "artwork": "https://is1-ssl.mzstatic.com/image/thumb/Music211/v4/11/af/8a/11af8a2e-d198-a5ce-1c6d-cd3a01f00d78/0.jpg/600x600bb.jpg"
+    "artwork": "https://is1-ssl.mzstatic.com/image/thumb/Music211/v4/11/af/8a/11af8a2e-d198-a5ce-1c6d-cd3a01f00d78/0.jpg/600x600bb.jpg",
+    "releases": [
+      {
+        "album": "Sertanejo (Remix)",
+        "collectionId": 1829434662,
+        "datePublished": "2025-02-01",
+        "durationSeconds": 188,
+        "genre": "Sertanejo",
+        "trackNumber": 6,
+        "url": "https://music.apple.com/br/album/mentiras-do-amor-remix/1829434662?i=1829435017&uo=4",
+        "albumUrl": "https://music.apple.com/br/album/mentiras-do-amor-remix/1829434662?i=1829435017&uo=4",
+        "artistId": 1792285627
+      }
+    ],
+    "album": "Sertanejo (Remix)",
+    "datePublished": "2025-02-01",
+    "durationSeconds": 188,
+    "genre": "Sertanejo",
+    "trackNumber": 6,
+    "collectionId": 1829434662,
+    "albumUrl": "https://music.apple.com/br/album/mentiras-do-amor-remix/1829434662?i=1829435017&uo=4"
   },
   "meu vr nao da ao vivo": {
     "nome": "Meu VR Não Dá ao Vivo",
@@ -577,20 +1317,27 @@ window.STREAMING_LINKS = {
       "deezer": "https://api.deezer.com/search?q=Marcelo%20Hacker&limit=100",
       "youtube": "YouTube oEmbed"
     },
-    "artwork": "https://is1-ssl.mzstatic.com/image/thumb/Music221/v4/1e/79/c4/1e79c475-bb1a-012a-58de-32b0753b9892/0.jpg/600x600bb.jpg"
-  },
-  "mexes bem": {
-    "nome": "Mexes Bem",
-    "slug": "mexes bem",
-    "spotify": "",
-    "apple": "https://music.apple.com/br/album/mexes-bem/1484109060?i=1484109061&uo=4",
-    "youtube": "",
-    "deezer": "",
-    "amazon": "",
-    "fontes": {
-      "apple": "https://itunes.apple.com/search"
-    },
-    "artwork": "https://is1-ssl.mzstatic.com/image/thumb/Music113/v4/0d/79/2b/0d792b45-b2fa-a449-8fdc-8a797f6c4a84/194660041760.jpg/600x600bb.jpg"
+    "artwork": "https://is1-ssl.mzstatic.com/image/thumb/Music221/v4/1e/79/c4/1e79c475-bb1a-012a-58de-32b0753b9892/0.jpg/600x600bb.jpg",
+    "releases": [
+      {
+        "album": "La Lutita de Classe Bebe",
+        "collectionId": 1887349411,
+        "datePublished": "2026-03-17",
+        "durationSeconds": 93,
+        "genre": "Pop",
+        "trackNumber": 5,
+        "url": "https://music.apple.com/br/album/meu-vr-n%C3%A3o-d%C3%A1-ao-vivo/1887349411?i=1887349416&uo=4",
+        "albumUrl": "https://music.apple.com/br/album/meu-vr-n%C3%A3o-d%C3%A1-ao-vivo/1887349411?i=1887349416&uo=4",
+        "artistId": 1792285627
+      }
+    ],
+    "album": "La Lutita de Classe Bebe",
+    "datePublished": "2026-03-17",
+    "durationSeconds": 93,
+    "genre": "Pop",
+    "trackNumber": 5,
+    "collectionId": 1887349411,
+    "albumUrl": "https://music.apple.com/br/album/meu-vr-n%C3%A3o-d%C3%A1-ao-vivo/1887349411?i=1887349416&uo=4"
   },
   "minha carol remix": {
     "nome": "Minha Carol (Remix)",
@@ -606,7 +1353,27 @@ window.STREAMING_LINKS = {
       "youtube": "YouTube oEmbed",
       "spotify": "Spotify public embed metadata"
     },
-    "artwork": "https://is1-ssl.mzstatic.com/image/thumb/Music211/v4/11/af/8a/11af8a2e-d198-a5ce-1c6d-cd3a01f00d78/0.jpg/600x600bb.jpg"
+    "artwork": "https://is1-ssl.mzstatic.com/image/thumb/Music211/v4/11/af/8a/11af8a2e-d198-a5ce-1c6d-cd3a01f00d78/0.jpg/600x600bb.jpg",
+    "releases": [
+      {
+        "album": "Sertanejo (Remix)",
+        "collectionId": 1829434662,
+        "datePublished": "2025-02-01",
+        "durationSeconds": 210,
+        "genre": "Sertanejo",
+        "trackNumber": 1,
+        "url": "https://music.apple.com/br/album/minha-carol-remix/1829434662?i=1829435012&uo=4",
+        "albumUrl": "https://music.apple.com/br/album/minha-carol-remix/1829434662?i=1829435012&uo=4",
+        "artistId": 1792285627
+      }
+    ],
+    "album": "Sertanejo (Remix)",
+    "datePublished": "2025-02-01",
+    "durationSeconds": 210,
+    "genre": "Sertanejo",
+    "trackNumber": 1,
+    "collectionId": 1829434662,
+    "albumUrl": "https://music.apple.com/br/album/minha-carol-remix/1829434662?i=1829435012&uo=4"
   },
   "mundo mudou": {
     "nome": "Mundo Mudou",
@@ -621,7 +1388,27 @@ window.STREAMING_LINKS = {
       "deezer": "https://api.deezer.com/search?q=Marcelo%20Hacker&limit=100",
       "youtube": "YouTube oEmbed"
     },
-    "artwork": "https://is1-ssl.mzstatic.com/image/thumb/Music221/v4/1e/79/c4/1e79c475-bb1a-012a-58de-32b0753b9892/0.jpg/600x600bb.jpg"
+    "artwork": "https://is1-ssl.mzstatic.com/image/thumb/Music221/v4/1e/79/c4/1e79c475-bb1a-012a-58de-32b0753b9892/0.jpg/600x600bb.jpg",
+    "releases": [
+      {
+        "album": "La Lutita de Classe Bebe",
+        "collectionId": 1887349411,
+        "datePublished": "2026-03-17",
+        "durationSeconds": 185,
+        "genre": "Pop",
+        "trackNumber": 1,
+        "url": "https://music.apple.com/br/album/mundo-mudou/1887349411?i=1887349412&uo=4",
+        "albumUrl": "https://music.apple.com/br/album/mundo-mudou/1887349411?i=1887349412&uo=4",
+        "artistId": 1792285627
+      }
+    ],
+    "album": "La Lutita de Classe Bebe",
+    "datePublished": "2026-03-17",
+    "durationSeconds": 185,
+    "genre": "Pop",
+    "trackNumber": 1,
+    "collectionId": 1887349411,
+    "albumUrl": "https://music.apple.com/br/album/mundo-mudou/1887349411?i=1887349412&uo=4"
   },
   "nao da remix": {
     "nome": "Não Dá (Remix)",
@@ -636,7 +1423,27 @@ window.STREAMING_LINKS = {
       "deezer": "https://api.deezer.com/search?q=Marcelo%20Hacker&limit=100",
       "youtube": "YouTube oEmbed"
     },
-    "artwork": "https://is1-ssl.mzstatic.com/image/thumb/Music211/v4/11/af/8a/11af8a2e-d198-a5ce-1c6d-cd3a01f00d78/0.jpg/600x600bb.jpg"
+    "artwork": "https://is1-ssl.mzstatic.com/image/thumb/Music211/v4/11/af/8a/11af8a2e-d198-a5ce-1c6d-cd3a01f00d78/0.jpg/600x600bb.jpg",
+    "releases": [
+      {
+        "album": "Sertanejo (Remix)",
+        "collectionId": 1829434662,
+        "datePublished": "2025-02-01",
+        "durationSeconds": 144,
+        "genre": "Sertanejo",
+        "trackNumber": 18,
+        "url": "https://music.apple.com/br/album/n%C3%A3o-da-remix/1829434662?i=1829435029&uo=4",
+        "albumUrl": "https://music.apple.com/br/album/n%C3%A3o-da-remix/1829434662?i=1829435029&uo=4",
+        "artistId": 1792285627
+      }
+    ],
+    "album": "Sertanejo (Remix)",
+    "datePublished": "2025-02-01",
+    "durationSeconds": 144,
+    "genre": "Sertanejo",
+    "trackNumber": 18,
+    "collectionId": 1829434662,
+    "albumUrl": "https://music.apple.com/br/album/n%C3%A3o-da-remix/1829434662?i=1829435029&uo=4"
   },
   "nao para nao": {
     "nome": "Não Para Não",
@@ -652,7 +1459,27 @@ window.STREAMING_LINKS = {
       "youtube": "YouTube oEmbed",
       "spotify": "Spotify public embed metadata"
     },
-    "artwork": "https://is1-ssl.mzstatic.com/image/thumb/Music221/v4/1e/79/c4/1e79c475-bb1a-012a-58de-32b0753b9892/0.jpg/600x600bb.jpg"
+    "artwork": "https://is1-ssl.mzstatic.com/image/thumb/Music221/v4/1e/79/c4/1e79c475-bb1a-012a-58de-32b0753b9892/0.jpg/600x600bb.jpg",
+    "releases": [
+      {
+        "album": "La Lutita de Classe Bebe",
+        "collectionId": 1887349411,
+        "datePublished": "2026-03-17",
+        "durationSeconds": 182,
+        "genre": "Pop",
+        "trackNumber": 4,
+        "url": "https://music.apple.com/br/album/n%C3%A3o-para-n%C3%A3o/1887349411?i=1887349415&uo=4",
+        "albumUrl": "https://music.apple.com/br/album/n%C3%A3o-para-n%C3%A3o/1887349411?i=1887349415&uo=4",
+        "artistId": 1792285627
+      }
+    ],
+    "album": "La Lutita de Classe Bebe",
+    "datePublished": "2026-03-17",
+    "durationSeconds": 182,
+    "genre": "Pop",
+    "trackNumber": 4,
+    "collectionId": 1887349411,
+    "albumUrl": "https://music.apple.com/br/album/n%C3%A3o-para-n%C3%A3o/1887349411?i=1887349415&uo=4"
   },
   "noite sem lua ao vivo": {
     "nome": "Noite Sem Lua (Ao Vivo)",
@@ -667,7 +1494,27 @@ window.STREAMING_LINKS = {
       "deezer": "https://api.deezer.com/search?q=Marcelo%20Hacker&limit=100",
       "youtube": "YouTube oEmbed"
     },
-    "artwork": "https://is1-ssl.mzstatic.com/image/thumb/Music211/v4/11/af/8a/11af8a2e-d198-a5ce-1c6d-cd3a01f00d78/0.jpg/600x600bb.jpg"
+    "artwork": "https://is1-ssl.mzstatic.com/image/thumb/Music211/v4/11/af/8a/11af8a2e-d198-a5ce-1c6d-cd3a01f00d78/0.jpg/600x600bb.jpg",
+    "releases": [
+      {
+        "album": "Sertanejo (Remix)",
+        "collectionId": 1829434662,
+        "datePublished": "2025-02-01",
+        "durationSeconds": 193,
+        "genre": "Sertanejo",
+        "trackNumber": 22,
+        "url": "https://music.apple.com/br/album/noite-sem-lua-ao-vivo/1829434662?i=1829435034&uo=4",
+        "albumUrl": "https://music.apple.com/br/album/noite-sem-lua-ao-vivo/1829434662?i=1829435034&uo=4",
+        "artistId": 1792285627
+      }
+    ],
+    "album": "Sertanejo (Remix)",
+    "datePublished": "2025-02-01",
+    "durationSeconds": 193,
+    "genre": "Sertanejo",
+    "trackNumber": 22,
+    "collectionId": 1829434662,
+    "albumUrl": "https://music.apple.com/br/album/noite-sem-lua-ao-vivo/1829434662?i=1829435034&uo=4"
   },
   "noite sem lua remix": {
     "nome": "Noite Sem Lua (Remix)",
@@ -682,7 +1529,27 @@ window.STREAMING_LINKS = {
       "deezer": "https://api.deezer.com/search?q=Marcelo%20Hacker&limit=100",
       "youtube": "YouTube oEmbed"
     },
-    "artwork": "https://is1-ssl.mzstatic.com/image/thumb/Music211/v4/11/af/8a/11af8a2e-d198-a5ce-1c6d-cd3a01f00d78/0.jpg/600x600bb.jpg"
+    "artwork": "https://is1-ssl.mzstatic.com/image/thumb/Music211/v4/11/af/8a/11af8a2e-d198-a5ce-1c6d-cd3a01f00d78/0.jpg/600x600bb.jpg",
+    "releases": [
+      {
+        "album": "Sertanejo (Remix)",
+        "collectionId": 1829434662,
+        "datePublished": "2025-02-01",
+        "durationSeconds": 185,
+        "genre": "Sertanejo",
+        "trackNumber": 2,
+        "url": "https://music.apple.com/br/album/noite-sem-lua-remix/1829434662?i=1829435013&uo=4",
+        "albumUrl": "https://music.apple.com/br/album/noite-sem-lua-remix/1829434662?i=1829435013&uo=4",
+        "artistId": 1792285627
+      }
+    ],
+    "album": "Sertanejo (Remix)",
+    "datePublished": "2025-02-01",
+    "durationSeconds": 185,
+    "genre": "Sertanejo",
+    "trackNumber": 2,
+    "collectionId": 1829434662,
+    "albumUrl": "https://music.apple.com/br/album/noite-sem-lua-remix/1829434662?i=1829435013&uo=4"
   },
   "pais pirata remix": {
     "nome": "Pais Pirata (Remix)",
@@ -697,7 +1564,27 @@ window.STREAMING_LINKS = {
       "deezer": "https://api.deezer.com/search?q=Marcelo%20Hacker&limit=100",
       "youtube": "YouTube oEmbed"
     },
-    "artwork": "https://is1-ssl.mzstatic.com/image/thumb/Music211/v4/59/8c/bb/598cbb9a-f471-049c-d63d-734a33a8c31e/0.jpg/600x600bb.jpg"
+    "artwork": "https://is1-ssl.mzstatic.com/image/thumb/Music211/v4/59/8c/bb/598cbb9a-f471-049c-d63d-734a33a8c31e/0.jpg/600x600bb.jpg",
+    "releases": [
+      {
+        "album": "Revolução (Remix)",
+        "collectionId": 1794367774,
+        "datePublished": "2025-02-02",
+        "durationSeconds": 155,
+        "genre": "Pop",
+        "trackNumber": 12,
+        "url": "https://music.apple.com/br/album/pais-pirata-remix/1794367774?i=1794367786&uo=4",
+        "albumUrl": "https://music.apple.com/br/album/pais-pirata-remix/1794367774?i=1794367786&uo=4",
+        "artistId": 1792285627
+      }
+    ],
+    "album": "Revolução (Remix)",
+    "datePublished": "2025-02-02",
+    "durationSeconds": 155,
+    "genre": "Pop",
+    "trackNumber": 12,
+    "collectionId": 1794367774,
+    "albumUrl": "https://music.apple.com/br/album/pais-pirata-remix/1794367774?i=1794367786&uo=4"
   },
   "paraiso do crime inspired rap remix": {
     "nome": "Paraíso do Crime (Inspired Rap Remix)",
@@ -713,7 +1600,27 @@ window.STREAMING_LINKS = {
       "youtube": "YouTube oEmbed",
       "spotify": "Spotify public embed metadata"
     },
-    "artwork": "https://is1-ssl.mzstatic.com/image/thumb/Music221/v4/1e/79/c4/1e79c475-bb1a-012a-58de-32b0753b9892/0.jpg/600x600bb.jpg"
+    "artwork": "https://is1-ssl.mzstatic.com/image/thumb/Music221/v4/1e/79/c4/1e79c475-bb1a-012a-58de-32b0753b9892/0.jpg/600x600bb.jpg",
+    "releases": [
+      {
+        "album": "La Lutita de Classe Bebe",
+        "collectionId": 1887349411,
+        "datePublished": "2026-03-17",
+        "durationSeconds": 202,
+        "genre": "Pop",
+        "trackNumber": 2,
+        "url": "https://music.apple.com/br/album/paraiso-do-crime-inspired-rap-remix/1887349411?i=1887349413&uo=4",
+        "albumUrl": "https://music.apple.com/br/album/paraiso-do-crime-inspired-rap-remix/1887349411?i=1887349413&uo=4",
+        "artistId": 1792285627
+      }
+    ],
+    "album": "La Lutita de Classe Bebe",
+    "datePublished": "2026-03-17",
+    "durationSeconds": 202,
+    "genre": "Pop",
+    "trackNumber": 2,
+    "collectionId": 1887349411,
+    "albumUrl": "https://music.apple.com/br/album/paraiso-do-crime-inspired-rap-remix/1887349411?i=1887349413&uo=4"
   },
   "piratas digitais remix": {
     "nome": "Piratas Digitais (Remix)",
@@ -728,7 +1635,38 @@ window.STREAMING_LINKS = {
       "deezer": "https://api.deezer.com/search?q=Marcelo%20Hacker&limit=100",
       "youtube": "YouTube oEmbed"
     },
-    "artwork": "https://is1-ssl.mzstatic.com/image/thumb/Music211/v4/59/8c/bb/598cbb9a-f471-049c-d63d-734a33a8c31e/0.jpg/600x600bb.jpg"
+    "artwork": "https://is1-ssl.mzstatic.com/image/thumb/Music211/v4/59/8c/bb/598cbb9a-f471-049c-d63d-734a33a8c31e/0.jpg/600x600bb.jpg",
+    "releases": [
+      {
+        "album": "Pop Piratas Brasil - EP",
+        "collectionId": 1842165495,
+        "datePublished": "2025-02-02",
+        "durationSeconds": 240,
+        "genre": "Pop",
+        "trackNumber": 1,
+        "url": "https://music.apple.com/br/album/piratas-digitais-remix/1842165495?i=1842165496&uo=4",
+        "albumUrl": "https://music.apple.com/br/album/piratas-digitais-remix/1842165495?i=1842165496&uo=4",
+        "artistId": 1792285627
+      },
+      {
+        "album": "Revolução (Remix)",
+        "collectionId": 1794367774,
+        "datePublished": "2025-02-02",
+        "durationSeconds": 240,
+        "genre": "Pop",
+        "trackNumber": 2,
+        "url": "https://music.apple.com/br/album/piratas-digitais-remix/1794367774?i=1794367776&uo=4",
+        "albumUrl": "https://music.apple.com/br/album/piratas-digitais-remix/1794367774?i=1794367776&uo=4",
+        "artistId": 1792285627
+      }
+    ],
+    "album": "Pop Piratas Brasil - EP",
+    "datePublished": "2025-02-02",
+    "durationSeconds": 240,
+    "genre": "Pop",
+    "trackNumber": 1,
+    "collectionId": 1842165495,
+    "albumUrl": "https://music.apple.com/br/album/piratas-digitais-remix/1842165495?i=1842165496&uo=4"
   },
   "preco do mercado": {
     "nome": "Preço do Mercado",
@@ -743,7 +1681,27 @@ window.STREAMING_LINKS = {
       "deezer": "https://api.deezer.com/search?q=Marcelo%20Hacker&limit=100",
       "youtube": "YouTube oEmbed"
     },
-    "artwork": "https://is1-ssl.mzstatic.com/image/thumb/Music221/v4/1e/79/c4/1e79c475-bb1a-012a-58de-32b0753b9892/0.jpg/600x600bb.jpg"
+    "artwork": "https://is1-ssl.mzstatic.com/image/thumb/Music221/v4/1e/79/c4/1e79c475-bb1a-012a-58de-32b0753b9892/0.jpg/600x600bb.jpg",
+    "releases": [
+      {
+        "album": "La Lutita de Classe Bebe",
+        "collectionId": 1887349411,
+        "datePublished": "2026-03-17",
+        "durationSeconds": 162,
+        "genre": "Pop",
+        "trackNumber": 8,
+        "url": "https://music.apple.com/br/album/pre%C3%A7o-do-mercado/1887349411?i=1887349419&uo=4",
+        "albumUrl": "https://music.apple.com/br/album/pre%C3%A7o-do-mercado/1887349411?i=1887349419&uo=4",
+        "artistId": 1792285627
+      }
+    ],
+    "album": "La Lutita de Classe Bebe",
+    "datePublished": "2026-03-17",
+    "durationSeconds": 162,
+    "genre": "Pop",
+    "trackNumber": 8,
+    "collectionId": 1887349411,
+    "albumUrl": "https://music.apple.com/br/album/pre%C3%A7o-do-mercado/1887349411?i=1887349419&uo=4"
   },
   "quando era teu remix": {
     "nome": "Quando Era Teu (Remix)",
@@ -758,7 +1716,27 @@ window.STREAMING_LINKS = {
       "deezer": "https://api.deezer.com/search?q=Marcelo%20Hacker&limit=100",
       "youtube": "YouTube oEmbed"
     },
-    "artwork": "https://is1-ssl.mzstatic.com/image/thumb/Music211/v4/11/af/8a/11af8a2e-d198-a5ce-1c6d-cd3a01f00d78/0.jpg/600x600bb.jpg"
+    "artwork": "https://is1-ssl.mzstatic.com/image/thumb/Music211/v4/11/af/8a/11af8a2e-d198-a5ce-1c6d-cd3a01f00d78/0.jpg/600x600bb.jpg",
+    "releases": [
+      {
+        "album": "Sertanejo (Remix)",
+        "collectionId": 1829434662,
+        "datePublished": "2025-02-01",
+        "durationSeconds": 209,
+        "genre": "Sertanejo",
+        "trackNumber": 10,
+        "url": "https://music.apple.com/br/album/quando-era-teu-remix/1829434662?i=1829435021&uo=4",
+        "albumUrl": "https://music.apple.com/br/album/quando-era-teu-remix/1829434662?i=1829435021&uo=4",
+        "artistId": 1792285627
+      }
+    ],
+    "album": "Sertanejo (Remix)",
+    "datePublished": "2025-02-01",
+    "durationSeconds": 209,
+    "genre": "Sertanejo",
+    "trackNumber": 10,
+    "collectionId": 1829434662,
+    "albumUrl": "https://music.apple.com/br/album/quando-era-teu-remix/1829434662?i=1829435021&uo=4"
   },
   "quem comeu meu lanche": {
     "nome": "Quem Comeu Meu Lanche?",
@@ -773,7 +1751,27 @@ window.STREAMING_LINKS = {
       "deezer": "https://api.deezer.com/search?q=Marcelo%20Hacker&limit=100",
       "youtube": "YouTube oEmbed"
     },
-    "artwork": "https://is1-ssl.mzstatic.com/image/thumb/Music221/v4/1e/79/c4/1e79c475-bb1a-012a-58de-32b0753b9892/0.jpg/600x600bb.jpg"
+    "artwork": "https://is1-ssl.mzstatic.com/image/thumb/Music221/v4/1e/79/c4/1e79c475-bb1a-012a-58de-32b0753b9892/0.jpg/600x600bb.jpg",
+    "releases": [
+      {
+        "album": "La Lutita de Classe Bebe",
+        "collectionId": 1887349411,
+        "datePublished": "2026-03-17",
+        "durationSeconds": 123,
+        "genre": "Pop",
+        "trackNumber": 12,
+        "url": "https://music.apple.com/br/album/quem-comeu-meu-lanche/1887349411?i=1887349423&uo=4",
+        "albumUrl": "https://music.apple.com/br/album/quem-comeu-meu-lanche/1887349411?i=1887349423&uo=4",
+        "artistId": 1792285627
+      }
+    ],
+    "album": "La Lutita de Classe Bebe",
+    "datePublished": "2026-03-17",
+    "durationSeconds": 123,
+    "genre": "Pop",
+    "trackNumber": 12,
+    "collectionId": 1887349411,
+    "albumUrl": "https://music.apple.com/br/album/quem-comeu-meu-lanche/1887349411?i=1887349423&uo=4"
   },
   "sangue no asfalto": {
     "nome": "Sangue no Asfalto",
@@ -789,7 +1787,27 @@ window.STREAMING_LINKS = {
       "youtube": "YouTube oEmbed",
       "spotify": "Spotify public embed metadata"
     },
-    "artwork": "https://is1-ssl.mzstatic.com/image/thumb/Music221/v4/1e/79/c4/1e79c475-bb1a-012a-58de-32b0753b9892/0.jpg/600x600bb.jpg"
+    "artwork": "https://is1-ssl.mzstatic.com/image/thumb/Music221/v4/1e/79/c4/1e79c475-bb1a-012a-58de-32b0753b9892/0.jpg/600x600bb.jpg",
+    "releases": [
+      {
+        "album": "La Lutita de Classe Bebe",
+        "collectionId": 1887349411,
+        "datePublished": "2026-03-17",
+        "durationSeconds": 209,
+        "genre": "Pop",
+        "trackNumber": 19,
+        "url": "https://music.apple.com/br/album/sangue-no-asfalto/1887349411?i=1887349430&uo=4",
+        "albumUrl": "https://music.apple.com/br/album/sangue-no-asfalto/1887349411?i=1887349430&uo=4",
+        "artistId": 1792285627
+      }
+    ],
+    "album": "La Lutita de Classe Bebe",
+    "datePublished": "2026-03-17",
+    "durationSeconds": 209,
+    "genre": "Pop",
+    "trackNumber": 19,
+    "collectionId": 1887349411,
+    "albumUrl": "https://music.apple.com/br/album/sangue-no-asfalto/1887349411?i=1887349430&uo=4"
   },
   "saudade da balada remix": {
     "nome": "Saudade da Balada (Remix)",
@@ -804,7 +1822,27 @@ window.STREAMING_LINKS = {
       "deezer": "https://api.deezer.com/search?q=Marcelo%20Hacker&limit=100",
       "youtube": "YouTube oEmbed"
     },
-    "artwork": "https://is1-ssl.mzstatic.com/image/thumb/Music211/v4/11/af/8a/11af8a2e-d198-a5ce-1c6d-cd3a01f00d78/0.jpg/600x600bb.jpg"
+    "artwork": "https://is1-ssl.mzstatic.com/image/thumb/Music211/v4/11/af/8a/11af8a2e-d198-a5ce-1c6d-cd3a01f00d78/0.jpg/600x600bb.jpg",
+    "releases": [
+      {
+        "album": "Sertanejo (Remix)",
+        "collectionId": 1829434662,
+        "datePublished": "2025-02-01",
+        "durationSeconds": 198,
+        "genre": "Sertanejo",
+        "trackNumber": 7,
+        "url": "https://music.apple.com/br/album/saudade-da-balada-remix/1829434662?i=1829435018&uo=4",
+        "albumUrl": "https://music.apple.com/br/album/saudade-da-balada-remix/1829434662?i=1829435018&uo=4",
+        "artistId": 1792285627
+      }
+    ],
+    "album": "Sertanejo (Remix)",
+    "datePublished": "2025-02-01",
+    "durationSeconds": 198,
+    "genre": "Sertanejo",
+    "trackNumber": 7,
+    "collectionId": 1829434662,
+    "albumUrl": "https://music.apple.com/br/album/saudade-da-balada-remix/1829434662?i=1829435018&uo=4"
   },
   "saudade de mim remix": {
     "nome": "Saudade de Mim (Remix)",
@@ -819,7 +1857,27 @@ window.STREAMING_LINKS = {
       "deezer": "https://api.deezer.com/search?q=Marcelo%20Hacker&limit=100",
       "youtube": "YouTube oEmbed"
     },
-    "artwork": "https://is1-ssl.mzstatic.com/image/thumb/Music211/v4/11/af/8a/11af8a2e-d198-a5ce-1c6d-cd3a01f00d78/0.jpg/600x600bb.jpg"
+    "artwork": "https://is1-ssl.mzstatic.com/image/thumb/Music211/v4/11/af/8a/11af8a2e-d198-a5ce-1c6d-cd3a01f00d78/0.jpg/600x600bb.jpg",
+    "releases": [
+      {
+        "album": "Sertanejo (Remix)",
+        "collectionId": 1829434662,
+        "datePublished": "2025-02-01",
+        "durationSeconds": 155,
+        "genre": "Sertanejo",
+        "trackNumber": 4,
+        "url": "https://music.apple.com/br/album/saudade-de-mim-remix/1829434662?i=1829435015&uo=4",
+        "albumUrl": "https://music.apple.com/br/album/saudade-de-mim-remix/1829434662?i=1829435015&uo=4",
+        "artistId": 1792285627
+      }
+    ],
+    "album": "Sertanejo (Remix)",
+    "datePublished": "2025-02-01",
+    "durationSeconds": 155,
+    "genre": "Sertanejo",
+    "trackNumber": 4,
+    "collectionId": 1829434662,
+    "albumUrl": "https://music.apple.com/br/album/saudade-de-mim-remix/1829434662?i=1829435015&uo=4"
   },
   "saudade na balada remix": {
     "nome": "Saudade na Balada (Remix)",
@@ -834,7 +1892,27 @@ window.STREAMING_LINKS = {
       "deezer": "https://api.deezer.com/search?q=Marcelo%20Hacker&limit=100",
       "youtube": "YouTube oEmbed"
     },
-    "artwork": "https://is1-ssl.mzstatic.com/image/thumb/Music211/v4/11/af/8a/11af8a2e-d198-a5ce-1c6d-cd3a01f00d78/0.jpg/600x600bb.jpg"
+    "artwork": "https://is1-ssl.mzstatic.com/image/thumb/Music211/v4/11/af/8a/11af8a2e-d198-a5ce-1c6d-cd3a01f00d78/0.jpg/600x600bb.jpg",
+    "releases": [
+      {
+        "album": "Sertanejo (Remix)",
+        "collectionId": 1829434662,
+        "datePublished": "2025-02-01",
+        "durationSeconds": 164,
+        "genre": "Sertanejo",
+        "trackNumber": 17,
+        "url": "https://music.apple.com/br/album/saudade-na-balada-remix/1829434662?i=1829435028&uo=4",
+        "albumUrl": "https://music.apple.com/br/album/saudade-na-balada-remix/1829434662?i=1829435028&uo=4",
+        "artistId": 1792285627
+      }
+    ],
+    "album": "Sertanejo (Remix)",
+    "datePublished": "2025-02-01",
+    "durationSeconds": 164,
+    "genre": "Sertanejo",
+    "trackNumber": 17,
+    "collectionId": 1829434662,
+    "albumUrl": "https://music.apple.com/br/album/saudade-na-balada-remix/1829434662?i=1829435028&uo=4"
   },
   "seja feliz remix": {
     "nome": "Seja Feliz (Remix)",
@@ -849,7 +1927,27 @@ window.STREAMING_LINKS = {
       "deezer": "https://api.deezer.com/search?q=Marcelo%20Hacker&limit=100",
       "youtube": "YouTube oEmbed"
     },
-    "artwork": "https://is1-ssl.mzstatic.com/image/thumb/Music211/v4/11/af/8a/11af8a2e-d198-a5ce-1c6d-cd3a01f00d78/0.jpg/600x600bb.jpg"
+    "artwork": "https://is1-ssl.mzstatic.com/image/thumb/Music211/v4/11/af/8a/11af8a2e-d198-a5ce-1c6d-cd3a01f00d78/0.jpg/600x600bb.jpg",
+    "releases": [
+      {
+        "album": "Sertanejo (Remix)",
+        "collectionId": 1829434662,
+        "datePublished": "2025-02-01",
+        "durationSeconds": 182,
+        "genre": "Sertanejo",
+        "trackNumber": 13,
+        "url": "https://music.apple.com/br/album/seja-feliz-remix/1829434662?i=1829435024&uo=4",
+        "albumUrl": "https://music.apple.com/br/album/seja-feliz-remix/1829434662?i=1829435024&uo=4",
+        "artistId": 1792285627
+      }
+    ],
+    "album": "Sertanejo (Remix)",
+    "datePublished": "2025-02-01",
+    "durationSeconds": 182,
+    "genre": "Sertanejo",
+    "trackNumber": 13,
+    "collectionId": 1829434662,
+    "albumUrl": "https://music.apple.com/br/album/seja-feliz-remix/1829434662?i=1829435024&uo=4"
   },
   "sertanejo do motoboy revoltado": {
     "nome": "Sertanejo do Motoboy Revoltado",
@@ -864,7 +1962,27 @@ window.STREAMING_LINKS = {
       "deezer": "https://api.deezer.com/search?q=Marcelo%20Hacker&limit=100",
       "youtube": "YouTube oEmbed"
     },
-    "artwork": "https://is1-ssl.mzstatic.com/image/thumb/Music221/v4/1e/79/c4/1e79c475-bb1a-012a-58de-32b0753b9892/0.jpg/600x600bb.jpg"
+    "artwork": "https://is1-ssl.mzstatic.com/image/thumb/Music221/v4/1e/79/c4/1e79c475-bb1a-012a-58de-32b0753b9892/0.jpg/600x600bb.jpg",
+    "releases": [
+      {
+        "album": "La Lutita de Classe Bebe",
+        "collectionId": 1887349411,
+        "datePublished": "2026-03-17",
+        "durationSeconds": 115,
+        "genre": "Pop",
+        "trackNumber": 6,
+        "url": "https://music.apple.com/br/album/sertanejo-do-motoboy-revoltado/1887349411?i=1887349417&uo=4",
+        "albumUrl": "https://music.apple.com/br/album/sertanejo-do-motoboy-revoltado/1887349411?i=1887349417&uo=4",
+        "artistId": 1792285627
+      }
+    ],
+    "album": "La Lutita de Classe Bebe",
+    "datePublished": "2026-03-17",
+    "durationSeconds": 115,
+    "genre": "Pop",
+    "trackNumber": 6,
+    "collectionId": 1887349411,
+    "albumUrl": "https://music.apple.com/br/album/sertanejo-do-motoboy-revoltado/1887349411?i=1887349417&uo=4"
   },
   "somos os rebeldes do anime remix": {
     "nome": "Somos os Rebeldes do Anime (Remix)",
@@ -879,7 +1997,27 @@ window.STREAMING_LINKS = {
       "deezer": "https://api.deezer.com/search?q=Marcelo%20Hacker&limit=100",
       "youtube": "YouTube oEmbed"
     },
-    "artwork": "https://is1-ssl.mzstatic.com/image/thumb/Music211/v4/59/8c/bb/598cbb9a-f471-049c-d63d-734a33a8c31e/0.jpg/600x600bb.jpg"
+    "artwork": "https://is1-ssl.mzstatic.com/image/thumb/Music211/v4/59/8c/bb/598cbb9a-f471-049c-d63d-734a33a8c31e/0.jpg/600x600bb.jpg",
+    "releases": [
+      {
+        "album": "Revolução (Remix)",
+        "collectionId": 1794367774,
+        "datePublished": "2025-02-02",
+        "durationSeconds": 178,
+        "genre": "Pop",
+        "trackNumber": 5,
+        "url": "https://music.apple.com/br/album/somos-os-rebeldes-do-anime-remix/1794367774?i=1794367779&uo=4",
+        "albumUrl": "https://music.apple.com/br/album/somos-os-rebeldes-do-anime-remix/1794367774?i=1794367779&uo=4",
+        "artistId": 1792285627
+      }
+    ],
+    "album": "Revolução (Remix)",
+    "datePublished": "2025-02-02",
+    "durationSeconds": 178,
+    "genre": "Pop",
+    "trackNumber": 5,
+    "collectionId": 1794367774,
+    "albumUrl": "https://music.apple.com/br/album/somos-os-rebeldes-do-anime-remix/1794367774?i=1794367779&uo=4"
   },
   "ta tudo dominado remix": {
     "nome": "Tá Tudo Dominado (Remix)",
@@ -894,7 +2032,27 @@ window.STREAMING_LINKS = {
       "deezer": "https://api.deezer.com/search?q=Marcelo%20Hacker&limit=100",
       "youtube": "YouTube oEmbed"
     },
-    "artwork": "https://is1-ssl.mzstatic.com/image/thumb/Music211/v4/59/8c/bb/598cbb9a-f471-049c-d63d-734a33a8c31e/0.jpg/600x600bb.jpg"
+    "artwork": "https://is1-ssl.mzstatic.com/image/thumb/Music211/v4/59/8c/bb/598cbb9a-f471-049c-d63d-734a33a8c31e/0.jpg/600x600bb.jpg",
+    "releases": [
+      {
+        "album": "Revolução (Remix)",
+        "collectionId": 1794367774,
+        "datePublished": "2025-02-02",
+        "durationSeconds": 228,
+        "genre": "Pop",
+        "trackNumber": 4,
+        "url": "https://music.apple.com/br/album/t%C3%A1-tudo-dominado-remix/1794367774?i=1794367778&uo=4",
+        "albumUrl": "https://music.apple.com/br/album/t%C3%A1-tudo-dominado-remix/1794367774?i=1794367778&uo=4",
+        "artistId": 1792285627
+      }
+    ],
+    "album": "Revolução (Remix)",
+    "datePublished": "2025-02-02",
+    "durationSeconds": 228,
+    "genre": "Pop",
+    "trackNumber": 4,
+    "collectionId": 1794367774,
+    "albumUrl": "https://music.apple.com/br/album/t%C3%A1-tudo-dominado-remix/1794367774?i=1794367778&uo=4"
   },
   "trabalhador invisivel": {
     "nome": "Trabalhador Invisível",
@@ -910,7 +2068,27 @@ window.STREAMING_LINKS = {
       "youtube": "YouTube oEmbed",
       "spotify": "Spotify public embed metadata"
     },
-    "artwork": "https://is1-ssl.mzstatic.com/image/thumb/Music221/v4/1e/79/c4/1e79c475-bb1a-012a-58de-32b0753b9892/0.jpg/600x600bb.jpg"
+    "artwork": "https://is1-ssl.mzstatic.com/image/thumb/Music221/v4/1e/79/c4/1e79c475-bb1a-012a-58de-32b0753b9892/0.jpg/600x600bb.jpg",
+    "releases": [
+      {
+        "album": "La Lutita de Classe Bebe",
+        "collectionId": 1887349411,
+        "datePublished": "2026-03-17",
+        "durationSeconds": 105,
+        "genre": "Pop",
+        "trackNumber": 9,
+        "url": "https://music.apple.com/br/album/trabalhador-invis%C3%ADvel/1887349411?i=1887349420&uo=4",
+        "albumUrl": "https://music.apple.com/br/album/trabalhador-invis%C3%ADvel/1887349411?i=1887349420&uo=4",
+        "artistId": 1792285627
+      }
+    ],
+    "album": "La Lutita de Classe Bebe",
+    "datePublished": "2026-03-17",
+    "durationSeconds": 105,
+    "genre": "Pop",
+    "trackNumber": 9,
+    "collectionId": 1887349411,
+    "albumUrl": "https://music.apple.com/br/album/trabalhador-invis%C3%ADvel/1887349411?i=1887349420&uo=4"
   },
   "um dia normal": {
     "nome": "Um Dia Normal",
@@ -925,7 +2103,27 @@ window.STREAMING_LINKS = {
       "deezer": "https://api.deezer.com/search?q=Marcelo%20Hacker&limit=100",
       "youtube": "YouTube oEmbed"
     },
-    "artwork": "https://is1-ssl.mzstatic.com/image/thumb/Music221/v4/1e/79/c4/1e79c475-bb1a-012a-58de-32b0753b9892/0.jpg/600x600bb.jpg"
+    "artwork": "https://is1-ssl.mzstatic.com/image/thumb/Music221/v4/1e/79/c4/1e79c475-bb1a-012a-58de-32b0753b9892/0.jpg/600x600bb.jpg",
+    "releases": [
+      {
+        "album": "La Lutita de Classe Bebe",
+        "collectionId": 1887349411,
+        "datePublished": "2026-03-17",
+        "durationSeconds": 274,
+        "genre": "Pop",
+        "trackNumber": 3,
+        "url": "https://music.apple.com/br/album/um-dia-normal/1887349411?i=1887349414&uo=4",
+        "albumUrl": "https://music.apple.com/br/album/um-dia-normal/1887349411?i=1887349414&uo=4",
+        "artistId": 1792285627
+      }
+    ],
+    "album": "La Lutita de Classe Bebe",
+    "datePublished": "2026-03-17",
+    "durationSeconds": 274,
+    "genre": "Pop",
+    "trackNumber": 3,
+    "collectionId": 1887349411,
+    "albumUrl": "https://music.apple.com/br/album/um-dia-normal/1887349411?i=1887349414&uo=4"
   },
   "v de vinganca remix": {
     "nome": "V de Vingança (Remix)",
@@ -940,7 +2138,27 @@ window.STREAMING_LINKS = {
       "deezer": "https://api.deezer.com/search?q=Marcelo%20Hacker&limit=100",
       "youtube": "YouTube oEmbed"
     },
-    "artwork": "https://is1-ssl.mzstatic.com/image/thumb/Music211/v4/59/8c/bb/598cbb9a-f471-049c-d63d-734a33a8c31e/0.jpg/600x600bb.jpg"
+    "artwork": "https://is1-ssl.mzstatic.com/image/thumb/Music211/v4/59/8c/bb/598cbb9a-f471-049c-d63d-734a33a8c31e/0.jpg/600x600bb.jpg",
+    "releases": [
+      {
+        "album": "Revolução (Remix)",
+        "collectionId": 1794367774,
+        "datePublished": "2025-02-02",
+        "durationSeconds": 214,
+        "genre": "Pop",
+        "trackNumber": 14,
+        "url": "https://music.apple.com/br/album/v-de-vingan%C3%A7a-remix/1794367774?i=1794367788&uo=4",
+        "albumUrl": "https://music.apple.com/br/album/v-de-vingan%C3%A7a-remix/1794367774?i=1794367788&uo=4",
+        "artistId": 1792285627
+      }
+    ],
+    "album": "Revolução (Remix)",
+    "datePublished": "2025-02-02",
+    "durationSeconds": 214,
+    "genre": "Pop",
+    "trackNumber": 14,
+    "collectionId": 1794367774,
+    "albumUrl": "https://music.apple.com/br/album/v-de-vingan%C3%A7a-remix/1794367774?i=1794367788&uo=4"
   },
   "vao favela remix": {
     "nome": "Vão Favela (Remix)",
@@ -955,7 +2173,27 @@ window.STREAMING_LINKS = {
       "deezer": "https://api.deezer.com/search?q=Marcelo%20Hacker&limit=100",
       "youtube": "YouTube oEmbed"
     },
-    "artwork": "https://is1-ssl.mzstatic.com/image/thumb/Music211/v4/59/8c/bb/598cbb9a-f471-049c-d63d-734a33a8c31e/0.jpg/600x600bb.jpg"
+    "artwork": "https://is1-ssl.mzstatic.com/image/thumb/Music211/v4/59/8c/bb/598cbb9a-f471-049c-d63d-734a33a8c31e/0.jpg/600x600bb.jpg",
+    "releases": [
+      {
+        "album": "Revolução (Remix)",
+        "collectionId": 1794367774,
+        "datePublished": "2025-02-02",
+        "durationSeconds": 106,
+        "genre": "Pop",
+        "trackNumber": 7,
+        "url": "https://music.apple.com/br/album/v%C3%A3o-favela-remix/1794367774?i=1794367781&uo=4",
+        "albumUrl": "https://music.apple.com/br/album/v%C3%A3o-favela-remix/1794367774?i=1794367781&uo=4",
+        "artistId": 1792285627
+      }
+    ],
+    "album": "Revolução (Remix)",
+    "datePublished": "2025-02-02",
+    "durationSeconds": 106,
+    "genre": "Pop",
+    "trackNumber": 7,
+    "collectionId": 1794367774,
+    "albumUrl": "https://music.apple.com/br/album/v%C3%A3o-favela-remix/1794367774?i=1794367781&uo=4"
   },
   "volta vivi remix": {
     "nome": "Volta Vivi (Remix)",
@@ -970,7 +2208,27 @@ window.STREAMING_LINKS = {
       "deezer": "https://api.deezer.com/search?q=Marcelo%20Hacker&limit=100",
       "youtube": "YouTube oEmbed"
     },
-    "artwork": "https://is1-ssl.mzstatic.com/image/thumb/Music211/v4/11/af/8a/11af8a2e-d198-a5ce-1c6d-cd3a01f00d78/0.jpg/600x600bb.jpg"
+    "artwork": "https://is1-ssl.mzstatic.com/image/thumb/Music211/v4/11/af/8a/11af8a2e-d198-a5ce-1c6d-cd3a01f00d78/0.jpg/600x600bb.jpg",
+    "releases": [
+      {
+        "album": "Sertanejo (Remix)",
+        "collectionId": 1829434662,
+        "datePublished": "2025-02-01",
+        "durationSeconds": 201,
+        "genre": "Sertanejo",
+        "trackNumber": 11,
+        "url": "https://music.apple.com/br/album/volta-vivi-remix/1829434662?i=1829435022&uo=4",
+        "albumUrl": "https://music.apple.com/br/album/volta-vivi-remix/1829434662?i=1829435022&uo=4",
+        "artistId": 1792285627
+      }
+    ],
+    "album": "Sertanejo (Remix)",
+    "datePublished": "2025-02-01",
+    "durationSeconds": 201,
+    "genre": "Sertanejo",
+    "trackNumber": 11,
+    "collectionId": 1829434662,
+    "albumUrl": "https://music.apple.com/br/album/volta-vivi-remix/1829434662?i=1829435022&uo=4"
   },
   "voto remix": {
     "nome": "Voto (Remix)",
@@ -986,7 +2244,27 @@ window.STREAMING_LINKS = {
       "youtube": "YouTube oEmbed",
       "spotify": "Spotify public embed metadata"
     },
-    "artwork": "https://is1-ssl.mzstatic.com/image/thumb/Music211/v4/59/8c/bb/598cbb9a-f471-049c-d63d-734a33a8c31e/0.jpg/600x600bb.jpg"
+    "artwork": "https://is1-ssl.mzstatic.com/image/thumb/Music211/v4/59/8c/bb/598cbb9a-f471-049c-d63d-734a33a8c31e/0.jpg/600x600bb.jpg",
+    "releases": [
+      {
+        "album": "Revolução (Remix)",
+        "collectionId": 1794367774,
+        "datePublished": "2025-02-02",
+        "durationSeconds": 175,
+        "genre": "Pop",
+        "trackNumber": 10,
+        "url": "https://music.apple.com/br/album/voto-remix/1794367774?i=1794367784&uo=4",
+        "albumUrl": "https://music.apple.com/br/album/voto-remix/1794367774?i=1794367784&uo=4",
+        "artistId": 1792285627
+      }
+    ],
+    "album": "Revolução (Remix)",
+    "datePublished": "2025-02-02",
+    "durationSeconds": 175,
+    "genre": "Pop",
+    "trackNumber": 10,
+    "collectionId": 1794367774,
+    "albumUrl": "https://music.apple.com/br/album/voto-remix/1794367774?i=1794367784&uo=4"
   },
   "wifi espiritual": {
     "nome": "Wifi Espiritual",
@@ -1002,7 +2280,27 @@ window.STREAMING_LINKS = {
       "youtube": "YouTube oEmbed",
       "spotify": "Spotify public embed metadata"
     },
-    "artwork": "https://is1-ssl.mzstatic.com/image/thumb/Music221/v4/e4/97/21/e49721ba-8d67-971d-196c-ce625b8b9419/0.jpg/600x600bb.jpg"
+    "artwork": "https://is1-ssl.mzstatic.com/image/thumb/Music221/v4/e4/97/21/e49721ba-8d67-971d-196c-ce625b8b9419/0.jpg/600x600bb.jpg",
+    "releases": [
+      {
+        "album": "Pop Piratas Brasil - EP",
+        "collectionId": 1842165495,
+        "datePublished": "2025-02-26",
+        "durationSeconds": 154,
+        "genre": "Pop",
+        "trackNumber": 2,
+        "url": "https://music.apple.com/br/album/wifi-espiritual/1842165495?i=1842165497&uo=4",
+        "albumUrl": "https://music.apple.com/br/album/wifi-espiritual/1842165495?i=1842165497&uo=4",
+        "artistId": 1792285627
+      }
+    ],
+    "album": "Pop Piratas Brasil - EP",
+    "datePublished": "2025-02-26",
+    "durationSeconds": 154,
+    "genre": "Pop",
+    "trackNumber": 2,
+    "collectionId": 1842165495,
+    "albumUrl": "https://music.apple.com/br/album/wifi-espiritual/1842165495?i=1842165497&uo=4"
   },
   "world tour do fim do mundo remix": {
     "nome": "World Tour do Fim do Mundo (Remix)",
@@ -1016,7 +2314,27 @@ window.STREAMING_LINKS = {
       "apple": "https://itunes.apple.com/search",
       "deezer": "https://api.deezer.com/search?q=Marcelo%20Hacker&limit=100"
     },
-    "artwork": "https://is1-ssl.mzstatic.com/image/thumb/Music211/v4/59/8c/bb/598cbb9a-f471-049c-d63d-734a33a8c31e/0.jpg/600x600bb.jpg"
+    "artwork": "https://is1-ssl.mzstatic.com/image/thumb/Music211/v4/59/8c/bb/598cbb9a-f471-049c-d63d-734a33a8c31e/0.jpg/600x600bb.jpg",
+    "releases": [
+      {
+        "album": "Revolução (Remix)",
+        "collectionId": 1794367774,
+        "datePublished": "2025-02-02",
+        "durationSeconds": 180,
+        "genre": "Pop",
+        "trackNumber": 9,
+        "url": "https://music.apple.com/br/album/world-tour-do-fim-do-mundo-remix/1794367774?i=1794367783&uo=4",
+        "albumUrl": "https://music.apple.com/br/album/world-tour-do-fim-do-mundo-remix/1794367774?i=1794367783&uo=4",
+        "artistId": 1792285627
+      }
+    ],
+    "album": "Revolução (Remix)",
+    "datePublished": "2025-02-02",
+    "durationSeconds": 180,
+    "genre": "Pop",
+    "trackNumber": 9,
+    "collectionId": 1794367774,
+    "albumUrl": "https://music.apple.com/br/album/world-tour-do-fim-do-mundo-remix/1794367774?i=1794367783&uo=4"
   },
   "xonada na batida": {
     "nome": "Xonada na Batida",
@@ -1030,6 +2348,9 @@ window.STREAMING_LINKS = {
       "deezer": "https://api.deezer.com/search?q=Marcelo%20Hacker&limit=100",
       "youtube": "YouTube oEmbed",
       "spotify": "Spotify public embed metadata"
-    }
+    },
+    "durationSeconds": 106,
+    "album": "Xonada na Batida",
+    "artwork": "https://cdn-images.dzcdn.net/images/cover/9df3d7691ff3679ce7d877132bec498d/500x500-000000-80-0-0.jpg"
   }
 };

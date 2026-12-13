@@ -19,6 +19,8 @@ import requests
 
 ROOT = Path(__file__).resolve().parent.parent
 ARTIST = 'Marcelo Hacker'
+APPLE_ARTIST_ID = 1792285627
+DEEZER_ARTIST_ID = 300429321
 
 
 def norm(text):
@@ -61,16 +63,29 @@ def main():
     apple_url = 'https://itunes.apple.com/search'
     apple = get(apple_url, params=dict(term=ARTIST, entity='song', country='BR', limit=200)).json()
     for t in apple['results']:
-        if norm(t.get('artistName')) == norm(ARTIST) and t.get('kind') == 'song' and t.get('isStreamable'):
+        if t.get('artistId') == APPLE_ARTIST_ID and t.get('kind') == 'song' and t.get('isStreamable'):
             put(t['trackName'], 'apple', t['trackViewUrl'], apple_url)
-            row(t['trackName'])['artwork'] = t.get('artworkUrl100', '').replace('100x100', '600x600')
+            item = row(t['trackName'])
+            item['artwork'] = t.get('artworkUrl100', '').replace('100x100', '600x600')
+            release = dict(album=t['collectionName'], collectionId=t['collectionId'],
+                           datePublished=t['releaseDate'][:10], durationSeconds=round(t['trackTimeMillis']/1000),
+                           genre=t.get('primaryGenreName', ''), trackNumber=t.get('trackNumber'),
+                           url=t['trackViewUrl'], albumUrl=t.get('collectionViewUrl', ''),
+                           artistId=t['artistId'])
+            item.setdefault('releases', []).append(release)
+            for field in ['album', 'datePublished', 'durationSeconds', 'genre', 'trackNumber', 'collectionId', 'albumUrl']:
+                item.setdefault(field, release[field])
 
     url = 'https://api.deezer.com/search?q=Marcelo%20Hacker&limit=100'
     for _ in range(10):
         data = get(url).json()
         for t in data.get('data', []):
-            if norm(t.get('artist', {}).get('name')) == norm(ARTIST) and t.get('readable'):
+            if t.get('artist', {}).get('id') == DEEZER_ARTIST_ID and t.get('readable'):
                 put(t['title'], 'deezer', t['link'], url)
+                item = row(t['title'])
+                item.setdefault('durationSeconds', t.get('duration'))
+                item.setdefault('album', t.get('album', {}).get('title', ''))
+                item.setdefault('artwork', t.get('album', {}).get('cover_big', ''))
         url = data.get('next')
         if not url:
             break
