@@ -25,6 +25,53 @@
     });
   };
 
+  // Keep every platform available on every static song page. Prefer a
+  // confirmed track URL; when none exists, offer a clearly labeled search.
+  const resolver = window.StreamingResolver;
+  const record = resolver?.find('Marcelo Hacker', trackName);
+  const services = [
+    { name: 'Spotify', key: 'spotify', host: 'open.spotify.com', cls: '' },
+    { name: 'Apple Music', key: 'apple', host: 'music.apple.com', cls: '' },
+    { name: 'YouTube Music', key: 'youtube', host: 'music.youtube.com', cls: '' },
+    { name: 'Deezer', key: 'deezer', host: 'www.deezer.com', cls: '' },
+    { name: 'Amazon Music', key: 'amazon', host: 'music.amazon.com.br', cls: '' }
+  ];
+  const searchUrl = service => {
+    const query = encodeURIComponent(`Marcelo Hacker ${trackName}`);
+    const urls = {
+      spotify: `https://open.spotify.com/search/${query}`,
+      apple: `https://music.apple.com/br/search?term=${query}`,
+      youtube: `https://music.youtube.com/search?q=${query}`,
+      deezer: `https://www.deezer.com/search/${query}`,
+      amazon: `https://music.amazon.com.br/search/${query}`
+    };
+    return urls[service.key];
+  };
+  const existingFor = service => [...card.querySelectorAll('a.button[href]')].find(link => {
+    try { return new URL(link.href).hostname === service.host; } catch { return false; }
+  });
+  services.forEach(service => {
+    const existing = existingFor(service);
+    if (existing && resolver?.isTrack(existing.href)) return;
+    if (existing && resolver?.isSearch(existing.href)) {
+      existing.textContent = `Encontrar no ${service.name}`;
+      return;
+    }
+    if (existing) existing.remove();
+    const direct = record?.[service.key] && resolver?.isTrack(record[service.key])
+      ? record[service.key] : '';
+    const link = document.createElement('a');
+    link.className = 'button secondary';
+    link.href = direct || searchUrl(service);
+    link.target = '_blank';
+    link.rel = 'noopener noreferrer';
+    link.textContent = direct ? `Ouvir no ${service.name}` : `Encontrar no ${service.name}`;
+    link.dataset.platformFallback = direct ? 'direto' : 'busca';
+    const videoButton = card.querySelector('a.button[href*="youtube.com/watch"]');
+    if (videoButton) videoButton.before(link);
+    else card.append(link);
+  });
+
   // Normalize the existing click_streaming event while preserving the CTA label
   // and distinguishing direct track links from platform searches.
   card.querySelectorAll('a.button[href]').forEach(link => {

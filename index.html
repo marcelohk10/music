@@ -818,7 +818,7 @@
     const availablePlatformLinks = new Map();
     const directPlatformLinks = new Map();
     const PLATFORM_LIST_ORDER = ['Spotify', 'Apple Music', 'YouTube Music', 'Deezer', 'TikTok Music', 'Amazon Music', 'SoundCloud', 'Tidal'];
-    const PRIMARY_PLATFORM_LIST = ['Spotify', 'Apple Music', 'YouTube Music', 'Deezer', 'TikTok Music'];
+    const PRIMARY_PLATFORM_LIST = ['Spotify', 'Apple Music', 'YouTube Music', 'Deezer', 'Amazon Music', 'TikTok Music'];
 
     // ========================================================================
     //  LANÇAMENTOS REAIS DO MARCELO HACKER
@@ -1199,6 +1199,7 @@
     function trackStreamingClick(button, position) {
         const platform = button.dataset.platform;
         if (!platform || !button.href) return;
+        const direct = directPlatformLinks.has(platform);
         activeVideo?.pause();
         rememberPreferredStreaming(platform);
         trackEvent('click_streaming', {
@@ -1207,8 +1208,8 @@
             musica: currentSong,
             artista: currentArtist,
             destination_url: button.href,
-            destino_tipo: 'direto',
-            destino: 'faixa',
+            destino_tipo: direct ? 'direto' : 'busca',
+            destino: direct ? 'faixa' : 'busca',
             cta_position: position,
             transport_type: 'beacon'
         });
@@ -1216,22 +1217,23 @@
 
     primaryListenBtn.addEventListener('click', () => trackStreamingClick(primaryListenBtn, 'main_cta'));
 
-    function createPlatformButton(name, url, cssClass, isDirect = false, displayName = name) {
-        if (!StreamingResolver.isTrack(url)) {
+    function createPlatformButton(name, url, cssClass, displayName = '') {
+        const direct = StreamingResolver.isTrack(url);
+        const search = StreamingResolver.isSearch(url);
+        if (!direct && !search) {
             if (url) console.warn('Destino de streaming descartado:', name, url);
             return;
         }
-        isDirect = true;
         const a = Array.from(document.querySelectorAll('#links-container .platform-btn, #additional-links-container .platform-btn'))
             .find(button => button.dataset.platform === name) || document.createElement('a');
         a.className = 'platform-btn ' + cssClass;
         a.dataset.platform = name;
-        a.innerHTML = '<span class="platform-name">' + displayName + '</span><span class="click-arrow">➜</span>';
+        a.innerHTML = '<span class="platform-name">' + (displayName || (direct ? name : 'Encontrar no ' + name)) + '</span><span class="click-arrow">➜</span>';
         a.href = url;
         a.target = '_blank';
         a.rel = 'noopener noreferrer';
         availablePlatformLinks.set(name, url);
-        if (isDirect) directPlatformLinks.set(name, url);
+        if (direct) directPlatformLinks.set(name, url);
         else directPlatformLinks.delete(name);
         if (!a.dataset.trackingAttached) {
             a.dataset.trackingAttached = 'true';
@@ -1241,6 +1243,18 @@
         if (getPreferredStreaming() === name) markPreferredPlatform(name);
         sortPlatformButtons();
         updatePrimaryListenButton();
+    }
+
+    function platformSearchUrl(platform, song) {
+        const query = encodeURIComponent(`${currentArtist || 'Marcelo Hacker'} ${song}`.trim());
+        const urls = {
+            'Spotify': `https://open.spotify.com/search/${query}`,
+            'Apple Music': `https://music.apple.com/br/search?term=${query}`,
+            'YouTube Music': `https://music.youtube.com/search?q=${query}`,
+            'Deezer': `https://www.deezer.com/search/${query}`,
+            'Amazon Music': `https://music.amazon.com.br/search/${query}`
+        };
+        return urls[platform] || '';
     }
     function createSocialButton(text, url, cssClass) {
         const a = document.createElement('a');
@@ -1326,7 +1340,7 @@
             {name: 'YouTube Music', url: knownRelease?.youtubeMusic, cls: 'youtubeMusic'},
             {name: 'Deezer', url: knownRelease?.deezer, cls: 'deezer'}
         ];
-        initialPlatforms.forEach(p => { if (p.url) createPlatformButton(p.name, p.url, p.cls, true); });
+        initialPlatforms.forEach(p => { if (p.url) createPlatformButton(p.name, p.url, p.cls); });
         sortPlatformButtons();
         updatePrimaryListenButton();
         resultsContainer.style.display = 'block';
@@ -1362,7 +1376,7 @@
                 }
                 const appleUrl = track.trackViewUrl || (knownRelease && knownRelease.appleMusic);
                 if (appleUrl) {
-                    createPlatformButton('Apple Music', appleUrl, 'appleMusic', true);
+                    createPlatformButton('Apple Music', appleUrl, 'appleMusic');
                     appleButtonAdded = true;
                 }
             } else {
@@ -1379,7 +1393,7 @@
 
         if (!appleButtonAdded) {
             const appleFallbackUrl = knownRelease?.appleMusic;
-            createPlatformButton('Apple Music', appleFallbackUrl, 'appleMusic', Boolean(knownRelease && knownRelease.appleMusic));
+            createPlatformButton('Apple Music', appleFallbackUrl, 'appleMusic');
         }
 
         if (!artwork.style.display || artwork.style.display === 'none') {
@@ -1389,7 +1403,6 @@
         }
 
         // 2. Deezer
-        let deezerButtonAdded = false;
         try {
             let deezerData = await searchDeezer(query);
             if (!deezerData && fallbackQuery !== query) {
@@ -1410,16 +1423,26 @@
                     previewBtn.style.display = 'block';
                     previewBtn.textContent = '▶ Ouvir prévia';
                 }
-                createPlatformButton('Deezer', deezerData.link, 'deezer', true);
-                deezerButtonAdded = true;
+                createPlatformButton('Deezer', deezerData.link, 'deezer');
             }
         } catch (e) {
             if (search !== latestSearch) return;
             console.warn('Deezer error:', e);
         }
-        if (!deezerButtonAdded && !(knownRelease && knownRelease.deezer)) {
-            // No search fallback: an unconfirmed destination stays hidden.
-        }
+        // Show every supported platform. Confirmed songs open directly; the
+        // fallback searches the exact artist and title and is labeled as a search.
+        const fallbackPlatforms = [
+            {name: 'Spotify', cls: 'spotify'},
+            {name: 'Apple Music', cls: 'appleMusic'},
+            {name: 'YouTube Music', cls: 'youtubeMusic'},
+            {name: 'Deezer', cls: 'deezer'},
+            {name: 'Amazon Music', cls: 'amazonMusic'}
+        ];
+        fallbackPlatforms.forEach(platform => {
+            if (!availablePlatformLinks.has(platform.name)) {
+                createPlatformButton(platform.name, platformSearchUrl(platform.name, song), platform.cls);
+            }
+        });
 
         if (!artwork.style.display || artwork.style.display === 'none') {
             showArtwork('');

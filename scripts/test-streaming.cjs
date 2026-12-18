@@ -53,8 +53,8 @@ async function load(query = '', previous = '', apple = false) {
   ]) {
     const { dom, w, events, mounted } = await load('?' + new URLSearchParams({ artista: 'Marcelo Hacker', musica: song }));
     const links = [...w.document.querySelectorAll('.platform-btn')];
-    assert(links.length >= 3, song);
-    assert(links.every(a => w.StreamingResolver.isTrack(a.href)), song);
+    assert(links.length >= 5, song);
+    assert(links.every(a => w.StreamingResolver.isTrack(a.href) || w.StreamingResolver.isSearch(a.href)), song);
     const primary = w.document.querySelector('#primary-listen-button');
     assert.equal(primary.dataset.platform, platform, song);
     assert.equal(w.document.querySelector('#home-listen').hidden, true);
@@ -68,11 +68,18 @@ async function load(query = '', previous = '', apple = false) {
     assert.equal(click.link_tipo, platform);
     assert.equal(click.transport_type, 'beacon');
     assert(w.document.querySelector('a[href="https://www.instagram.com/marcelo_hacker_/"]'));
-    if (song.includes('Ao Vivo')) assert(!links.some(a => a.dataset.platform === 'Spotify'));
+    if (song.includes('Ao Vivo')) assert(links.some(a => a.dataset.platform === 'Spotify' && w.StreamingResolver.isSearch(a.href)));
     dom.window.close();
   }
   const ios = await load('?artista=Marcelo%20Hacker&musica=Calor%C3%AA', '', true);
   assert.equal(ios.w.document.querySelector('#primary-listen-button').dataset.platform, 'Apple Music');
+  for (const [legacy, canonical] of [
+    ['paraiso', 'Paraíso do Crime (Inspired Rap Remix)'],
+    ['bandido', 'Bandido (Cover)'], ['bonita', 'Bonita Bonita'],
+    ['noite sem lua', 'Noite Sem Lua (Ao Vivo)']
+  ]) {
+    assert.equal(ios.w.StreamingResolver.find('Marcelo Hacker', legacy)?.nome, canonical);
+  }
   for (const track of Object.values(ios.w.STREAMING_LINKS)) {
     for (const p of ['spotify', 'apple', 'youtube', 'deezer']) {
       if (track[p]) assert(ios.w.StreamingResolver.isTrack(track[p]), `${track.nome}: ${p}`);

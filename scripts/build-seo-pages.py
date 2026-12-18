@@ -131,6 +131,16 @@ def main():
     for track in TRACKS:
         pages.append(make_track(track, albums))
 
+    # Static track pages share the same verified-link resolver as the dynamic
+    # listener page. This also upgrades older hand-written pages on rebuild.
+    for track_page in sorted((ROOT / 'faixas').glob('*.html')):
+        markup = track_page.read_text(encoding='utf-8')
+        if 'scripts/streaming-links.js' not in markup:
+            scripts = ('<script src="../scripts/streaming-links.js" defer></script>\n'
+                       '<script src="../scripts/streaming-resolver.js" defer></script>\n')
+            markup = markup.replace('</head>', scripts + '</head>', 1)
+            track_page.write_text(markup, encoding='utf-8')
+
     (ROOT / 'albuns').mkdir(exist_ok=True)
     album_pages = []
     for album, tracks in sorted(albums.items()):
